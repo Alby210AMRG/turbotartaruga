@@ -15,10 +15,11 @@ TurboTartaruga è una web app installabile (PWA) per allenarsi a casa ogni giorn
 - 🧬 **Su misura per te**: esercizi scelti in base a età, livello, mobilità, zone del corpo da proteggere e preferenze.
 - 📅 **Piano automatico di 15 giorni**, con giorni di riposo intelligenti per non esagerare.
 - 🗺️ **Il Cammino della Tartaruga**: percorsi a tappe con un traguardo da raggiungere (vedi sotto).
-- 🤖 **AI Coach opzionale** (Gemini, ChatGPT, Claude, Groq…): chat, sessioni personalizzate, frasi motivanti e report settimanale.
+- 🤖 **AI Coach opzionale e gratuito** (Gemini, Groq, Mistral, OpenRouter, oppure ChatGPT): chat, sessioni personalizzate, parere sulle tappe del Cammino, frasi motivanti e report settimanale.
 - 🏅 **Gamification gentile**: XP, livelli, streak, badge, tartarughe stagionali.
 - 🎉 **Modalità Party e Insieme**: allenarsi in compagnia con sfide e codici QR.
 - 📴 **Funziona offline**: dopo la prima apertura non serve connessione per allenarsi.
+- 🌙 **Tema chiaro, scuro o automatico**.
 - 🔒 **Privacy**: tutti i dati restano sul tuo dispositivo, senza account e senza server.
 
 ---
@@ -40,9 +41,9 @@ TurboTartaruga è una web app installabile (PWA) per allenarsi a casa ogni giorn
 
 ---
 
-## 🗺️ Il Cammino della Tartaruga *(nuovo nella v1.193)*
+## 🗺️ Il Cammino della Tartaruga *(dalla v1.193)*
 
-Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Ogni tappa ha **4-5 esercizi di categorie diverse** e dura **al massimo 8 minuti**. Tappa dopo tappa si attraversano cinque fasi: 🌱 Prato → 🌳 Bosco → ⛰️ Collina → 🏔️ Montagna → 🏆 Stagno d'Oro.
+Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Si apre dal **bottone centrale con la tartaruga**, subito sotto *Segui Piano*. Ogni tappa ha **4-5 esercizi di categorie diverse** e dura **al massimo 8 minuti**. Tappa dopo tappa si attraversano cinque fasi: 🌱 Prato → 🌳 Bosco → ⛰️ Collina → 🏔️ Montagna → 🏆 Stagno d'Oro.
 
 **Percorsi base**, proposti in automatico in base al tuo profilo:
 - 🌱 **La Passeggiata nel Prato**: dolce, per ripartire con calma (15 tappe)
@@ -56,7 +57,7 @@ Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Ogni tappa ha **4-5 esercizi
 - 🪑 **Il Giro della Poltrona**: tutto da seduti
 - 🧘 **Il Giardino Zen**: respiro, calma e scioltezza
 
-Finché è attivo, il Cammino prende il posto del piano nei giorni di allenamento. Lo vedi nel calendario e in Home, e ha un diario delle tappe. Se salti un giorno la tartaruga ti aspetta, **senza penalità**. Con l'AI attiva, dopo ogni tappa ricevi un parere del coach. Al traguardo scegli se affrontare un cammino più difficile o tornare al piano normale.
+Finché è attivo, il Cammino prende il posto del piano nei giorni di allenamento. Lo vedi nel calendario e in Home, ha un diario delle tappe e una **mappa** con il sentiero e la tartaruga che cammina fino alla tappa successiva. Se salti un giorno la tartaruga ti aspetta, **senza penalità**. Con l'AI attiva, dopo ogni tappa ricevi un parere del coach. Al traguardo scegli se affrontare un cammino più difficile o tornare al piano normale.
 
 ---
 
@@ -81,7 +82,15 @@ Al primo avvio una breve procedura guidata ti chiede nome, età, livello e categ
 
 ## 🤖 AI Coach (facoltativo)
 
-L'app funziona benissimo anche senza AI. Per attivarla vai in **Impostazioni → AI Coach**, scegli il servizio e incolla la tua chiave API (ad esempio Google Gemini, che ha un piano gratuito: la guida è dentro l'app). La chiave resta salvata solo sul tuo dispositivo.
+L'app funziona benissimo anche senza AI. Per attivarla vai in **Impostazioni → AI Coach**, scegli il servizio, il modello e incolla la tua chiave API. La guida passo passo per ottenere la chiave è dentro l'app, e la chiave resta salvata solo sul tuo dispositivo.
+
+| Servizio | Costo | Modelli |
+|---|---|---|
+| 🟢 Google Gemini | Gratis | Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Flash, 2.5 Pro |
+| ⚡ Groq | Gratis | Llama 3.3 70B, GPT-OSS 120B / 20B, Llama 3.1 8B |
+| 🇪🇺 Mistral | Gratis (piano Experiment) | Mistral Small, Medium, Large |
+| 🌐 OpenRouter | Gratis | Sceglie in automatico un modello gratuito |
+| 🟣 ChatGPT | A pagamento | GPT-4o mini |
 
 ---
 
@@ -110,12 +119,14 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.193** (build 202612141930, 14/12/2026)
+**Versione attuale: 1.194** (build 202612142130, 14/12/2026)
 
 Novità principali:
-- 🗺️ Il Cammino della Tartaruga: 8 percorsi a tappe
-- 🤖 AI Coach nel menu Altro disattivato e guidato se non è configurato
-- 🐛 Diverse correzioni (Impostazioni, malus XP dei giorni saltati, primo avvio, badge, calendario)
+- 🌙 Tema scuro rifatto e molto più leggibile
+- 🤖 AI gratuite aggiornate (Gemini 3.5, Groq GPT-OSS, Mistral, OpenRouter free) con scelta del modello
+- 🗺️ Il Cammino dal bottone centrale, con la mappa e la tartaruga che cammina
+
+Versione 1.193: Il Cammino della Tartaruga (8 percorsi a tappe) e diverse correzioni.
 
 L'elenco completo delle modifiche è dentro l'app, in fondo alle **Impostazioni**, alla voce **📋 Cosa c'è di nuovo**.
 

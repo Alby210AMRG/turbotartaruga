@@ -1,5 +1,5 @@
-// TurboTartaruga Service Worker v202612141930
-const CACHE_NAME = 'turbotartaruga-202612141930'; // cache app (HTML, JS, CSS)
+// TurboTartaruga Service Worker v202612142130
+const CACHE_NAME = 'turbotartaruga-202612142130'; // cache app (HTML, JS, CSS)
 const ASSETS_CACHE = 'turbotartaruga-assets-v1';  // cache immagini esercizi (NON cancellata mai)
 
 // File da precacheare all'installazione (OBBLIGATORI per offline)

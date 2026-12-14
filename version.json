@@ -1,17 +1,14 @@
 {
-  "version": "1.193",
-  "build": "202612141930",
-  "date": "14/12/2026 19:30",
+  "version": "1.194",
+  "build": "202612142130",
+  "date": "14/12/2026 21:30",
   "critical": false,
   "changes": [
-    "NUOVO: Il Cammino della Tartaruga — 8 percorsi a tappe (3 base in base al tuo profilo + 5 speciali), ogni tappa 4-5 esercizi di categorie diverse in massimo 8 minuti",
-    "Il Cammino prende il posto del piano finché è attivo, compare nel calendario e in Home, ha un diario delle tappe e 4 nuovi badge",
-    "Se l'AI Coach è configurato, dopo ogni tappa ti dà un parere sulla tappa fatta",
-    "A fine cammino scegli se farne uno più difficile o tornare al piano normale; se salti un giorno la tartaruga ti aspetta, senza penalità",
-    "AI Coach nel menu Altro ora è grigio se non è attivo: toccandolo ti porta direttamente alla configurazione",
-    "FIX: le Impostazioni si costruivano solo a metà e la sezione Aspetto poteva bloccare l'app",
-    "FIX: il malus XP dei giorni saltati veniva tolto di nuovo ad ogni apertura della Home",
-    "FIX: al primo avvio la Home si fermava a metà (mascotte e Piano Oggi non aggiornati)",
-    "FIX: badge Ancora Uno ora sbloccabili, badge Tuttologo corretto, tooltip del calendario completo, date corrette dopo mezzanotte"
+    "Tema scuro rifatto da capo: colori più leggibili, barra in basso, calendario, grafici e riquadri ora scuri con testi chiari",
+    "AI gratuite aggiornate: Gemini 3.5 Flash e 3.1 Flash-Lite, Groq con GPT-OSS e Llama, nuovo Mistral (europeo) e OpenRouter con modelli gratuiti automatici",
+    "Puoi scegliere il modello AI per ogni servizio; i modelli vecchi non più disponibili vengono aggiornati da soli",
+    "FIX: la chat AI con Groq e OpenRouter non rispondeva",
+    "Il Cammino della Tartaruga si apre dal bottone centrale, subito sotto Segui Piano",
+    "Nuova mappa del Cammino: il sentiero dal Prato allo Stagno d'Oro, con la tartaruga che cammina fino alla tappa successiva"
   ]
 }
