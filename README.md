@@ -1,0 +1,126 @@
+# 🐢 TurboTartaruga
+
+**L'app di fitness che in 10 minuti al giorno ti tiene in forma, senza fretta e senza pressione.**
+*Lento ma costante vince la gara.*
+
+[▶️ **Apri l'app**](https://alby210amrg.github.io/turbotartaruga/TurboTartaruga.html)
+
+TurboTartaruga è una web app installabile (PWA) per allenarsi a casa ogni giorno con sessioni brevi, guidate e adatte a tutte le età, anche a chi parte da zero, a chi è sedentario e alle persone anziane. Ti accompagna una tartaruga simpatica che ti incoraggia, festeggia i tuoi progressi e non ti giudica mai.
+
+---
+
+## ✨ Punti di forza
+
+- ⏱️ **Sessioni brevi**: da 8 a 18 minuti, con timer grande, pause e voce guida.
+- 🧬 **Su misura per te**: esercizi scelti in base a età, livello, mobilità, zone del corpo da proteggere e preferenze.
+- 📅 **Piano automatico di 15 giorni**, con giorni di riposo intelligenti per non esagerare.
+- 🗺️ **Il Cammino della Tartaruga**: percorsi a tappe con un traguardo da raggiungere (vedi sotto).
+- 🤖 **AI Coach opzionale** (Gemini, ChatGPT, Claude, Groq…): chat, sessioni personalizzate, frasi motivanti e report settimanale.
+- 🏅 **Gamification gentile**: XP, livelli, streak, badge, tartarughe stagionali.
+- 🎉 **Modalità Party e Insieme**: allenarsi in compagnia con sfide e codici QR.
+- 📴 **Funziona offline**: dopo la prima apertura non serve connessione per allenarsi.
+- 🔒 **Privacy**: tutti i dati restano sul tuo dispositivo, senza account e senza server.
+
+---
+
+## 🧘 Cosa trovi dentro
+
+| Sezione | Cosa fa |
+|---|---|
+| **Piano Oggi** | La sessione del giorno con anteprima degli esercizi |
+| **334 esercizi** | Corpo libero, gambe, braccia, core, stretching, da seduti, orientali (Qi Gong / Tai Chi), equilibrio, mobilità, postura, elastici, bottiglie, cardio leggero, mattino e pre-sonno |
+| **3 livelli** | Principiante, Intermedio, Esperto, con esercizi che si sbloccano man mano |
+| **Zone dolenti** | Segnali collo, schiena, ginocchia… e l'app evita gli esercizi che le coinvolgono |
+| **Scelgo io!** | Sessioni libere per categoria |
+| **Le mie Tartarughe** | Le tue schede di allenamento salvate |
+| **Scuola della Tartaruga** | Ogni esercizio spiegato passo passo, con consigli |
+| **Routine** | Risveglio del mattino e rilassamento pre-sonno |
+| **Calendario e Progressi** | Storico, statistiche, grafici, mappa del corpo allenato |
+| **Report settimanale** | Il riepilogo della tua settimana, ogni lunedì (con l'AI se attiva) |
+
+---
+
+## 🗺️ Il Cammino della Tartaruga *(nuovo nella v1.193)*
+
+Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Ogni tappa ha **4-5 esercizi di categorie diverse** e dura **al massimo 8 minuti**. Tappa dopo tappa si attraversano cinque fasi: 🌱 Prato → 🌳 Bosco → ⛰️ Collina → 🏔️ Montagna → 🏆 Stagno d'Oro.
+
+**Percorsi base**, proposti in automatico in base al tuo profilo:
+- 🌱 **La Passeggiata nel Prato**: dolce, per ripartire con calma (15 tappe)
+- 🌳 **Il Sentiero del Bosco**: equilibrato, un po' di tutto (18 tappe)
+- ⛰️ **La Scalata della Collina**: energico, per tartarughe allenate (20 tappe)
+
+**Percorsi speciali** (15 tappe ciascuno):
+- 🦴 **La Via della Schiena Dritta**: schiena, postura e collo
+- 🦢 **Il Ponte dell'Equilibrio**: passi sicuri e stabilità
+- 🦵 **La Strada delle Gambe Forti**: gambe, glutei e fiato
+- 🪑 **Il Giro della Poltrona**: tutto da seduti
+- 🧘 **Il Giardino Zen**: respiro, calma e scioltezza
+
+Finché è attivo, il Cammino prende il posto del piano nei giorni di allenamento. Lo vedi nel calendario e in Home, e ha un diario delle tappe. Se salti un giorno la tartaruga ti aspetta, **senza penalità**. Con l'AI attiva, dopo ogni tappa ricevi un parere del coach. Al traguardo scegli se affrontare un cammino più difficile o tornare al piano normale.
+
+---
+
+## 📲 Installazione
+
+Non serve nessuno store: si installa direttamente dal browser.
+
+**Android (Chrome)**
+1. Apri il [link dell'app](https://alby210amrg.github.io/turbotartaruga/TurboTartaruga.html).
+2. Tocca il menu **⋮** → **Installa app** (o *Aggiungi a schermata Home*).
+
+**iPhone / iPad (Safari)**
+1. Apri il link con **Safari**.
+2. Tocca **Condividi** (il quadrato con la freccia) → **Aggiungi alla schermata Home**.
+
+**Computer**
+- Chrome o Edge: icona **Installa** nella barra degli indirizzi. In alternativa, usala direttamente nel browser.
+
+Al primo avvio una breve procedura guidata ti chiede nome, età, livello e categorie preferite, e prepara il tuo piano.
+
+---
+
+## 🤖 AI Coach (facoltativo)
+
+L'app funziona benissimo anche senza AI. Per attivarla vai in **Impostazioni → AI Coach**, scegli il servizio e incolla la tua chiave API (ad esempio Google Gemini, che ha un piano gratuito: la guida è dentro l'app). La chiave resta salvata solo sul tuo dispositivo.
+
+---
+
+## 💾 I tuoi dati
+
+- Tutto è salvato nel browser del tuo dispositivo (localStorage).
+- Da **Impostazioni** puoi esportare un **backup** (file JSON) e ripristinarlo su un altro telefono.
+- Gli aggiornamenti arrivano da soli: quando esce una nuova versione compare un banner con le novità.
+
+---
+
+## 🛠️ Struttura del progetto
+
+| File | Ruolo |
+|---|---|
+| `TurboTartaruga.html` | Tutta l'app in un solo file: interfaccia, logica e database degli esercizi |
+| `sw.js` | Service worker per il funzionamento offline e la cache |
+| `version.json` | Versione corrente e note di rilascio mostrate nel banner di aggiornamento |
+| `manifest.json` | Configurazione dell'app installabile (nome, icone, colori) |
+| `images/exercises/` | Foto degli esercizi (nome file = ID esercizio, es. `b17.png`) |
+| `icon-*.png`, `logo-*.png` | Icone e logo |
+
+Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build: è un singolo file HTML.
+
+---
+
+## 📋 Versione
+
+**Versione attuale: 1.193** (build 202612141930, 14/12/2026)
+
+Novità principali:
+- 🗺️ Il Cammino della Tartaruga: 8 percorsi a tappe
+- 🤖 AI Coach nel menu Altro disattivato e guidato se non è configurato
+- 🐛 Diverse correzioni (Impostazioni, malus XP dei giorni saltati, primo avvio, badge, calendario)
+
+L'elenco completo delle modifiche è dentro l'app, in fondo alle **Impostazioni**, alla voce **📋 Cosa c'è di nuovo**.
+
+---
+
+> ⚠️ TurboTartaruga propone esercizi leggeri e accessibili, ma non sostituisce il parere di un medico. In caso di dubbi sulla tua salute, consulta un professionista prima di iniziare.
+
+*Fatta con ❤️ e tanta pazienza da tartaruga.* 🐢

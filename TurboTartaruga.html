@@ -131,7 +131,7 @@ body{font-family:var(--fb);font-size:var(--fs);background:var(--bg);color:var(--
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:0 10px 10px}
 .cd{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:42px}
 .cd-num{font-size:9px;font-weight:bold;line-height:1;color:var(--tlt)}.cd-ico{font-size:20px;line-height:1}
-.cd.rest{background:var(--bg2);color:var(--tlt)}.cd.workout{background:var(--g4);color:var(--g1)}
+.cd.rest{background:var(--bg2);color:var(--tlt)}.cd.workout{background:var(--g4);color:var(--g1)}.cd.cammino{background:#FFF3E0;color:#E65100}
 .cd.oriental{background:var(--b3);color:#0D47A1}.cd.stretching{background:#E8F4FD;color:#0277BD}
 [data-theme="dark"] .cd.stretching{background:#0D2744;color:#90CAF9}
 .cd.core{background:#FFF3E0;color:#E65100}[data-theme="dark"] .cd.core{background:#2A1A00;color:#FFB74D}
@@ -1073,6 +1073,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
     </div>
     <div id="cmp-tags" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px;max-width:300px"></div>
     <div id="cmp-muscles" style="font-size:12px;opacity:.8;margin-bottom:12px;max-width:300px;line-height:1.5;text-align:center"></div>
+    <div id="cmp-cammino" style="display:none;background:rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;width:100%;max-width:300px;margin-bottom:14px;text-align:center"></div>
     <div id="cmp-badges" style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:18px;max-width:290px"></div>
     <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px;align-items:center">
       <button class="btn btn-a btn-lg" onclick="go('feedback')" style="font-size:17px;width:100%">🐢 Per oggi è fatta!</button>
@@ -2676,6 +2677,7 @@ function go(scr){
   else if(scr==='chat')buildChatScreen();
   else if(scr==='scuola')buildScuola();else if(scr==='myworkouts')buildMyWorkouts();
   else if(scr==='zones')buildZonesScreen();
+  else if(scr==='cammino')buildCammino();
   // Keep back-button history in sync
   history.pushState({screen:scr},'',location.pathname+'#'+scr);
   setTimeout(_syncAllSliderPct,30);
@@ -3064,7 +3066,7 @@ function saveProfile(){
     goal:_wizData.goal||90,
     noFloor:_wizData.noFloor||false,
     categories:cats,restDays,
-    startDate:new Date().toISOString().slice(0,10)};
+    startDate:localDate()};
   // Routine settings from wizard
   P.morningRoutine=_wizData.morningRoutine||false;
   P.morningRoutineHour=_wizData.morningHour||7;
@@ -3692,6 +3694,8 @@ function _getPlanCatsAndRest(){
   let cats=(P.categories||['gambe','braccia','core','stretching','orientale']).filter(c=>c!=='riscaldamento');
   // Escludi dalla rotazione le categorie senza abbastanza esercizi validi date le zone dolenti attuali
   cats=_filterViableCategories(cats);
+  // Il Cammino della Tartaruga attivo: prende il posto del piano nei giorni di allenamento
+  if(typeof _camminoActive==='function'&&_camminoActive())cats=['cammino'];
   const urd=P.restDays||[0,6];
   const ard=_calcAutoRestDays(urd,P.level||'principiante');
   const restDays=[...new Set([...urd,...ard])];
@@ -3898,6 +3902,512 @@ function localDate(d){
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
 
+// ═══ IL CAMMINO DELLA TARTARUGA (v1.193) ═══════════════════════════════════
+// Percorsi a tappe: ogni tappa = 4-5 esercizi di categorie diverse, max 8 minuti.
+// Quando un cammino è attivo PRENDE IL POSTO DEL PIANO nei giorni di allenamento
+// (i giorni di riposo restano). Stato salvato in S.cammino → incluso in backup/export.
+// Se l'utente salta un giorno la tartaruga resta ferma sulla sua tappa: nessun malus.
+var CAMMINO_FASI=[
+  {key:'prato',icon:'🌱',nome:'Il Prato'},
+  {key:'bosco',icon:'🌳',nome:'Il Bosco'},
+  {key:'collina',icon:'⛰️',nome:'La Collina'},
+  {key:'montagna',icon:'🏔️',nome:'La Montagna'},
+  {key:'stagno',icon:'🏆',nome:"Lo Stagno d'Oro"}
+];
+var CAMMINO_MAX_SEC=480; // 8 minuti, pause comprese
+var CAMMINI=[
+  {id:'prato',tipo:'base',tier:0,icon:'🌱',nome:"La Passeggiata nel Prato",sotto:"Dolce · per ripartire con calma",
+   desc:"Per chi riparte da zero o preferisce andarci piano: movimenti semplici, un po' di equilibrio e tanto respiro. Niente fretta, la tartaruga ti tiene la zampa! 🐾",
+   tappe:15,warm:['riscaldamento'],main:['gambe','seduto','equilibrio','braccia','mobilita','orientale'],cool:['stretching','mobilita'],noFloor:true,aBase:-5},
+  {id:'bosco',tipo:'base',tier:1,icon:'🌳',nome:"Il Sentiero del Bosco",sotto:"Equilibrato · un po' di tutto",
+   desc:"Gambe, braccia, pancia e stretching in tappe sempre diverse: il percorso completo per chi si muove già un po' e vuole diventare costante, un passo alla volta.",
+   tappe:18,warm:['riscaldamento'],main:['gambe','core','braccia','equilibrio','cardio','postura'],cool:['stretching','mobilita'],aBase:0},
+  {id:'collina',tipo:'base',tier:2,icon:'⛰️',nome:"La Scalata della Collina",sotto:"Energico · per tartarughe allenate",
+   desc:"Per chi è già in forma e cerca una sfida: tappe più intense con gambe, core e cardio. Sempre al massimo 8 minuti, ma ogni secondo conta! 🔥",
+   tappe:20,warm:['riscaldamento'],main:['gambe','core','cardio','braccia','alzati'],cool:['stretching','mobilita'],aBase:5},
+  {id:'schiena',tipo:'speciale',icon:'🦴',nome:"La Via della Schiena Dritta",sotto:"Schiena, postura e collo",
+   desc:"Per chi passa tante ore seduto: postura, mobilità e allungamenti per sciogliere schiena, collo e spalle. Alla fine ti sentirai più alto di un centimetro! 😄",
+   tappe:15,warm:['riscaldamento','mobilita'],main:['postura','mobilita','core','orientale'],cool:['stretching'],aBase:0},
+  {id:'equilibrio',tipo:'speciale',icon:'🦢',nome:"Il Ponte dell'Equilibrio",sotto:"Passi sicuri e stabilità",
+   desc:"Per avere passi più sicuri e meno paura di inciampare: equilibrio, gambe e movimenti lenti ispirati al Tai Chi. Elegante come un cigno, saldo come una tartaruga! 🦢",
+   tappe:15,warm:['riscaldamento'],main:['equilibrio','gambe','orientale','alzati'],cool:['stretching','orientale'],noFloor:true,aBase:-5},
+  {id:'gambe',tipo:'speciale',icon:'🦵',nome:"La Strada delle Gambe Forti",sotto:"Gambe, glutei e fiato",
+   desc:"Per fare le scale senza fiatone e alzarti dalla sedia senza fatica: tappe dedicate a gambe, glutei ed equilibrio. Zampe da tartaruga d'acciaio! 💪",
+   tappe:15,warm:['riscaldamento'],main:['gambe','alzati','equilibrio','cardio'],cool:['stretching'],aBase:0},
+  {id:'poltrona',tipo:'speciale',icon:'🪑',nome:"Il Giro della Poltrona",sotto:"Tutto da seduti, zero pavimento",
+   desc:"Tutto il cammino si fa seduti su una sedia stabile: perfetto se stare in piedi a lungo è faticoso o se le ginocchia brontolano. Ci si allena anche senza alzarsi! 🪑",
+   tappe:15,warm:['riscaldamento','mobilita'],main:['seduto','mobilita','seduto','bottiglie'],cool:['seduto','stretching'],noFloor:true,seatedOnly:true,aBase:-5},
+  {id:'zen',tipo:'speciale',icon:'🧘',nome:"Il Giardino Zen",sotto:"Respiro, calma e scioltezza",
+   desc:"Movimenti lenti ispirati a Qi Gong e Tai Chi, respirazione e allungamenti dolci: il cammino giusto per staccare la testa e sciogliere le tensioni. Ommm... 🐢",
+   tappe:15,warm:['mobilita','riscaldamento'],main:['orientale','mobilita','equilibrio'],cool:['stretching','orientale'],aBase:0}
+];
+function _camminoDef(id){
+  for(var i=0;i<CAMMINI.length;i++)if(CAMMINI[i].id===id)return CAMMINI[i];
+  return null;
+}
+function _camminoActive(){
+  var r=S.cammino&&S.cammino.active;
+  return(r&&_camminoDef(r.id))?r:null;
+}
+function _camminoFase(n,tot){return Math.max(0,Math.min(4,Math.floor((n-1)*5/tot)));}
+function _camminoPause(){
+  var p=SET.pauseSec||20;
+  if(SET.voice&&SET.voiceDesc&&p<12)p=12;
+  return p;
+}
+function _camminoNomeRun(run){
+  var d=_camminoDef(run.id);if(!d)return'';
+  return d.nome+((run.bonus||0)>0?' · livello '+(run.bonus+1):'');
+}
+// Percorso consigliato in base al profilo (età, livello, mobilità; il peso conta solo
+// come fattore leggero e non viene mai mostrato all'utente)
+function _camminoSuggerito(){
+  var lv=P.level||'principiante',age=P.age||40,bmi=P.bmi||0;
+  var fragile=age>=70||bmi>=32||!!P.noFloor;
+  if(lv==='esperto')return(age>=65||bmi>=32)?'bosco':'collina';
+  if(lv==='intermedio')return fragile?'prato':'bosco';
+  return(age<50&&(!bmi||bmi<30)&&!P.noFloor)?'bosco':'prato';
+}
+// Pool di esercizi di una categoria, con tutti i filtri dell'utente
+function _camminoPool(def,cat,used){
+  var az=new Set(P.avoidZones||[]);
+  var av=new Set(P.avoided||[]);
+  var pool=DB.filter(function(e){return e.cat===cat&&!used.has(e.id)&&!av.has(e.id);});
+  if(def.seatedOnly&&cat!=='seduto')pool=pool.filter(function(e){return /sedut|sedia/i.test((e.n||'')+' '+(e.desc||''));});
+  if(def.noFloor||P.noFloor){var nf=pool.filter(function(e){return !e.floor;});if(nf.length||P.noFloor)pool=nf;}
+  pool=_filterByLevel(pool);
+  // Zone dolenti: qui niente fallback — se la categoria resta vuota si passa alla successiva
+  pool=pool.filter(function(e){return !(e.zones||[]).some(function(z){return az.has(z);});});
+  if(SET.onlyWithPhoto&&typeof getPhotoIds==='function'){
+    var ph=getPhotoIds();
+    if(ph&&ph.length>5){var ps=new Set(ph);var pp=pool.filter(function(e){return ps.has(e.id);});if(pp.length)pool=pp;}
+  }
+  return shuffleArr(pool);
+}
+function _camminoRot(arr,n){var k=(n-1)%arr.length;return arr.slice(k).concat(arr.slice(0,k));}
+// Genera la lista esercizi di una tappa: [{id,a,role}]
+function _camminoGenTappa(run,n){
+  var def=_camminoDef(run.id);if(!def)return[];
+  var tot=def.tappe,fase=_camminoFase(n,tot);
+  var cnt=(n<=Math.ceil(tot/3))?4:5;
+  var recent=new Set(run.recent||[]);
+  var used=new Set(),out=[],catsUsed=new Set();
+  var pick=function(cats,role,distinct){
+    for(var i=0;i<cats.length;i++){
+      if(distinct&&catsUsed.has(cats[i]))continue;
+      var pool=_camminoPool(def,cats[i],used);
+      if(!pool.length)continue;
+      var fresh=pool.filter(function(e){return !recent.has(e.id);});
+      var e=fresh[0]||pool[0];
+      used.add(e.id);catsUsed.add(e.cat);out.push({ex:e,role:role});
+      return true;
+    }
+    return false;
+  };
+  pick(_camminoRot(def.warm,n),'warm',false);
+  var rot=_camminoRot(def.main,n),nMain=cnt-2,got=0;
+  for(var k=0;k<rot.length&&got<nMain;k++){if(pick([rot[k]],'main',true))got++;}
+  // Zone dolenti/filtri hanno svuotato troppe categorie: ripesca senza vincolo di categoria diversa
+  for(var g=0;g<rot.length&&got<nMain;g++){if(pick([rot[g]],'main',false))got++;}
+  if(!pick(_camminoRot(def.cool,n),'cool',false))pick(['stretching','mobilita'],'cool',false);
+  // Ordine: riscaldamento → centrali → defaticamento
+  var order={warm:0,main:1,cool:2};
+  out.sort(function(x,y){return order[x.role]-order[y.role];});
+  // Tempi: crescono con la fase e il livello, ma il totale resta entro 8 minuti
+  var p=_camminoPause();
+  var lvAdd={principiante:0,intermedio:5,esperto:10}[P.level||'principiante']||0;
+  var a=35+(def.aBase||0)+lvAdd+fase*5+(run.bonus||0)*5;
+  if(P.age&&P.age>70)a-=5;
+  var len=Math.max(1,out.length);
+  var maxA=Math.floor((CAMMINO_MAX_SEC-p)/len)-p;
+  a=Math.max(25,Math.min(a,maxA,75));
+  return out.map(function(o){return{id:o.ex.id,a:(o.role==='warm'?Math.min(a,35):a),role:o.role};});
+}
+function _camminoSecTot(list){
+  var p=_camminoPause();
+  return list.reduce(function(s,x){return s+x.a+p;},p);
+}
+// Tappa di oggi: generata una sola volta al giorno, così anteprima, pre-sessione e sessione coincidono
+function _camminoTodayTappa(){
+  var run=_camminoActive();if(!run)return null;
+  var today=localDate();
+  if(!run.today||run.today.date!==today||run.today.n!==run.cur){
+    run.today={date:today,n:run.cur,exs:_camminoGenTappa(run,run.cur)};
+    save();
+  }
+  return run.today;
+}
+// Esercizi pronti per il timer (stesso formato di genSession)
+function _camminoSessionExs(){
+  var t=_camminoTodayTappa();if(!t)return null;
+  var p=_camminoPause();
+  var out=[];
+  t.exs.forEach(function(x){
+    var e=DB.find(function(d){return d.id===x.id;});
+    if(e)out.push(Object.assign({},e,{a:x.a,r:p}));
+  });
+  return out;
+}
+// Info per card Home / calendario
+function _camminoTodayInfo(){
+  var run=_camminoActive(),today=localDate();
+  if(run){
+    var def=_camminoDef(run.id);
+    var doneToday=(run.done||[]).filter(function(r){return r.date===today;}).pop();
+    var n=doneToday?doneToday.n:run.cur;
+    return{run:run,def:def,n:n,tot:def.tappe,fase:CAMMINO_FASI[_camminoFase(n,def.tappe)],doneToday:!!doneToday};
+  }
+  return null;
+}
+// Numero di tappa previsto per una data futura del piano (solo indicativo)
+function _camminoTappaPrevista(ds){
+  var run=_camminoActive();if(!run)return null;
+  var def=_camminoDef(run.id),today=localDate();
+  var tp=getTodayPlan();
+  var n=run.cur;
+  if(ds===today)return n;
+  var start=(tp&&tp.focus==='cammino'&&tp.done!==true)?1:0;
+  var cnt=(S.plan||[]).filter(function(p){return p.focus==='cammino'&&p.type==='workout'&&p.date>today&&p.date<ds;}).length;
+  var res=n+start+cnt;
+  return res<=def.tappe?res:null;
+}
+function camminoStart(id,bonus){
+  var d=_camminoDef(id);if(!d)return;
+  var cur=_camminoActive();
+  var msg=(cur?"Hai già un cammino in corso ("+_camminoNomeRun(cur)+", tappa "+cur.cur+"). Iniziandone uno nuovo, quello attuale verrà chiuso (le tappe fatte restano nello storico).\n\n":"")+
+    d.icon+" "+d.nome+((bonus||0)>0?" · livello "+(bonus+1):"")+"\n\n"+d.tappe+" tappe da massimo 8 minuti.\nFinché il cammino è attivo prende il posto del piano nei giorni di allenamento: i giorni di riposo restano.\nSe salti un giorno la tartaruga ti aspetta, nessuna penalità.\n\nPartiamo?";
+  if(!confirm(msg))return;
+  if(!S.cammino)S.cammino={};
+  if(cur){S.cammino.lasciati=(S.cammino.lasciati||[]).concat([{id:cur.id,bonus:cur.bonus||0,start:cur.start,end:localDate(),tappeFatte:(cur.done||[]).length}]).slice(-20);}
+  S.cammino.active={id:id,bonus:bonus||0,start:localDate(),cur:1,done:[],recent:[]};
+  S.cammino.pendingChoice=false;
+  appLog('CAMMINO: iniziato '+id+' bonus='+(bonus||0));
+  refreshPlan(true); // azione esplicita dell'utente con conferma → rigenerazione consentita
+  toast(d.icon+" Si parte! La tartaruga si mette in cammino 🐢",3500);
+  buildCammino();
+}
+function camminoStop(){
+  var cur=_camminoActive();if(!cur)return;
+  if(!confirm("Vuoi lasciare "+_camminoNomeRun(cur)+"?\n\nLe tappe fatte restano nello storico e il piano normale riparte da subito. Potrai sempre iniziare un nuovo cammino.")) return;
+  S.cammino.lasciati=(S.cammino.lasciati||[]).concat([{id:cur.id,bonus:cur.bonus||0,start:cur.start,end:localDate(),tappeFatte:(cur.done||[]).length}]).slice(-20);
+  S.cammino.active=null;
+  appLog('CAMMINO: lasciato '+cur.id+' alla tappa '+cur.cur);
+  refreshPlan(true);
+  toast("📅 Torniamo al piano normale. Il cammino ti aspetta quando vuoi! 🐢",3500);
+  buildCammino();
+}
+function _camminoNextHarder(last){
+  var d=_camminoDef(last.id);
+  if(d&&d.tipo==='base'){
+    var nx=CAMMINI.filter(function(c){return c.tipo==='base'&&c.tier===d.tier+1;})[0];
+    if(nx)return{id:nx.id,bonus:0};
+  }
+  return{id:last.id,bonus:(last.bonus||0)+1};
+}
+// Scelta a fine cammino: 'harder' = cammino più difficile, 'piano' = torna al piano normale
+function camminoChoice(what){
+  if(!S.cammino)return;
+  var last=S.cammino.lastFinished;
+  if(what==='harder'&&last){
+    var nx=_camminoNextHarder(last);
+    camminoStart(nx.id,nx.bonus);
+    if(_camminoActive())S.cammino.pendingChoice=false;
+  } else {
+    S.cammino.pendingChoice=false;save();
+    toast("📅 Perfetto, si torna al piano normale! 🐢");
+  }
+  var _h=document.getElementById('screen-home');if(_h&&_h.classList.contains('active'))buildHome();
+  var _c=document.getElementById('screen-cammino');if(_c&&_c.classList.contains('active'))buildCammino();
+}
+// Avanza di una tappa (chiamata da completeSession SOLO per il piano di oggi non ancora fatto)
+function _camminoAdvance(doneExs,min){
+  var run=_camminoActive();if(!run)return null;
+  var def=_camminoDef(run.id),n=run.cur,tot=def.tappe;
+  var rec={n:n,date:localDate(),dur:min,exs:doneExs.map(function(e){return e.id;})};
+  run.done=(run.done||[]).concat([rec]);
+  run.recent=(run.recent||[]).concat(rec.exs).slice(-15);
+  run.cur=n+1;run.today=null;
+  S.cammino.tappeTot=(S.cammino.tappeTot||0)+1;
+  var res={n:n,tot:tot,def:def,run:run,rec:rec,newFase:null,finished:false};
+  if(n>=tot){
+    res.finished=true;
+    S.cammino.completed=(S.cammino.completed||[]).concat([{id:run.id,bonus:run.bonus||0,start:run.start,end:localDate(),tappe:tot,done:run.done}]);
+    S.cammino.lastFinished={id:run.id,bonus:run.bonus||0};
+    S.cammino.active=null;
+    S.cammino.pendingChoice=true;
+  } else {
+    var f0=_camminoFase(n,tot),f1=_camminoFase(n+1,tot);
+    if(f1!==f0)res.newFase=CAMMINO_FASI[f1];
+  }
+  appLog('CAMMINO: tappa '+n+'/'+tot+' completata'+(res.finished?' — CAMMINO FINITO':''));
+  return res;
+}
+// Dopo il salvataggio della sessione: box nella schermata finale + parere AI
+function _camminoAfterComplete(res){
+  var box=document.getElementById('cmp-cammino');
+  if(!box)return;
+  if(!res){box.style.display='none';box.innerHTML='';return;}
+  if(res.finished){
+    refreshPlan(true); // il cammino è finito: dal giorno dopo torna il piano normale (oggi resta fatto)
+  }
+  var pct=Math.round(res.n/res.tot*100);
+  var h='<div style="font-size:15px;font-weight:bold;margin-bottom:6px">'+res.def.icon+' Tappa '+res.n+' di '+res.tot+' completata!</div>'+
+    '<div style="height:10px;background:rgba(255,255,255,.25);border-radius:100px;overflow:hidden;margin-bottom:6px"><div style="height:100%;width:'+pct+'%;background:#FFD54F;border-radius:100px"></div></div>'+
+    '<div style="font-size:12px;opacity:.9">'+_escHtml(_camminoNomeRun(res.run))+' · 🐢 la tartaruga avanza!</div>';
+  if(res.newFase)h+='<div style="margin-top:8px;font-size:13px;font-weight:bold">'+res.newFase.icon+' Benvenuto in '+_escHtml(res.newFase.nome)+'! Si sale di un gradino 💪</div>';
+  if(res.finished){
+    var nx=_camminoNextHarder({id:res.run.id,bonus:res.run.bonus||0});
+    var nd=_camminoDef(nx.id);
+    h+='<div style="margin-top:10px;font-size:14px;font-weight:bold">🏆 Sei arrivato allo Stagno d\'Oro! Cammino completato!</div>'+
+      '<div style="font-size:12px;opacity:.9;margin:4px 0 8px">Cosa facciamo adesso?</div>'+
+      '<div style="display:flex;flex-direction:column;gap:7px">'+
+      '<button onclick="camminoChoice(\'harder\')" style="background:#FFD54F;color:#5D4037;border:none;border-radius:100px;padding:10px 14px;font-family:var(--ft);font-size:13.5px;font-weight:bold;cursor:pointer">🚀 '+_escHtml(nd.nome)+(nx.bonus>0?' · livello '+(nx.bonus+1):'')+'</button>'+
+      '<button onclick="camminoChoice(\'piano\')" style="background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:100px;padding:9px 14px;font-family:var(--ff);font-size:13px;cursor:pointer">📅 Torno al piano normale</button></div>';
+  }
+  h+='<div id="cmp-cammino-ai" style="margin-top:10px;font-size:12.5px;line-height:1.5;text-align:left;display:none"></div>';
+  box.innerHTML=h;box.style.display='block';
+  if(_aiTextReady()){
+    var ai=document.getElementById('cmp-cammino-ai');
+    if(ai){ai.style.display='block';ai.textContent='🤖 Il coach sta guardando la tua tappa...';}
+    _camminoAIComment(res).then(function(txt){
+      var el=document.getElementById('cmp-cammino-ai');
+      if(txt){
+        res.rec.ai=txt;save();
+        if(el)el.textContent='🤖 '+txt;
+      } else if(el){el.style.display='none';}
+    });
+  }
+}
+// ── AI: chiamata testuale generica (stesso trasporto del report settimanale) ──
+function _aiTextReady(){
+  var key=(SET.aiKeys&&SET.aiKeys[SET.aiProvider||'gemini'])||SET.aiKey||'';
+  return !!SET.aiEnabled&&key.length>0&&navigator.onLine!==false&&typeof AI_PROVIDERS!=='undefined';
+}
+async function _aiText(prompt){
+  try{
+    var key=(SET.aiKeys&&SET.aiKeys[SET.aiProvider||'gemini'])||SET.aiKey||'';
+    var prov=AI_PROVIDERS[SET.aiProvider||'gemini'];
+    if(!prov||!key)return null;
+    var headers={'Content-Type':'application/json'};
+    if(prov.headers)Object.assign(headers,prov.headers(key));
+    else if(SET.aiProvider==='chatgpt')headers['Authorization']='Bearer '+key;
+    var r=await fetch(prov.endpoint(key,SET.aiGeminiModel||'gemini-2.5-flash'),{method:'POST',headers:headers,body:JSON.stringify(prov.buildBody(prompt))});
+    if(!r.ok){appLog('AI-TEXT: status '+r.status);return null;}
+    var data=await r.json();
+    var t=prov.parseResponse?prov.parseResponse(data):null;
+    return t?String(t).trim():null;
+  }catch(e){appLog('AI-TEXT: errore '+(e&&e.message||e));return null;}
+}
+async function _camminoAIComment(res){
+  var names=res.rec.exs.map(function(id){var e=DB.find(function(d){return d.id===id;});return e?e.n:id;}).join(', ');
+  var fase=CAMMINO_FASI[_camminoFase(res.n,res.tot)];
+  var prompt=[
+    "Sei il coach virtuale di TurboTartaruga 🐢: tono amichevole, mai giudicante, un po' scherzoso, spirito \"lento ma costante vince la gara\".",
+    (P.name||'L\'utente')+" ha appena completato la tappa "+res.n+" di "+res.tot+" del percorso \""+_camminoNomeRun(res.run)+"\" (fase: "+fase.nome+").",
+    "Esercizi fatti: "+names+". Durata: circa "+(res.rec.dur||1)+" minuti.",
+    res.finished?"È l'ULTIMA tappa: il cammino è completato, festeggia il traguardo.":(res.newFase?"Con questa tappa entra nella nuova fase \""+res.newFase.nome+"\".":"Mancano "+(res.tot-res.n)+" tappe al traguardo."),
+    "Scrivi un parere breve sulla tappa (massimo 45 parole): cosa hanno allenato questi esercizi e un piccolo consiglio pratico per la prossima tappa.",
+    "Solo testo normale, niente markdown, al massimo 2 emoji. Non dare consigli medici."
+  ].join('\n');
+  return await _aiText(prompt);
+}
+// ── Card in Home: stato del cammino / scelta finale / scoperta ──
+function _buildCamminoHomeCard(){
+  var tc=document.querySelector('#screen-home .today-card');
+  if(!tc||!tc.parentNode)return;
+  var el=document.getElementById('home-cammino-card');
+  if(!el){el=document.createElement('div');el.id='home-cammino-card';tc.parentNode.insertBefore(el,tc.nextSibling);}
+  var st=S.cammino||{};
+  var run=_camminoActive();
+  var css='margin:0 13px 10px;border-radius:var(--radius);padding:12px 14px;cursor:pointer;';
+  if(run){
+    var def=_camminoDef(run.id),fatte=(run.done||[]).length,pct=Math.round(fatte/def.tappe*100);
+    var fase=CAMMINO_FASI[_camminoFase(Math.max(1,run.cur),def.tappe)];
+    el.style.cssText=css+'background:linear-gradient(135deg,#FFF8E1,#FFECB3);border:2px solid #FFCA28';
+    el.setAttribute('onclick',"go('cammino')");
+    el.innerHTML='<div style="display:flex;align-items:center;gap:10px"><div style="font-size:30px">🐢</div><div style="flex:1;min-width:0">'+
+      '<div style="font-size:13.5px;font-weight:bold;color:#5D4037">'+def.icon+' '+_escHtml(_camminoNomeRun(run))+'</div>'+
+      '<div style="font-size:11.5px;color:#8D6E63;margin:2px 0 6px">'+fase.icon+' '+_escHtml(fase.nome)+' · '+fatte+' di '+def.tappe+' tappe</div>'+
+      '<div style="height:8px;background:rgba(93,64,55,.15);border-radius:100px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#66BB6A,#FFB300);border-radius:100px"></div></div>'+
+      '</div><div style="font-size:18px;color:#8D6E63">›</div></div>';
+    el.style.display='block';
+  } else if(st.pendingChoice&&st.lastFinished){
+    var ld=_camminoDef(st.lastFinished.id)||{icon:'🏆',nome:'Il Cammino'};
+    el.style.cssText=css+'background:linear-gradient(135deg,#FFF8E1,#FFE082);border:2px solid #FFB300;cursor:default';
+    el.removeAttribute('onclick');
+    el.innerHTML='<div style="font-size:14px;font-weight:bold;color:#5D4037;margin-bottom:4px">🏆 Hai completato '+_escHtml(ld.nome)+'!</div>'+
+      '<div style="font-size:12px;color:#8D6E63;margin-bottom:9px">La tartaruga è arrivata allo Stagno d\'Oro. E adesso?</div>'+
+      '<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn btn-p" style="flex:1;font-size:12.5px;padding:9px 8px" onclick="camminoChoice(\'harder\')">🚀 Cammino più difficile</button>'+
+      '<button class="btn" style="flex:1;font-size:12.5px;padding:9px 8px;background:var(--card);border:1.5px solid var(--bdr)" onclick="camminoChoice(\'piano\')">📅 Piano normale</button></div>';
+    el.style.display='block';
+  } else if(!st.discoverHidden&&!(st.completed||[]).length){
+    el.style.cssText=css+'background:var(--card);border:2px dashed #FFCA28';
+    el.setAttribute('onclick',"go('cammino')");
+    el.innerHTML='<div style="display:flex;align-items:center;gap:10px"><div style="font-size:28px">🗺️</div><div style="flex:1">'+
+      '<div style="font-size:13px;font-weight:bold;color:var(--text)">Nuovo! Il Cammino della Tartaruga <span style="font-size:9.5px;background:#FFB300;color:#fff;padding:1px 6px;border-radius:100px;vertical-align:middle">NUOVO</span></div>'+
+      '<div style="font-size:11.5px;color:var(--tlt);margin-top:2px">Percorsi a tappe da 8 minuti verso lo Stagno d\'Oro</div></div>'+
+      '<button onclick="event.stopPropagation();_camminoHideDiscover()" style="background:none;border:none;font-size:16px;color:var(--tlt);cursor:pointer;padding:4px" aria-label="Nascondi">✕</button></div>';
+    el.style.display='block';
+  } else {
+    el.style.display='none';el.innerHTML='';
+  }
+}
+function _camminoHideDiscover(){
+  if(!S.cammino)S.cammino={};
+  S.cammino.discoverHidden=true;save();
+  var el=document.getElementById('home-cammino-card');if(el)el.style.display='none';
+  toast("🗺️ Trovi sempre il Cammino in Altro 🐢");
+}
+// ── Schermata del Cammino ──
+function buildCammino(){
+  var body=document.getElementById('cammino-body');if(!body)return;
+  var st=S.cammino||{};
+  var run=_camminoActive();
+  var h='';
+  if(run){
+    var def=_camminoDef(run.id),fatte=(run.done||[]).length;
+    var curFase=_camminoFase(Math.min(run.cur,def.tappe),def.tappe);
+    h+='<div class="card" style="background:linear-gradient(135deg,#FFF8E1,#FFECB3);border:2px solid #FFCA28">'+
+      '<div style="font-size:17px;font-weight:bold;color:#5D4037">'+def.icon+' '+_escHtml(_camminoNomeRun(run))+'</div>'+
+      '<div style="font-size:12px;color:#8D6E63;margin:3px 0 10px">Iniziato il '+new Date(run.start.replace(/-/g,'/')).toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' · '+fatte+' di '+def.tappe+' tappe fatte</div>';
+    // Fasi
+    h+='<div style="display:flex;justify-content:space-between;margin-bottom:10px">'+CAMMINO_FASI.map(function(f,i){
+      var on=i===curFase,past=i<curFase;
+      return'<div style="flex:1;text-align:center;opacity:'+(on||past?'1':'.4')+'"><div style="font-size:'+(on?'26px':'20px')+'">'+f.icon+'</div><div style="font-size:9.5px;color:#5D4037;font-weight:'+(on?'bold':'normal')+'">'+_escHtml(f.nome)+'</div></div>';
+    }).join('')+'</div>';
+    // Sentiero a pietre
+    h+='<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:6px">';
+    for(var i=1;i<=def.tappe;i++){
+      var done=i<run.cur,isCur=i===run.cur;
+      h+='<div title="Tappa '+i+'" style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:'+(isCur?'18px':'11px')+';font-weight:bold;'+
+        (done?'background:#66BB6A;color:#fff':isCur?'background:#fff;border:2.5px solid #FFB300':'background:rgba(93,64,55,.1);color:#8D6E63')+'">'+(done?'✓':isCur?'🐢':(i===def.tappe?'🏆':i))+'</div>';
+    }
+    h+='</div></div>';
+    // Tappa di oggi
+    var tp=getTodayPlan();
+    var info=_camminoTodayInfo();
+    h+='<div class="card"><div class="card-title">🥾 Tappa di oggi</div>';
+    if(tp.type==='rest'){
+      h+='<div style="font-size:13px;color:var(--tmid);line-height:1.5">😴 Oggi è giorno di riposo: anche la tartaruga si ferma a fare merenda. La tappa '+run.cur+' ti aspetta al prossimo allenamento!</div>';
+    } else if(info&&info.doneToday){
+      h+='<div style="font-size:13px;color:var(--tmid);line-height:1.5">✅ Tappa di oggi completata! Ci vediamo alla prossima per la tappa '+run.cur+'. 🐢</div>';
+    } else {
+      var t=_camminoTodayTappa();
+      var min=Math.max(1,Math.round(_camminoSecTot(t.exs)/60));
+      h+='<div style="font-size:12.5px;color:var(--tlt);margin-bottom:6px">Tappa '+t.n+' · '+t.exs.length+' esercizi · circa '+min+' minuti</div>';
+      t.exs.forEach(function(x,k){
+        var e=DB.find(function(d){return d.id===x.id;})||{n:x.id,cat:''};
+        var ci=CAT_INFO[e.cat]||{icon:'💪',label:e.cat};
+        h+='<div style="display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13px;color:var(--text)"><span style="color:var(--g1);font-weight:bold;min-width:16px">'+(k+1)+'.</span><span>'+ci.icon+'</span><span style="flex:1">'+_escHtml(e.n)+'</span><span style="font-size:11px;color:var(--tlt)">'+x.a+'s</span></div>';
+      });
+      if(tp.focus==='cammino')h+='<button class="btn btn-p btn-full" style="margin-top:10px" onclick="T.feeling=\'piano\';go(\'presession\')">▶️ Parti con la tappa '+t.n+'</button>';
+    }
+    h+='</div>';
+    // Diario delle tappe
+    var diario=(run.done||[]).slice().reverse();
+    if(diario.length){
+      h+='<div class="card"><div class="card-title">📔 Diario del cammino</div>';
+      diario.forEach(function(r){
+        h+='<div style="padding:7px 0;border-bottom:1px solid var(--bdr)"><div style="font-size:12.5px;font-weight:bold;color:var(--text)">Tappa '+r.n+' · '+new Date(r.date.replace(/-/g,'/')).toLocaleDateString('it-IT',{day:'numeric',month:'short'})+(r.dur?' · '+r.dur+' min':'')+'</div>'+
+          (r.ai?'<div style="font-size:12px;color:var(--tmid);margin-top:3px;line-height:1.45">🤖 '+_escHtml(r.ai)+'</div>':'')+'</div>';
+      });
+      h+='</div>';
+    }
+    h+='<button class="btn btn-full" style="background:var(--card);border:1.5px solid var(--bdr);color:var(--tmid);margin-bottom:16px" onclick="camminoStop()">🚪 Lascia il cammino e torna al piano</button>';
+  } else if(st.pendingChoice&&st.lastFinished){
+    var ld=_camminoDef(st.lastFinished.id);
+    var nx=_camminoNextHarder(st.lastFinished),nd=_camminoDef(nx.id);
+    h+='<div class="card" style="background:linear-gradient(135deg,#FFF8E1,#FFE082);border:2px solid #FFB300;text-align:center">'+
+      '<div style="font-size:44px">🏆</div><div style="font-size:16px;font-weight:bold;color:#5D4037">Hai completato '+_escHtml(ld?ld.nome:'il cammino')+'!</div>'+
+      '<div style="font-size:12.5px;color:#8D6E63;margin:6px 0 12px">La tartaruga è arrivata allo Stagno d\'Oro. E adesso?</div>'+
+      '<button class="btn btn-p btn-full" style="margin-bottom:8px" onclick="camminoChoice(\'harder\')">🚀 '+_escHtml(nd.nome)+(nx.bonus>0?' · livello '+(nx.bonus+1):'')+'</button>'+
+      '<button class="btn btn-full" style="background:var(--card);border:1.5px solid var(--bdr)" onclick="camminoChoice(\'piano\')">📅 Torno al piano normale</button></div>';
+  }
+  if(!run){
+    h+='<p style="font-size:13px;color:var(--tlt);line-height:1.55;margin:2px 2px 12px">Scegli un percorso: ogni tappa ha 4-5 esercizi diversi e dura al massimo 8 minuti. Si fa una tappa al giorno, nei giorni di allenamento, e il cammino prende il posto del piano finché non arrivi al traguardo. Se salti un giorno la tartaruga ti aspetta: nessuna penalità! 🐢</p>';
+  } else {
+    h+='<div style="font-size:13px;font-weight:bold;color:var(--tmid);margin:4px 2px 8px">Altri percorsi</div>';
+  }
+  var sug=_camminoSuggerito();
+  var fattiCnt={};(st.completed||[]).forEach(function(c){fattiCnt[c.id]=(fattiCnt[c.id]||0)+1;});
+  var cardPerc=function(c,isSug){
+    var isCur=run&&run.id===c.id;
+    return'<div class="card" style="'+(isSug?'border:2px solid var(--g1);':'')+'">'+
+      (isSug?'<div style="display:inline-block;background:var(--g1);color:#fff;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:100px;margin-bottom:6px">✨ CONSIGLIATO PER TE</div>':'')+
+      '<div style="display:flex;gap:10px;align-items:flex-start"><div style="font-size:30px;line-height:1">'+c.icon+'</div><div style="flex:1;min-width:0">'+
+      '<div style="font-size:15px;font-weight:bold;color:var(--text)">'+_escHtml(c.nome)+'</div>'+
+      '<div style="font-size:11.5px;color:var(--g1);font-weight:bold;margin:2px 0 5px">'+_escHtml(c.sotto)+' · '+c.tappe+' tappe</div>'+
+      '<div style="font-size:12.5px;color:var(--tmid);line-height:1.5">'+_escHtml(c.desc)+'</div>'+
+      (fattiCnt[c.id]?'<div style="font-size:11px;color:var(--g1);margin-top:5px">✅ Completato '+fattiCnt[c.id]+(fattiCnt[c.id]===1?' volta':' volte')+'</div>':'')+
+      (isCur?'<div style="font-size:12px;font-weight:bold;color:#E65100;margin-top:8px">🐢 È il tuo cammino attuale</div>':
+        '<button class="btn btn-p btn-full" style="margin-top:9px;font-size:13.5px;padding:10px" onclick="camminoStart(\''+c.id+'\',0)">🗺️ Inizia questo cammino</button>')+
+      '</div></div></div>';
+  };
+  var sd=_camminoDef(sug);
+  if(!run)h+=cardPerc(sd,true);
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--tlt);text-transform:uppercase;letter-spacing:.5px;margin:12px 2px 6px">🌿 Percorsi base</div>';
+  CAMMINI.filter(function(c){return c.tipo==='base'&&(run||c.id!==sug);}).forEach(function(c){h+=cardPerc(c,false);});
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--tlt);text-transform:uppercase;letter-spacing:.5px;margin:12px 2px 6px">🎯 Percorsi speciali</div>';
+  CAMMINI.filter(function(c){return c.tipo==='speciale';}).forEach(function(c){h+=cardPerc(c,false);});
+  body.innerHTML=h;
+}
+// ── AI Coach nel menu Altro: grigio se non configurato ──
+function _aiKeyOk(){return(((SET.aiKeys&&SET.aiKeys[SET.aiProvider||'gemini'])||SET.aiKey||'')+'').length>0;}
+function _syncAltroAI(){
+  var row=document.getElementById('altro-ai-row');if(!row)return;
+  var on=!!SET.aiEnabled&&_aiKeyOk()&&SET.aiFeature_chat!==false;
+  row.style.opacity=on?'':'0.45';
+  row.dataset.ready=on?'1':'0';
+  var sv=document.getElementById('altro-ai-sval');
+  if(sv)sv.textContent=on?'Chatta con il tuo coach virtuale':
+    (!SET.aiEnabled?'Non attivo · tocca per attivarlo':
+     !_aiKeyOk()?'Manca la chiave API · tocca per configurarla':'Chat disattivata · tocca per riattivarla');
+}
+function altroOpenAI(){
+  var row=document.getElementById('altro-ai-row');
+  closeAltroSheet();
+  if(row&&row.dataset.ready==='1'){openAIChat();return;}
+  toast("🤖 Per usare l'AI Coach attivalo e inserisci la chiave in Impostazioni → AI Coach",4500);
+  go('settings');
+  setTimeout(function(){
+    var b=document.getElementById('acc-ai');
+    if(b&&!b.classList.contains('open'))toggleAcc('acc-ai');
+    var hd=b&&b.previousElementSibling;
+    if(hd&&hd.scrollIntoView)hd.scrollIntoView({behavior:'smooth',block:'start'});
+  },300);
+}
+// ── Pre-sessione: per la tappa del cammino niente scelta minuti, si mostra la tappa ──
+function _camminoPresession(focus){
+  var wrap=document.getElementById('dur-opts');if(!wrap)return;
+  var ttl=wrap.parentNode&&wrap.parentNode.querySelector('.card-title');
+  var run=_camminoActive();
+  var tp=getTodayPlan();
+  if(focus!=='cammino'||!run||tp.done===true){if(ttl)ttl.textContent='⏱ Durata';return;}
+  var def=_camminoDef(run.id);
+  var t=_camminoTodayTappa();
+  var min=Math.max(1,Math.round(_camminoSecTot(t.exs)/60));
+  var exs=t.exs.map(function(x){return DB.find(function(d){return d.id===x.id;});}).filter(Boolean);
+  if(ttl)ttl.textContent='🗺️ La tappa di oggi';
+  wrap.innerHTML='<div style="flex:1;padding:12px 13px;border-radius:14px;border:2.5px solid #FFB300;background:#FFF8E1;text-align:left">'+
+    '<div style="font-size:14px;font-weight:bold;color:#5D4037">Tappa '+t.n+' di '+def.tappe+' · circa '+min+' min</div>'+
+    '<div style="font-size:11.5px;color:#8D6E63;margin:2px 0 7px">'+def.icon+' '+_escHtml(_camminoNomeRun(run))+'</div>'+
+    exs.map(function(e,i){var ci=CAT_INFO[e.cat]||{icon:'💪'};return'<div style="font-size:12.5px;color:#5D4037;padding:2px 0">'+(i+1)+'. '+ci.icon+' '+_escHtml(e.n)+'</div>';}).join('')+
+    '</div>';
+  T.dur=8;T._durManuallyPicked=true;_updateStartBtnStyle();
+  var fi=document.getElementById('ps-focus-info');
+  if(fi)fi.innerHTML='🗺️ <strong>Il Cammino della Tartaruga</strong> — tappa '+t.n;
+  var needsChair=def.seatedOnly||exs.some(function(e){return e.cat==='seduto';});
+  var needsElastic=exs.some(function(e){return e.cat==='elastici';});
+  var warnEl=document.getElementById('ps-equipment-warn');
+  var titleEl=document.getElementById('ps-equip-title');
+  var descEl=document.getElementById('ps-equip-desc');
+  if(warnEl){
+    warnEl.style.display=(needsChair||needsElastic)?'block':'none';
+    if(needsChair){if(titleEl)titleEl.textContent='🪑 Prepara la sedia!';if(descEl)descEl.textContent='In questa tappa ci sono esercizi da seduto: usa una sedia stabile.';}
+    else if(needsElastic){if(titleEl)titleEl.textContent="🎽 Prepara l'elastico!";if(descEl)descEl.textContent='In questa tappa si usano gli elastici.';}
+  }
+}
+
 // ═══ HOME ═══
 // ─── AI FORWARD DECLARATIONS (garantisce disponibilità prima di buildHome) ──
 // Stub functions ridefinite dalle implementazioni complete più avanti
@@ -3964,6 +4474,7 @@ function buildHome(){
   _buildQuickStats();
   _buildActivityChart();
   _buildTodayDoneSessions();
+  try{_buildCamminoHomeCard();}catch(_cmErr){appLog('CAMMINO: errore card home '+_cmErr.message);}
   _buildWeeklyReportBox();
   if(typeof _suggestDuration==='function'){
     const _tc=document.querySelector('.today-card');
@@ -4077,7 +4588,9 @@ function buildHome(){
       }
     } else {
       // Non mostrare al primo giorno (utente senza storia)
-      if(!S.last&&!S.tot){_noSessBanner.style.display='none';return;}
+      // FIX v1.193: qui c'era un 'return' che al primo avvio (nessuna sessione) interrompeva TUTTA
+      // buildHome: mascotte, card Piano Oggi e controlli successivi non venivano mai aggiornati.
+      const _firstDayNB=!S.last&&!S.tot;
       // Solo sessioni reali (non routine/riposo volontario)
       const _hasRealSession=S.history&&S.history.some(h=>h.date===_todayStr&&
         h.type!=='riposo_vol'&&h.type!=='mattino'&&h.type!=='presonno');
@@ -4089,7 +4602,7 @@ function buildHome(){
         // Mostra 2 ore dopo l'orario medio dell'utente (es. se si allena alle 8, mostra dalle 10)
         _showFromHour=Math.min(_timing.avgHour+2, 20);
       }
-      _noSessBanner.style.display=(!_hasRealSession&&_curHour>=_showFromHour)?'flex':'none';
+      _noSessBanner.style.display=(!_firstDayNB&&!_hasRealSession&&_curHour>=_showFromHour)?'flex':'none';
     }
   }
   checkBackupReminder();
@@ -4126,6 +4639,11 @@ const hsEl=document.getElementById('home-streak');if(hsEl)hsEl.textContent=typeo
   document.getElementById('today-focus').textContent=(tp.type==='rest'?'Giorno di riposo 😴':ci.label);
   const subs={gambe:'Rafforza gambe e glutei! 🦵',braccia:'Potenzia braccia e spalle! 💪',core:'Rinforza il core! 🎯',stretching:'Allungati e rilassati! 🤸',orientale:'Respira e trova l\'equilibrio! 🧘',seduto:'Allenati comodamente seduto! 🪑',elastici:'Allenamento con elastici! 🎽',cardio:'Cardio e boxe leggera! 🥊',presonno:'Rilassati prima di dormire! 😴',postura:'Corregi la postura, stai meglio! 🪑+',mobilita:'Mobilità articolare — ginocchio, spalle, anca! 🦴',misto:'Allenamento completo misto! 🌈',misto_plus:'Corpo libero + esercizi da seduto! 🪑💪',riposo:'Oggi riposi — ci vediamo domani! 😴'};
   document.getElementById('today-sub').textContent=subs[tp.focus]||'Allenamento di oggi!';
+  if(tp.focus==='cammino'){
+    var _cmi=_camminoTodayInfo();
+    if(_cmi){document.getElementById('today-focus').textContent='🗺️ Tappa '+_cmi.n+' di '+_cmi.tot;document.getElementById('today-sub').textContent=_cmi.def.icon+' '+_cmi.def.nome+' · '+_cmi.fase.icon+' '+_cmi.fase.nome;}
+    else{document.getElementById('today-focus').textContent='Il Cammino';document.getElementById('today-sub').textContent='🏆 Cammino completato: scegli il prossimo passo!';}
+  }
   // Controlla se la sessione di oggi è già stata fatta
   const today_bh=localDate();
   // Controlla se oggi è già stata fatta una sessione
@@ -4607,6 +5125,7 @@ function buildPresession(){
       if(descEl)descEl.textContent='Questa sessione usa gli elastici da allenamento — tienili a portata di mano prima di iniziare.';
     }
   } else if(warnEl){warnEl.style.display='none';}
+  _camminoPresession(focus);
 }
 // Indice (0/1/2) tra le durate proposte per il livello attuale, in base a sessioni fatte/BMI/streak
 function _suggestDurationIdx(){
@@ -4695,6 +5214,11 @@ function startTraining(){
   let focus=T.feeling&&T.feeling!=='piano'?T.feeling:tp.focus;
   if(T.feeling==='stanco_mini')focus='stretching';
   if(T.feeling==='misto_plus')focus='misto_plus';
+  if(focus==='cammino'){
+    // Tappa già fatta oggi o cammino non più attivo: sessione mista extra (non avanza il cammino)
+    if(!_camminoActive()||tp.done===true){if(_camminoActive())toast('🗺️ La tappa di oggi è già fatta: ti preparo una sessione mista extra 🐢',3500);focus='misto';}
+    else T.dur=8;
+  }
   T.sesType=focus;T.exs=genSession(focus);T.idx=0;T.paused=false;T.t0=Date.now();riservaDone=false;requestWakeLock();
   // Show first exercise preview in rest screen before starting
   T.phase='rst';showRestPreview(0, ()=>doShowEx(0));
@@ -5404,6 +5928,7 @@ function checkProfileUpdateNeeded(){
 
 // ═══ SESSION GENERATION ═══
 function genSession(focus){
+  if(focus==='cammino'){var _cme=_camminoActive()?_camminoSessionExs():null;if(_cme&&_cme.length)return _cme;focus='misto';}
   const beg=P.level==='principiante';
   const expert=P.level==='esperto';
   const dur=T.dur||12;
@@ -6006,7 +6531,7 @@ function completeSession(){
   if(T.sesType==='orientale')S.ori++;
   if(T.sesType==='seduto'||T.sesType==='misto_plus')S.sed=(S.sed||0)+1;
   // Track all categories in catSet for badge checking
-  if(T.sesType&&!['riposo','riposo_vol','misto','misto_plus'].includes(T.sesType)){
+  if(T.sesType&&!['riposo','riposo_vol','misto','misto_plus','cammino','ai_coach','myw'].includes(T.sesType)){
     if(!S.catSet)S.catSet=[];
     if(!S.catSet.includes(T.sesType))S.catSet.push(T.sesType);
   }
@@ -6023,9 +6548,16 @@ function completeSession(){
   const _seas=_m>=2&&_m<=4?'spring':_m>=5&&_m<=7?'summer':_m>=8&&_m<=10?'autumn':'winter';
   if(!S.seasons)S.seasons={spring:0,summer:0,autumn:0,winter:0};
   S.seasons[_seas]=(S.seasons[_seas]||0)+1;}
-  if(!S.catSet)S.catSet=[];
-  if(!S.catSet.includes(T.sesType))S.catSet.push(T.sesType);
+  // FIX v1.193: rimossa una seconda aggiunta INCONDIZIONATA a catSet che inseriva anche misto/ai_coach/myw
+  // e falsava il badge Tuttologo. Per il Cammino contano le categorie reali degli esercizi fatti.
+  if(T.sesType==='cammino'){if(!S.catSet)S.catSet=[];T.exs.forEach(function(e){if(e&&e.cat&&!e._transition&&!e._skipped&&e.cat!=='riscaldamento'&&!S.catSet.includes(e.cat))S.catSet.push(e.cat);});}
   updateStreak();
+  // Il Cammino: avanza di una tappa SOLO se è la sessione del piano di oggi non ancora completata
+  var _cmRes=null;
+  {const _tpe=getTodayPlan();
+   if(T.sesType==='cammino'&&T.feeling==='piano'&&_tpe&&_tpe.focus==='cammino'&&_tpe.done!==true&&_camminoActive()){
+     _cmRes=_camminoAdvance(T.exs.filter(function(e){return !e._transition&&!e._skipped;}),Math.max(1,Math.round((Date.now()-T.t0)/60000)));
+   }}
   const newBadges=checkBadges();
   const min=Math.max(1,Math.round((Date.now()-T.t0)/60000));
   // Collect done exercises (excluding transitions)
@@ -6046,7 +6578,7 @@ function completeSession(){
     date:today,type:T.sesType,focus:T.sesType,
     icon:(T.feeling==='myw'&&T.mywEmoji)?T.mywEmoji:(CAT_INFO[T.sesType]?.icon||'💪'),
     dur:min,exCount:exCnt,xp:xpGain,
-    feeling:T.feeling,boost:riservaDone&&T.sesType!=='mattino'&&T.sesType!=='presonno',planned:tp.focus,
+    feeling:T.feeling,boost:riservaDone&&T.sesType!=='mattino'&&T.sesType!=='presonno',planned:tp.focus,tappa:_cmRes?_cmRes.n:null,
     hour:new Date().getHours(), // ← store hour for timing analysis
     cats,tags,
     exercises:doneExs.map(e=>({id:e.id,n:e.n,cat:e.cat}))
@@ -6054,7 +6586,9 @@ function completeSession(){
   // Segna done SOLO se l'utente ha esplicitamente seguito il piano (T.feeling==='piano')
   // Scelgo io!, Le mie Tartarughe, AI Coach, Sessione Mattino ecc. sono sessioni extra
   // e NON devono marcare il piano giornaliero come completato
-  const planEntry=S.plan.find(p=>p.date===today);
+  // Stessa entry usata ovunque (getTodayPlan = ultima entry di oggi)
+  const _tpNow=getTodayPlan();
+  const planEntry=_tpNow.date===today?_tpNow:null;
   if(planEntry&&T.feeling==='piano'){
     planEntry.done=true;
   } else if(planEntry){
@@ -6107,28 +6641,33 @@ function completeSession(){
     wrap.appendChild(el);beep(880,.25,.3);
   });
   go('complete');
+  try{_camminoAfterComplete(_cmRes);}catch(_cmE){appLog('CAMMINO: errore box finale '+_cmE.message);}
   // Session done — cancel today's notification if pending
   
 }
 function calcSkippedSessions(){
   // Count planned workout days in the past that have no history entry
   const today=localDate(); // use local date, not UTC
-  let consecutive=0;
+  let consecutive=0,consecMalus=0;
   let totalSkipped=0;
   const sorted=[...(S.plan||[])].filter(p=>p.type!=='rest'&&p.date<today).sort((a,b)=>b.date.localeCompare(a.date));
   for(const p of sorted){
     const done=(S.history||[]).some(h=>h.date===p.date&&h.type!=='riposo_vol');
-    if(!done){consecutive++;totalSkipped++;}
+    if(!done){consecutive++;totalSkipped++;if(p.focus!=='cammino')consecMalus++;}
     else break;
   }
   S.skipped=consecutive;
   S.skippedTotal=totalSkipped;
   appLog('SKIP-DEBUG: plan.length='+(S.plan||[]).length+' sorted.length='+sorted.length+' consecutive='+consecutive+' primi3plan='+(S.plan||[]).slice(0,3).map(p=>p.date+':'+p.type).join(','));
   // XP malus: each skipped day beyond 2 costs 10 XP (min 0)
-  if(consecutive>2){
-    const malus=(consecutive-2)*10;
-    if(typeof S.xp==='number'&&!isNaN(S.xp)&&S.xp>0){S.xp=Math.max(0,S.xp-malus);}
-  }
+  // FIX v1.193: prima il malus veniva sottratto di nuovo a OGNI buildHome (2 volte per apertura
+  // + ad ogni ritorno in primo piano) e gli XP calavano senza fine. Ora ogni giorno saltato oltre
+  // il 2° costa 10 XP UNA sola volta. I giorni del Cammino non danno malus.
+  const _due=Math.max(0,consecMalus-2);
+  if(typeof S._skipMalusCharged!=='number')S._skipMalusCharged=_due; // dati vecchi: nessun addebito retroattivo
+  if(_due<S._skipMalusCharged)S._skipMalusCharged=_due; // serie di giorni saltati interrotta
+  const _newMalus=_due-S._skipMalusCharged;
+  if(_newMalus>0&&typeof S.xp==='number'&&!isNaN(S.xp)){S.xp=Math.max(0,S.xp-_newMalus*10);S._skipMalusCharged=_due;appLog('SKIP: malus -'+(_newMalus*10)+' XP (una tantum)');}
   save();
 }
 function updateStreak(){
@@ -6157,8 +6696,8 @@ function updateStreak(){
       const diff=Math.round((new Date(today)-new Date(S.last))/86400000);
       if(diff>1){
         // Check voluntary rest (preserves streak for 1 day)
-        const yest=new Date(today);yest.setDate(yest.getDate()-1);
-        const yStr=yest.toISOString().slice(0,10);
+        const yest=new Date(today.replace(/-/g,'/'));yest.setDate(yest.getDate()-1);
+        const yStr=localDate(yest);
         const volRest=S.days.includes(yStr+'_volrest');
         if(!volRest)S.str=0;
       }
@@ -6469,6 +7008,7 @@ function buildCal(){
         icoHtml=`<div class="cd-ico">${ico}</div>`+icoExtra;
         const lbl=first.type==='riposo_vol'?'Riposo volontario':ci.label||first.type;
         tipLines.push('✅ '+lbl);
+        if(first.tappa)tipLines.push('🥾 Tappa '+first.tappa+' del Cammino');
         if(first.dur)tipLines.push('⏱️ '+first.dur+' minuti');
         if(first.exCount)tipLines.push('💪 '+first.exCount+' esercizi');
         if(first.xp)tipLines.push('⭐ +'+first.xp+' XP');
@@ -6497,7 +7037,9 @@ function buildCal(){
       if(planEntry.type!=='rest'){
         planned++;
         icoHtml=`<div class="cd-ico">${planEntry.icon||ci.icon}</div>`;
-        tipLines.push(isFuture?'📅 Pianificato: ':'📋 ')+(ci.label||planEntry.focus);
+        // FIX v1.193: prima l'etichetta finiva fuori da push() e il tooltip mostrava solo "Pianificato:"
+        tipLines.push((isFuture?'📅 Pianificato: ':'📋 ')+(ci.label||planEntry.focus));
+        if(planEntry.focus==='cammino'&&ds>=today){const _tn=_camminoTappaPrevista(ds);tipLines.push(_tn?'🥾 Tappa '+_tn:'🏁 Dopo il traguardo');}
       } else {
         const restIcon=planEntry.icon||'😴';
         const isAuto=planEntry.restKind==='auto';
@@ -7030,7 +7572,7 @@ function buildSettings(){
   if(rdWrap){const dn=['Do','Lu','Ma','Me','Gi','Ve','Sa'];
     rdWrap.innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="day-btn${(P.restDays||[]).includes(d)?' sel':''}" data-dow="${d}" onclick="this.classList.toggle('sel')">${dn[d]}</button>`).join('');}
   // Goal
-  const gl=P.goal||90;const _sgd=document.getElementById('st-goal-disp');if(_sgd)_sgd.textContent=gl;document.getElementById('st-goal-range').value=gl;const gd2=document.getElementById('st-goal-disp2');if(gd2)gd2.textContent=gl+'g';const gr2=document.getElementById('st-goal-range2');if(gr2)gr2.value=gl;document.getElementById('st-goal-range').style.setProperty('--pct',((gl-10)/355*100).toFixed(1)+'%');
+  const gl=P.goal||90;const _sgd=document.getElementById('st-goal-disp');if(_sgd)_sgd.textContent=gl;const _gr1=document.getElementById('st-goal-range');if(_gr1)_gr1.value=gl;const gd2=document.getElementById('st-goal-disp2');if(gd2)gd2.textContent=gl+'g';const gr2=document.getElementById('st-goal-range2');if(gr2){gr2.value=gl;gr2.style.setProperty('--pct',((gl-10)/355*100).toFixed(1)+'%');}if(_gr1)_gr1.style.setProperty('--pct',((gl-10)/355*100).toFixed(1)+'%');
   // Pause
   const ps=SET.pauseSec!=null?SET.pauseSec:25;
   const psr=document.getElementById('pause-range');const psd=document.getElementById('pause-disp');
@@ -8305,6 +8847,7 @@ function confirmScelgo(){
 
 
 function openAltroSheet(){
+  _syncAltroAI();
   document.getElementById('altro-overlay').classList.add('open');
   document.getElementById('altro-sheet').classList.add('open');
   document.body.style.overflow='hidden';
@@ -8400,6 +8943,14 @@ function _buildExPreview(){
     return;
   }
   var focus=tp.focus;
+  if(focus==='cammino'&&_camminoActive()){
+    var _cinfo=_camminoTodayInfo();
+    if(_cinfo&&_cinfo.doneToday){pr.innerHTML='<div style="font-size:12px;color:var(--tlt);text-align:center;padding:8px 0">✅ Tappa di oggi completata!</div>';return;}
+    var _ct=_camminoTodayTappa();var _cmin=Math.max(1,Math.round(_camminoSecTot(_ct.exs)/60));
+    var _ch='<div style="margin-top:8px;padding:7px 10px;background:#FFB30018;border-radius:10px;border-left:3px solid #FFB300;font-size:11.5px;color:#E65100;font-weight:700;margin-bottom:8px">🗺️ Tappa '+_ct.n+' · '+_ct.exs.length+' esercizi · circa '+_cmin+' min</div><div style="border-top:1px solid var(--bdr);padding-top:8px">';
+    _ct.exs.forEach(function(x,i){var e=DB.find(function(d){return d.id===x.id;});if(!e)return;_ch+='<div style="display:flex;align-items:center;gap:7px;padding:3px 0;font-size:12px;color:var(--tmid)"><span style="font-size:11px;color:var(--g1);font-weight:bold;min-width:14px">'+(i+1)+'.</span><span>'+_escHtml(e.n)+'</span></div>';});
+    pr.innerHTML=_ch+'</div>';return;
+  }
   var all=(typeof DB!=='undefined'?DB:[]);
   var sug=_suggestDuration();
   var sugCfg=DUR_CFG[sug.dur]||{cnt:8};
@@ -8538,7 +9089,12 @@ function _syncRoutineSliders(){
   if(slpSlider){slpSlider.value=slpIdx>=0?slpIdx:2;setSleepHourSlider(slpSlider.value);}
 }
 function _syncGpsStatus(){
-  _syncGpsStatus(); // sync GPS status
+  // FIX v1.193: prima questa funzione chiamava se stessa all'infinito (crash aprendo Impostazioni)
+  var btn=document.getElementById('settings-gps-btn');
+  var st=document.getElementById('settings-gps-status');
+  var on=!!(P.gpsLat&&P.gpsLon);
+  if(btn)btn.textContent=on?'✅ Posizione salvata!':'📍 Usa posizione';
+  if(st)st.textContent=on?'📍 Posizione attiva — il meteo influenzerà le frasi del coach':'';
 }
 function setMorningHour(btn){
   // Legacy - kept for wizard compatibility
@@ -8740,7 +9296,7 @@ function setGoal2(v){
   const r=document.getElementById('st-goal-range');if(r){r.value=v;r.style.setProperty('--pct',((parseInt(v)-10)/355*100).toFixed(1)+'%');}
   const r2=document.getElementById('st-goal-range2');if(r2)r2.style.setProperty('--pct',((parseInt(v)-10)/355*100).toFixed(1)+'%');
 }
-function saveGoal(){P.goal=parseInt(document.getElementById('st-goal-range').value)||90;save();toast('✅ Obiettivo salvato!')}
+function saveGoal(){var _gEl=document.getElementById('st-goal-range')||document.getElementById('st-goal-range2');P.goal=parseInt(_gEl&&_gEl.value)||90;save();toast('✅ Obiettivo salvato!')}
 function refreshPlanFromSettings(){
   // Leggi categorie/riposo da UI se aperta (refreshPlan() li rilegge comunque, ma qui garantiamo P aggiornato prima del save)
   const catBtns=document.querySelectorAll('#st-cats .mchk.sel');
@@ -8770,7 +9326,7 @@ function startEdit(f){['val-','inp-','ebt-'].forEach((pfx,i)=>{const el=document
 function cancelEdit(f){['val-','inp-','ebt-'].forEach((pfx,i)=>{const el=document.getElementById(pfx+f);if(el)el.style.display=i===1?'none':'block'})}
 function toggleFavList(id,btn){if(!P.favorites)P.favorites=[];const i=P.favorites.indexOf(id);if(i>=0){P.favorites.splice(i,1);btn.style.opacity='0.3';toast('⭐ Rimosso dai preferiti');}else{P.avoided=(P.avoided||[]).filter(x=>x!==id);P.favorites.push(id);btn.style.opacity='1';toast('⭐ Aggiunto ai preferiti!');}save()}
 function toggleAvoidList(id,btn){if(!P.avoided)P.avoided=[];const i=P.avoided.indexOf(id);if(i>=0){P.avoided.splice(i,1);btn.style.opacity='0.3';toast('🚫 Rimosso da "non mi piace"');}else{P.favorites=(P.favorites||[]).filter(x=>x!==id);P.avoided.push(id);btn.style.opacity='1';toast('🚫 Esercizio escluso!');}save()}
-function exportJSON(){const d=bkData();const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`turbotartaruga-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);toast('✅ File JSON esportato!')}
+function exportJSON(){const d=bkData();const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`turbotartaruga-${localDate()}.json`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);toast('✅ File JSON esportato!')}
 // importJSON defined above
 // ═══ EXPORT CSV ══════════════════════════════════════════════════════════════
 function exportCSV(){
@@ -8827,7 +9383,7 @@ function exportCSV(){
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;
-  a.download='turbotartaruga-sessioni-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.download='turbotartaruga-sessioni-'+localDate()+'.csv';
   document.body.appendChild(a);a.click();
   document.body.removeChild(a);URL.revokeObjectURL(url);
   toast('✅ CSV esportato — '+hist.length+' sessioni!');
@@ -8945,7 +9501,7 @@ function generateGuestCode(){
     level:P.level||'principiante',
     noFloor:!!P.noFloor,
     categories:P.categories||[],
-    dt:new Date().toISOString().slice(0,10)
+    dt:localDate()
   };
   const code='TTS-'+btoa(unescape(encodeURIComponent(JSON.stringify(guest))));
   _lastGuestCode=code;
@@ -9178,12 +9734,17 @@ var BADGES=[
   {id:'b_ai5',lv:3,icon:'🧠',name:'Apprendista digitale',hint:'5 sessioni con il Coach AI — la tartaruga incontra il futuro!',check:(s)=>(s.aiSessions||0)>=5},
   {id:'b_ai10',lv:4,icon:'⚡',name:'Cyborg tartaruga',hint:'10 sessioni AI — metà tartaruga, metà robot!',check:(s)=>(s.aiSessions||0)>=10},
   {id:'b_ai25',lv:5,icon:'🎯',name:'Il coach sa tutto',hint:'25 sessioni AI — ormai il coach AI ti conosce meglio di te stesso!',check:(s)=>(s.aiSessions||0)>=25},
-  {id:'b_ancuno50',  lv:3,icon:'💥',name:'Instancabile',    desc:'Hai chiesto Ancora Uno 50 volte!',   cond:function(s){return (s.ancUno||0)>=50;}},
-  {id:'b_ancuno100', lv:4,icon:'🔥',name:'Inarrestabile',   desc:'Hai chiesto Ancora Uno 100 volte!',  cond:function(s){return (s.ancUno||0)>=100;}},
-  {id:'b_ancuno500', lv:6,icon:'⚡',name:'Leggenda del Piu',desc:'Hai chiesto Ancora Uno 500 volte!',  cond:function(s){return (s.ancUno||0)>=500;}},
+  {id:'b_ancuno50',  lv:3,icon:'💥',name:'Instancabile',    hint:'Hai chiesto Ancora Uno 50 volte!',   check:function(s){return (s.ancUno||0)>=50;}},
+  {id:'b_ancuno100', lv:4,icon:'🔥',name:'Inarrestabile',   hint:'Hai chiesto Ancora Uno 100 volte!',  check:function(s){return (s.ancUno||0)>=100;}},
+  {id:'b_ancuno500', lv:6,icon:'⚡',name:'Leggenda del Piu',hint:'Hai chiesto Ancora Uno 500 volte!',  check:function(s){return (s.ancUno||0)>=500;}},
   {id:'b_aichat',lv:2,icon:'💬',name:'Primo dialogo',hint:'Hai scritto per la prima volta al Coach AI. Benvenuto nel futuro!',check:(s)=>(s.aiChats||0)>=1},
   {id:'b_aitogether',lv:3,icon:'🤝',name:'AI in compagnia',hint:'Sessione AI completata in modalità Insieme — il futuro è social!',check:(s)=>(s.aiTogetherSessions||0)>=1},
   {id:'b_aiproviders',lv:4,icon:'🔬',name:'Sperimentatore',hint:'Hai testato almeno 2 provider AI diversi. Scienziato della tartaruga!',check:(s)=>(s.aiProvidersTried||[]).length>=2},
+  // ── IL CAMMINO DELLA TARTARUGA ───────────────────────────────────────────
+  {id:'b_cam1',lv:1,icon:'🗺️',name:'Primo passo',hint:'Hai completato la prima tappa del Cammino della Tartaruga',check:(s)=>((s.cammino&&s.cammino.tappeTot)||0)>=1},
+  {id:'b_cam10',lv:2,icon:'🥾',name:'Tartaruga viandante',hint:'10 tappe del Cammino completate',check:(s)=>((s.cammino&&s.cammino.tappeTot)||0)>=10},
+  {id:'b_camfine',lv:3,icon:'🏆',name:"Allo Stagno d'Oro",hint:'Hai completato un intero Cammino della Tartaruga',check:(s)=>((s.cammino&&s.cammino.completed)||[]).length>=1},
+  {id:'b_cam3',lv:4,icon:'🧭',name:'Esploratrice instancabile',hint:'3 Cammini completati: nessun sentiero ti spaventa!',check:(s)=>((s.cammino&&s.cammino.completed)||[]).length>=3},
 ]
 var CAT_INFO={
   riscaldamento:{label:'Riscaldamento',icon:'🔥'},gambe:{label:'Gambe',icon:'🦵'},
@@ -9197,6 +9758,7 @@ var CAT_INFO={
   party:{label:'Party',icon:'🎉'},riposo:{label:'Riposo',icon:'😴'},
   mobilita:{label:'Mobilità',icon:'🦴'},equilibrio:{label:'Equilibrio',icon:'🦢'},alzati:{label:'Alzati!',icon:'🧍'},
   articolazioni:{label:'Articolazioni',icon:'🦴'},
+  cammino:{label:'Il Cammino',icon:'🗺️',cls:'cammino'},
   ai_coach:{label:'AI Coach',icon:'🐢',cls:'ai_coach'}
 };
 // ── Core state objects ──────────────────────────────────────────────────
@@ -9679,6 +10241,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.193',date:'14/12/2026',changes:["NUOVO: Il Cammino della Tartaruga — 8 percorsi a tappe (3 base + 5 speciali), tappe da 4-5 esercizi di categorie diverse, max 8 minuti, prende il posto del piano finché è attivo","Cammino: tappe sul calendario, card in Home, diario delle tappe, parere dell'AI dopo ogni tappa (se configurata), 4 nuovi badge, a fine cammino scegli se farne uno più difficile o tornare al piano","AI Coach nel menu Altro grigio se non attivo/configurato: toccandolo porta a Impostazioni → AI Coach","FIX: al primo avvio la Home si interrompeva a metà (mascotte e Piano Oggi non aggiornati)","FIX: il malus XP per i giorni saltati veniva tolto di nuovo ad ogni apertura della Home: ora una sola volta per giorno saltato","FIX: badge Ancora Uno (50/100/500) non erano sbloccabili","FIX: tooltip del calendario mostrava solo 'Pianificato:' senza la categoria","FIX: Impostazioni si costruivano solo a metà (errore su uno slider rimosso): pausa, routine, AI, aspetto, GPS e musica ora si sincronizzano","FIX: crash aprendo Impostazioni o la sezione Aspetto (funzione GPS che richiamava se stessa all'infinito)","FIX: badge Tuttologo contava anche Misto/AI/Schede come categorie","FIX: alcune date calcolate in UTC (sbagliate tra mezzanotte e l'1/le 2)"]},
   {v:'1.192',date:'22/07/2026',changes:['Confrontato con Amici FC: skip controllo su file:// (niente più errori testando in locale), doUpdate controlla la connessione prima/dopo la pulizia, service worker disinstallato invece che solo aggiornato, versioni critical si installano da sole in background']},
   {v:'1.191',date:'22/07/2026',changes:['Riprogettato il sistema mascotte in un unico punto affidabile con priorità chiare, pensato per essere esteso facilmente (es. compleanno)','Testato: la tartaruga corretta appare già al primo caricamento della home']},
   {v:'1.190',date:'22/07/2026',changes:['Sostituiti i 12 esercizi duplicati con esercizi diversi, verificato zero nomi duplicati su 334','Confermato: tartaruga giorno di riposo già coperta dal fix del 21/07 (home congelata su PWA aperta a lungo)']},
@@ -10159,9 +10722,9 @@ function buildPersonalInsights(){
   else if(totalExs>=10) phrases.push('💪 '+totalExs+' esercizi completati finora — ottimo inizio!');
   
   // Esercizi per periodo
-  const _d7=new Date();_d7.setDate(_d7.getDate()-7);const _w7=_d7.toISOString().slice(0,10);
-  const _d14=new Date();_d14.setDate(_d14.getDate()-14);const _w14=_d14.toISOString().slice(0,10);
-  const _d30=new Date();_d30.setDate(_d30.getDate()-30);const _w30=_d30.toISOString().slice(0,10);
+  const _d7=new Date();_d7.setDate(_d7.getDate()-7);const _w7=localDate(_d7);
+  const _d14=new Date();_d14.setDate(_d14.getDate()-14);const _w14=localDate(_d14);
+  const _d30=new Date();_d30.setDate(_d30.getDate()-30);const _w30=localDate(_d30);
   const exW7=(hist||[]).filter(h=>h.date>=_w7).reduce((s,h)=>s+(h.exCount||0),0);
   const exW14=(hist||[]).filter(h=>h.date>=_w14&&h.date<_w7).reduce((s,h)=>s+(h.exCount||0),0);
   const exW30=(hist||[]).filter(h=>h.date>=_w30).reduce((s,h)=>s+(h.exCount||0),0);
@@ -10630,7 +11193,7 @@ function buildCoachBubble(){
     // Frase "sessione saltata ieri" — solo se ieri era giorno di allenamento (non riposo)
     if(!_isRestDayCB && S.last){
       const _yesterday=new Date();_yesterday.setDate(_yesterday.getDate()-1);
-      const _yd=_yesterday.toISOString().slice(0,10);
+      const _yd=localDate(_yesterday);
       // Controlla se ieri era un giorno di riposo nel piano
       const _yesterdayPlan=(S.plan||[]).filter(function(p){return p.date===_yd;});
       const _yp=_yesterdayPlan[_yesterdayPlan.length-1]||{};
@@ -11513,7 +12076,7 @@ function getMusicType(sesType){
 }
 
 // ═══ INIT ═══
-const APP_BUILD='202607221030'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612141930'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){
@@ -12459,14 +13022,25 @@ if('serviceWorker' in navigator){
 </div>
 
 
+<!-- ── SCREEN IL CAMMINO DELLA TARTARUGA ───────────────────────── -->
+<div id="screen-cammino" class="screen">
+  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>🗺️ Il Cammino</h1></div>
+  <div id="cammino-body" style="padding:14px 13px calc(90px + env(safe-area-inset-bottom,0px)) 13px"></div>
+</div>
+
 <!-- ── ALTRO BOTTOM SHEET ──────────────────────────────────────── -->
 <div id="altro-overlay" onclick="closeAltroSheet()"></div>
 <div id="altro-sheet">
   <div class="altro-handle"></div>
   <div class="altro-list">
-    <button class="altro-row" onclick="closeAltroSheet();openAIChat()">
+    <button class="altro-row" onclick="closeAltroSheet();go('cammino')">
+      <div class="si">🗺️</div>
+      <div class="sinfo"><div class="stitle">Il Cammino della Tartaruga <span style="font-size:9.5px;background:#FFB300;color:#fff;padding:1px 6px;border-radius:100px;vertical-align:middle">NUOVO</span></div><div class="sval">Percorsi a tappe verso lo Stagno d'Oro</div></div>
+      <span class="schev">›</span>
+    </button>
+    <button class="altro-row" id="altro-ai-row" onclick="altroOpenAI()">
       <div class="si">🗨️</div>
-      <div class="sinfo"><div class="stitle">AI Coach</div><div class="sval">Chatta con il tuo coach virtuale</div></div>
+      <div class="sinfo"><div class="stitle">AI Coach</div><div class="sval" id="altro-ai-sval">Chatta con il tuo coach virtuale</div></div>
       <span class="schev">›</span>
     </button>
     <button class="altro-row" onclick="closeAltroSheet();go('myworkouts')">
