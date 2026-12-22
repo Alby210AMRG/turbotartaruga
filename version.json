@@ -1,14 +1,15 @@
 {
-  "version": "1.194",
-  "build": "202612142130",
-  "date": "14/12/2026 21:30",
+  "version": "1.195",
+  "build": "202612221730",
+  "date": "22/12/2026 17:30",
   "critical": false,
   "changes": [
-    "Tema scuro rifatto da capo: colori più leggibili, barra in basso, calendario, grafici e riquadri ora scuri con testi chiari",
-    "AI gratuite aggiornate: Gemini 3.5 Flash e 3.1 Flash-Lite, Groq con GPT-OSS e Llama, nuovo Mistral (europeo) e OpenRouter con modelli gratuiti automatici",
-    "Puoi scegliere il modello AI per ogni servizio; i modelli vecchi non più disponibili vengono aggiornati da soli",
-    "FIX: la chat AI con Groq e OpenRouter non rispondeva",
-    "Il Cammino della Tartaruga si apre dal bottone centrale, subito sotto Segui Piano",
-    "Nuova mappa del Cammino: il sentiero dal Prato allo Stagno d'Oro, con la tartaruga che cammina fino alla tappa successiva"
+    "Nuova grafica (prima parte): testi più grandi e leggibili, intestazioni chiare, bottoni più facili da toccare",
+    "Nuova barra in basso: Home, Esercizi, la tartaruga, Progressi e Io. Il menu Altro non c'è più: le sue voci sono in Io, Esercizi e Progressi",
+    "Nuova scheda Io con profilo, allenamento, zone dolenti, routine, AI Coach, aspetto, backup e guida",
+    "Durante l'allenamento la barra in basso sparisce, così non si esce per sbaglio",
+    "Home: grande bottone Inizia nel riquadro di oggi",
+    "Menu della tartaruga riordinato, con le Routine del mattino e della sera",
+    "Pre-sessione: durata consigliata già scelta e anteprima degli esercizi, con la ✕ per togliere quelli che non vuoi"
   ]
 }

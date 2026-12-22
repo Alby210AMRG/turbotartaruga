@@ -24,6 +24,10 @@ TurboTartaruga è una web app installabile (PWA) per allenarsi a casa ogni giorn
 
 ---
 
+## 🧭 Come è organizzata
+
+La barra in basso ha cinque voci: **🏠 Home** (l'allenamento di oggi, il Cammino, la settimana), **📚 Esercizi** (Scuola della Tartaruga e Le mie schede), **🐢 la tartaruga** al centro (il menu "Cosa vuoi fare?"), **📈 Progressi** (Statistiche, Calendario, Badge e Report) e **👤 Io** (profilo, impostazioni, AI Coach, backup). Durante l'allenamento la barra sparisce.
+
 ## 🧘 Cosa trovi dentro
 
 | Sezione | Cosa fa |
@@ -43,7 +47,7 @@ TurboTartaruga è una web app installabile (PWA) per allenarsi a casa ogni giorn
 
 ## 🗺️ Il Cammino della Tartaruga *(dalla v1.193)*
 
-Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Si apre dal **bottone centrale con la tartaruga**, subito sotto *Segui Piano*. Ogni tappa ha **4-5 esercizi di categorie diverse** e dura **al massimo 8 minuti**. Tappa dopo tappa si attraversano cinque fasi: 🌱 Prato → 🌳 Bosco → ⛰️ Collina → 🏔️ Montagna → 🏆 Stagno d'Oro.
+Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Si apre dal **bottone centrale con la tartaruga**, subito sotto *Segui il piano*, oppure dalla Home. Ogni tappa ha **4-5 esercizi di categorie diverse** e dura **al massimo 8 minuti**. Tappa dopo tappa si attraversano cinque fasi: 🌱 Prato → 🌳 Bosco → ⛰️ Collina → 🏔️ Montagna → 🏆 Stagno d'Oro.
 
 **Percorsi base**, proposti in automatico in base al tuo profilo:
 - 🌱 **La Passeggiata nel Prato**: dolce, per ripartire con calma (15 tappe)
@@ -119,16 +123,16 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.194** (build 202612142130, 14/12/2026)
+**Versione attuale: 1.195** (build 202612221730, 22/12/2026)
 
 Novità principali:
-- 🌙 Tema scuro rifatto e molto più leggibile
-- 🤖 AI gratuite aggiornate (Gemini 3.5, Groq GPT-OSS, Mistral, OpenRouter free) con scelta del modello
-- 🗺️ Il Cammino dal bottone centrale, con la mappa e la tartaruga che cammina
+- 🎨 Nuova grafica: testi più grandi, intestazioni chiare, bottoni più comodi
+- 🧭 Nuova barra in basso con Esercizi, Progressi e Io
+- ▶️ Bottone Inizia in Home e pre-sessione con anteprima degli esercizi
 
-Versione 1.193: Il Cammino della Tartaruga (8 percorsi a tappe) e diverse correzioni.
+Versioni precedenti: 1.194 tema scuro e AI gratuite aggiornate · 1.193 Il Cammino della Tartaruga.
 
-L'elenco completo delle modifiche è dentro l'app, in fondo alle **Impostazioni**, alla voce **📋 Cosa c'è di nuovo**.
+L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 
 ---
 
