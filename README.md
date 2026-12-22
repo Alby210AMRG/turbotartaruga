@@ -16,7 +16,7 @@ TurboTartaruga è una web app installabile (PWA) per allenarsi a casa ogni giorn
 - 📅 **Piano automatico di 15 giorni**, con giorni di riposo intelligenti per non esagerare.
 - 🗺️ **Il Cammino della Tartaruga**: percorsi a tappe con un traguardo da raggiungere (vedi sotto).
 - 🤖 **AI Coach opzionale e gratuito** (Gemini, Groq, Mistral, OpenRouter, oppure ChatGPT): chat, sessioni personalizzate, parere sulle tappe del Cammino, frasi motivanti e report settimanale.
-- 🏅 **Gamification gentile**: XP, livelli, streak, badge, tartarughe stagionali.
+- 🏅 **Gamification gentile**: XP, livelli, streak, badge, e una tartaruga disegnata per ogni momento (stagioni, Cammino, pausa, traguardo, compleanno).
 - 🎉 **Modalità Party e Insieme**: allenarsi in compagnia con sfide e codici QR.
 - 📴 **Funziona offline**: dopo la prima apertura non serve connessione per allenarsi.
 - 🌙 **Tema chiaro, scuro o automatico**.
@@ -123,14 +123,14 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.196** (build 202612221900, 22/12/2026)
+**Versione attuale: 1.197** (build 202612222000, 22/12/2026)
 
 Novità principali:
-- ⚙️ Impostazioni a pagine dalla scheda Io e testo a 3 dimensioni
-- 📈 Progressi con numeri grandi e grafico settimanale
-- 🗺️ Cammino: storico, Riprendi e premi di fase
+- 🐢 Le tartarughe disegnate: in cammino, al traguardo, in pausa, che saluta e che cerca
+- 🎂 Compleanno facoltativo nel profilo: quel giorno la tartaruga festeggia con te
+- ⏱️ Allenamento con timer ad anello, valutazione e calendario più leggibili
 
-Versioni precedenti: 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

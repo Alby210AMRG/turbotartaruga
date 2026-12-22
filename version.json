@@ -1,15 +1,14 @@
 {
-  "version": "1.196",
-  "build": "202612221900",
-  "date": "22/12/2026 19:00",
+  "version": "1.197",
+  "build": "202612222000",
+  "date": "22/12/2026 20:00",
   "critical": false,
   "changes": [
-    "Nuova grafica, seconda parte: da Io ogni impostazione si apre come una pagina a sé",
-    "Dimensione del testo a 3 livelli: Normale, Grande ed Enorme",
-    "Progressi: numeri grandi e grafico dei minuti nelle ultime 6 settimane",
-    "Il Cammino: storico dei cammini e tasto Riprendi per continuare uno lasciato a metà",
-    "Il Cammino: premio e messaggio della tartaruga quando entri nel Bosco, sulla Collina e in Montagna",
-    "Le schermate vuote ora mostrano la tartaruga e un bottone per iniziare",
-    "Il Cammino: niente Riserva Turbo durante le tappe, e sulla mappa la tartaruga ora cammina a terra"
+    "Arrivano le tartarughe disegnate: in cammino, al traguardo, in pausa, che saluta e che cerca",
+    "Compleanno facoltativo in Io › Profilo: quel giorno la tartaruga festeggia con te",
+    "Allenamento: timer grande ad anello, bottoni Pausa e Salta più grandi",
+    "Valutazione della sessione leggibile anche nel tema chiaro",
+    "Calendario: giorni più grandi e legenda a scomparsa",
+    "Coach AI con intestazione chiara, Party più allegro"
   ]
 }
