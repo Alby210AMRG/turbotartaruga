@@ -61,7 +61,7 @@ Un percorso a tappe verso **lo Stagno d'Oro** 🏆. Si apre dal **bottone centra
 - 🪑 **Il Giro della Poltrona**: tutto da seduti
 - 🧘 **Il Giardino Zen**: respiro, calma e scioltezza
 
-Finché è attivo, il Cammino prende il posto del piano nei giorni di allenamento. Lo vedi nel calendario e in Home, ha un diario delle tappe e una **mappa** con il sentiero e la tartaruga che cammina fino alla tappa successiva. Se salti un giorno la tartaruga ti aspetta, **senza penalità**. Con l'AI attiva, dopo ogni tappa ricevi un parere del coach. Al traguardo scegli se affrontare un cammino più difficile o tornare al piano normale.
+Puoi lasciare un cammino e riprenderlo più tardi dalla tappa in cui eri. Entrando nel Bosco, sulla Collina e in Montagna ricevi un premio. Finché è attivo, il Cammino prende il posto del piano nei giorni di allenamento. Lo vedi nel calendario e in Home, ha un diario delle tappe e una **mappa** con il sentiero e la tartaruga che cammina fino alla tappa successiva. Se salti un giorno la tartaruga ti aspetta, **senza penalità**. Con l'AI attiva, dopo ogni tappa ricevi un parere del coach. Al traguardo scegli se affrontare un cammino più difficile o tornare al piano normale.
 
 ---
 
@@ -123,14 +123,14 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.195** (build 202612221730, 22/12/2026)
+**Versione attuale: 1.196** (build 202612221900, 22/12/2026)
 
 Novità principali:
-- 🎨 Nuova grafica: testi più grandi, intestazioni chiare, bottoni più comodi
-- 🧭 Nuova barra in basso con Esercizi, Progressi e Io
-- ▶️ Bottone Inizia in Home e pre-sessione con anteprima degli esercizi
+- ⚙️ Impostazioni a pagine dalla scheda Io e testo a 3 dimensioni
+- 📈 Progressi con numeri grandi e grafico settimanale
+- 🗺️ Cammino: storico, Riprendi e premi di fase
 
-Versioni precedenti: 1.194 tema scuro e AI gratuite aggiornate · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

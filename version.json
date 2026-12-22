@@ -1,15 +1,15 @@
 {
-  "version": "1.195",
-  "build": "202612221730",
-  "date": "22/12/2026 17:30",
+  "version": "1.196",
+  "build": "202612221900",
+  "date": "22/12/2026 19:00",
   "critical": false,
   "changes": [
-    "Nuova grafica (prima parte): testi più grandi e leggibili, intestazioni chiare, bottoni più facili da toccare",
-    "Nuova barra in basso: Home, Esercizi, la tartaruga, Progressi e Io. Il menu Altro non c'è più: le sue voci sono in Io, Esercizi e Progressi",
-    "Nuova scheda Io con profilo, allenamento, zone dolenti, routine, AI Coach, aspetto, backup e guida",
-    "Durante l'allenamento la barra in basso sparisce, così non si esce per sbaglio",
-    "Home: grande bottone Inizia nel riquadro di oggi",
-    "Menu della tartaruga riordinato, con le Routine del mattino e della sera",
-    "Pre-sessione: durata consigliata già scelta e anteprima degli esercizi, con la ✕ per togliere quelli che non vuoi"
+    "Nuova grafica, seconda parte: da Io ogni impostazione si apre come una pagina a sé",
+    "Dimensione del testo a 3 livelli: Normale, Grande ed Enorme",
+    "Progressi: numeri grandi e grafico dei minuti nelle ultime 6 settimane",
+    "Il Cammino: storico dei cammini e tasto Riprendi per continuare uno lasciato a metà",
+    "Il Cammino: premio e messaggio della tartaruga quando entri nel Bosco, sulla Collina e in Montagna",
+    "Le schermate vuote ora mostrano la tartaruga e un bottone per iniziare",
+    "Il Cammino: niente Riserva Turbo durante le tappe, e sulla mappa la tartaruga ora cammina a terra"
   ]
 }
