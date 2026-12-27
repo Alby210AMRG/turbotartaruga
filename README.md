@@ -123,13 +123,14 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.198** (build 202612271130, 27/12/2026)
+**Versione attuale: 1.199** (build 202612271300, 27/12/2026)
 
 Novità principali:
-- 📱 Bottoni Pausa e Salta sempre visibili in fondo allo schermo, anche sui telefoni con i tasti di sistema
-- 🗺️ Cammino con "Solo esercizi con foto": niente più lo stesso esercizio ogni giorno
+- ⏮️ Bottone per tornare all'esercizio precedente e pausa toccando il timer
+- 📳 Vibrazione negli ultimi 3 secondi (si spegne in Io › Aspetto e audio)
+- 🧹 Codice ripulito e apostrofi corretti nelle descrizioni
 
-Versioni precedenti: 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

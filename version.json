@@ -1,10 +1,13 @@
 {
-  "version": "1.198",
-  "build": "202612271130",
-  "date": "27/12/2026 11:30",
+  "version": "1.199",
+  "build": "202612271300",
+  "date": "27/12/2026 13:00",
   "critical": false,
   "changes": [
-    "Allenamento: bottoni Pausa e Salta sempre visibili in fondo allo schermo",
-    "Cammino: con 'Solo esercizi con foto' non ripete più lo stesso esercizio nelle categorie con poche foto"
+    "Bottone ⏮️ per tornare all'esercizio precedente",
+    "Tocca il timer per mettere in pausa",
+    "Vibrazione negli ultimi 3 secondi (disattivabile in Io › Aspetto e audio)",
+    "Apostrofi corretti nelle descrizioni",
+    "Codice ripulito, app più leggera"
   ]
 }
