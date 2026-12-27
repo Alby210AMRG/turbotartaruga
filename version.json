@@ -1,14 +1,10 @@
 {
-  "version": "1.197",
-  "build": "202612222000",
-  "date": "22/12/2026 20:00",
+  "version": "1.198",
+  "build": "202612271130",
+  "date": "27/12/2026 11:30",
   "critical": false,
   "changes": [
-    "Arrivano le tartarughe disegnate: in cammino, al traguardo, in pausa, che saluta e che cerca",
-    "Compleanno facoltativo in Io › Profilo: quel giorno la tartaruga festeggia con te",
-    "Allenamento: timer grande ad anello, bottoni Pausa e Salta più grandi",
-    "Valutazione della sessione leggibile anche nel tema chiaro",
-    "Calendario: giorni più grandi e legenda a scomparsa",
-    "Coach AI con intestazione chiara, Party più allegro"
+    "Allenamento: bottoni Pausa e Salta sempre visibili in fondo allo schermo",
+    "Cammino: con 'Solo esercizi con foto' non ripete più lo stesso esercizio nelle categorie con poche foto"
   ]
 }

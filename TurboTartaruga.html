@@ -702,6 +702,18 @@ body.v2x .ps-n,body.v2x .io-row .io-t{font-size:18px}
 .empty-state img{width:140px;height:140px}
 .home-hero #hero-turtle-img.tt-portrait{max-height:124px!important}
 
+
+/* ═══ v1.198: bottoni dell'allenamento sempre visibili sul telefono ═══ */
+#screen-training .tcontrols{position:fixed;left:0;right:0;bottom:0;max-width:500px;margin:0 auto;z-index:60;padding:16px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 22%)}
+#screen-training{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#screen-training .ex-img{max-height:min(260px,26vh)}
+#screen-training .ex-img-wrap{min-height:min(160px,18vh)}
+#screen-training .tring{width:clamp(124px,18vh,164px);height:clamp(124px,18vh,164px)}
+#screen-training .tring .timer-num{font-size:clamp(42px,6.4vh,58px)}
+@media (max-height:720px){#screen-training .ex-img{max-height:19vh}#screen-training .ex-img-wrap{min-height:0;padding:6px}#screen-training .ex-desc{padding-top:8px;padding-bottom:8px}}
+body:has(#screen-training.active) .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body:has(#screen-training.active) .riserva{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+
 /* ═══ TEMA SCURO v1.194 — palette rivista per leggibilità (contrasti AA) ═══ */
 [data-theme="dark"]{--bg:#0E1511;--bg2:#17211B;--card:#1C2821;--text:#EEF5EF;--tmid:#C2D3C6;--tlt:#93A898;--bdr:#2F4337;
   --g1:#6FCF75;--g3:#2E4A33;--g4:#1E3324;--b3:#1F3A55;--shadow:0 4px 18px rgba(0,0,0,.45);color-scheme:dark}
@@ -4921,6 +4933,14 @@ function _camminoPool(def,cat,used){
 }
 function _camminoRot(arr,n){var k=(n-1)%arr.length;return arr.slice(k).concat(arr.slice(0,k));}
 // Genera la lista esercizi di una tappa: [{id,a,role}]
+// v1.198: con "Solo esercizi con foto" attivo, una categoria con meno di 3 esercizi fotografati
+// viene usata solo se mancano alternative (altrimenti ripeterebbe sempre lo stesso esercizio)
+function _camminoFewPhotos(cat){
+  if(!SET.onlyWithPhoto||typeof getPhotoIds!=='function')return false;
+  var ph=getPhotoIds();if(!ph||ph.length<=5)return false;
+  var ps=new Set(ph);
+  return _filterByLevel(DB.filter(function(e){return e.cat===cat&&ps.has(e.id);})).length<3;
+}
 function _camminoGenTappa(run,n){
   var def=_camminoDef(run.id);if(!def)return[];
   var tot=def.tappe,fase=_camminoFase(n,tot);
@@ -4930,6 +4950,7 @@ function _camminoGenTappa(run,n){
   var pick=function(cats,role,distinct){
     for(var i=0;i<cats.length;i++){
       if(distinct&&catsUsed.has(cats[i]))continue;
+      if(distinct&&_camminoFewPhotos(cats[i]))continue;
       var pool=_camminoPool(def,cats[i],used);
       if(!pool.length)continue;
       var fresh=pool.filter(function(e){return !recent.has(e.id);});
@@ -11310,6 +11331,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.198',date:'27/12/2026',changes:["Allenamento: i bottoni Pausa e Salta restano sempre in fondo allo schermo, ben visibili anche sui telefoni con i tasti di sistema; foto e timer si adattano agli schermi più bassi","Cammino con 'Solo esercizi con foto': le categorie con pochissime foto (postura, alzarsi dalla sedia) non ripetono più lo stesso esercizio ogni giorno"]},
   {v:'1.197',date:'22/12/2026',changes:["Arrivano le tartarughe disegnate: in cammino (Home e mappa del Cammino), al traguardo (fine sessione), in pausa (tra un esercizio e l'altro), che saluta (benvenuto e Coach AI) e che cerca (schermate vuote)","Compleanno facoltativo in Io › Profilo: quel giorno la tartaruga festeggia con te in Home","Allenamento: timer grande ad anello che si svuota col tempo, bottoni Pausa e Salta più grandi","Valutazione della sessione con i colori del tema, leggibile anche nel tema chiaro","Calendario: giorni più grandi con il numero leggibile, legenda a scomparsa","Coach AI con intestazione chiara, Party più allegro"]},
   {v:'1.196',date:'22/12/2026',changes:["Nuova grafica, seconda parte: da Io ogni impostazione si apre come pagina a sé, con il suo titolo; il tasto indietro riporta a Io","Dimensione del testo a 3 livelli: Normale, Grande, Enorme","Progressi › Statistiche: 3 numeri grandi (sessioni, minuti, giorni di fila) e grafico dei minuti nelle ultime 6 settimane","Il Cammino: storico dei cammini fatti e lasciati, con il tasto Riprendi dalla tappa in cui eri","Il Cammino: premio e messaggio della tartaruga quando entri nel Bosco, sulla Collina e in Montagna (3 nuovi badge)","Le mie schede e i Report vuoti ora mostrano la tartaruga e un bottone per iniziare","Il Cammino: niente Riserva Turbo durante le tappe","Mappa del Cammino: la tartaruga ora cammina a terra sulle tappe (senza ombra) e guarda verso la prossima tappa","Righe delle impostazioni più alte e testi più leggibili"]},
   {v:'1.195',date:'22/12/2026',changes:["Nuova grafica, prima parte: testi più grandi, font Poppins e Inter, intestazioni chiare, bottoni più facili da toccare","Nuova barra in basso: Home, Esercizi, la tartaruga, Progressi e Io (il menu Altro non c'è più: tutto è stato spostato lì)","Nuova scheda Io con profilo, allenamento, AI Coach, aspetto, backup e guida","Esercizi: Scuola e Le mie schede insieme; Progressi: Statistiche, Calendario, Badge e Report insieme","Durante l'allenamento, la pre-sessione e il benvenuto la barra in basso sparisce","Home: grande bottone Inizia nel riquadro di oggi","Menu della tartaruga riordinato: Segui il piano e Il Cammino in grande, poi 6 idee (con le Routine mattino e sera)","Pre-sessione: durata consigliata già scelta e anteprima degli esercizi, con la ✕ per togliere quelli che non vuoi"]},
@@ -13149,7 +13171,7 @@ function getMusicType(sesType){
 }
 
 // ═══ INIT ═══
-const APP_BUILD='202612222000'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612271130'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){

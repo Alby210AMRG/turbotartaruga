@@ -123,14 +123,13 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.197** (build 202612222000, 22/12/2026)
+**Versione attuale: 1.198** (build 202612271130, 27/12/2026)
 
 Novità principali:
-- 🐢 Le tartarughe disegnate: in cammino, al traguardo, in pausa, che saluta e che cerca
-- 🎂 Compleanno facoltativo nel profilo: quel giorno la tartaruga festeggia con te
-- ⏱️ Allenamento con timer ad anello, valutazione e calendario più leggibili
+- 📱 Bottoni Pausa e Salta sempre visibili in fondo allo schermo, anche sui telefoni con i tasti di sistema
+- 🗺️ Cammino con "Solo esercizi con foto": niente più lo stesso esercizio ogni giorno
 
-Versioni precedenti: 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 
