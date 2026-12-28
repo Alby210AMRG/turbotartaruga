@@ -1,13 +1,14 @@
 {
-  "version": "1.199",
-  "build": "202612271300",
-  "date": "27/12/2026 13:00",
+  "version": "1.200",
+  "build": "202612281500",
+  "date": "28/12/2026 15:00",
   "critical": false,
   "changes": [
-    "Bottone ⏮️ per tornare all'esercizio precedente",
-    "Tocca il timer per mettere in pausa",
-    "Vibrazione negli ultimi 3 secondi (disattivabile in Io › Aspetto e audio)",
-    "Apostrofi corretti nelle descrizioni",
-    "Codice ripulito, app più leggera"
+    "Quando salti un esercizio puoi dire perché (difficile, fastidio, non mi piace, solo oggi)",
+    "Nuova pagina Io › I miei esercizi",
+    "All'inizio scegli tra un Cammino guidato e il tuo Piano",
+    "In Home vedi cosa stai seguendo",
+    "Foto nuove trovate ogni giorno",
+    "Nuova tartaruga invernale per i giorni di riposo"
   ]
 }

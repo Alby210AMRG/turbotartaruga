@@ -1,5 +1,5 @@
 // TurboTartaruga Service Worker v202612221900
-const CACHE_NAME = 'turbotartaruga-202612271300'; // cache app (HTML, JS, CSS)
+const CACHE_NAME = 'turbotartaruga-202612281500'; // cache app (HTML, JS, CSS)
 const ASSETS_CACHE = 'turbotartaruga-assets-v1';  // cache immagini esercizi (NON cancellata mai)
 
 // File da precacheare all'installazione (OBBLIGATORI per offline)
@@ -56,6 +56,9 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+
+  // v1.200: l'elenco delle foto da GitHub va sempre chiesto alla rete, mai alla cache
+  if (url.hostname === 'api.github.com') return;
 
   // ── 1. version.json: sempre network, fallback risposta vuota ────────────
   if (url.pathname.includes('version.json')) {
