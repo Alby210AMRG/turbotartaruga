@@ -123,15 +123,12 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.200** (build 202612281500, 28/12/2026)
+**Versione attuale: 1.201** (build 202612291100, 29/12/2026)
 
 Novità principali:
-- ⏭️ Quando salti un esercizio dici perché: troppo difficile (torna dopo 30 giorni), fastidio, non mi piace o solo per oggi
-- 📋 Io › I miei esercizi: preferiti, difficili ed esclusi, sempre modificabili
-- 🗺️📅 All'inizio scegli tra un Cammino guidato e il tuo Piano, con il consiglio adatto a te
-- 📷 Le foto nuove su GitHub vengono trovate ogni giorno con una sola richiesta
+- 🔄 Se salti un esercizio perché difficile, fastidioso o non ti piace, l'app ne propone subito un altro coerente (stessa categoria, più leggero o su un'altra zona)
 
-Versioni precedenti: 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

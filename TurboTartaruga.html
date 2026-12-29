@@ -726,6 +726,12 @@ body:has(#screen-training.active) .riserva{bottom:calc(92px + env(safe-area-inse
 .hc-plan{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--tmid)}
 .hc-plan b{color:var(--text)}
 
+
+/* ═══ v1.201 ═══ */
+.sw-s{font-size:12.5px;color:var(--tlt);margin:8px 2px 0}
+.rst-alt-flash{animation:rstAlt 1.2s ease}
+@keyframes rstAlt{0%{box-shadow:0 0 0 0 rgba(255,179,0,.0)}30%{box-shadow:0 0 0 4px rgba(255,179,0,.8)}100%{box-shadow:0 0 0 0 rgba(255,179,0,0)}}
+
 /* ═══ TEMA SCURO v1.194 — palette rivista per leggibilità (contrasti AA) ═══ */
 [data-theme="dark"]{--bg:#0E1511;--bg2:#17211B;--card:#1C2821;--text:#EEF5EF;--tmid:#C2D3C6;--tlt:#93A898;--bdr:#2F4337;
   --g1:#6FCF75;--g3:#2E4A33;--g4:#1E3324;--b3:#1F3A55;--shadow:0 4px 18px rgba(0,0,0,.45);color-scheme:dark}
@@ -4527,6 +4533,62 @@ function localDate(d){
   return dd.getFullYear()+'-'+String(dd.getMonth()+1).padStart(2,'0')+'-'+String(dd.getDate()).padStart(2,'0');
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
+// ═══ v1.201: dopo "difficile / fastidio / non mi piace" propone subito un esercizio alternativo ═══
+var _LV_RANK={principiante:0,intermedio:1,esperto:2};
+function _zoneTokens(e){
+  return String(e&&e.zona||'').split('·').map(function(s){return s.replace(/[^A-Za-zÀ-ÿ ]/g,'').trim().toLowerCase();}).filter(Boolean);
+}
+function _pickAlternative(ex,reason){
+  if(!ex)return null;
+  var used=new Set(T.exs.map(function(e){return e.id;}));
+  var bl=_exBlockedSet();
+  var base=DB.filter(function(e){return e.id!==ex.id&&!used.has(e.id)&&!bl.has(e.id)&&e.cat!=='party';});
+  if(P.noFloor)base=base.filter(function(e){return !e.floor;});
+  base=_filterByAvoidZones(base,true);
+  base=_filterByLevel(base);
+  if(SET.onlyWithPhoto){var ph=getPhotoIds();if(ph&&ph.length>5){var ps=new Set(ph);var bp=base.filter(function(e){return ps.has(e.id);});if(bp.length)base=bp;}}
+  var pool=base.filter(function(e){return e.cat===ex.cat;});
+  if(!pool.length){var cats=new Set(T.exs.map(function(e){return e.cat;}));pool=base.filter(function(e){return cats.has(e.cat);});}
+  if(!pool.length)return null;
+  var zt=_zoneTokens(ex),lv=_LV_RANK[ex.minLevel||'principiante']||0,fav=new Set(P.favorites||[]);
+  var best=null,bestS=-1e9;
+  pool.forEach(function(c){
+    var cz=_zoneTokens(c),shared=cz.filter(function(z){return zt.indexOf(z)>=0;}).length;
+    var l=_LV_RANK[c.minLevel||'principiante']||0,s=0;
+    if(reason==='hard')s=(l<lv?3:l===lv?1:-6)+shared*2+(c.floor===ex.floor?1:0);
+    else if(reason==='pain')s=(shared?-4*shared:3)+(l<=lv?1:-2);
+    else s=shared*2+(l===lv?1:0)+(c.floor===ex.floor?1:0);
+    if(fav.has(c.id))s+=1;
+    s+=Math.random()*0.8;
+    if(s>bestS){bestS=s;best=c;}
+  });
+  return best;
+}
+function _insertAlternative(ex,reason){
+  var alt=_pickAlternative(ex,reason);
+  if(!alt)return null;
+  var copy=Object.assign({},alt,{a:ex.a,r:ex.r,_alt:true});
+  var pos=Math.min(T.idx+1,T.exs.length);
+  T.exs.splice(pos,0,copy);
+  var onRest=document.getElementById('screen-rest');
+  if(onRest&&onRest.classList.contains('active')&&_restNextIdx===pos)_restRefreshNext(copy);
+  try{buildNextList();}catch(e){}
+  appLog('ALTERNATIVO: '+ex.id+' → '+copy.id+' ('+reason+')');
+  return copy;
+}
+function _restRefreshNext(nx){
+  _restNextExId=nx.id;
+  var set=function(id,t){var el=document.getElementById(id);if(el)el.textContent=t;};
+  set('rst-next-cat',nx.t);set('rst-next-name',nx.n);
+  set('rst-next-desc',nx.desc||(nx.steps||[]).join(' → '));
+  var te=document.getElementById('rst-next-type');if(te){te.textContent=nx.switch?'🔄 Cambio lato':'';te.style.display=nx.switch?'block':'none';}
+  var im=document.getElementById('rst-next-img'),pl=document.getElementById('rst-next-placeholder');
+  if(im&&pl){im.style.display='none';pl.style.display='block';
+    im.onload=function(){im.style.display='block';pl.style.display='none';};
+    im.onerror=function(){im.style.display='none';pl.style.display='block';};
+    im.src='images/exercises/'+nx.id+'.png';im.alt=nx.n;}
+  var nb=document.getElementById('rst-next-block');if(nb){nb.style.display='block';nb.classList.remove('rst-alt-flash');void nb.offsetWidth;nb.classList.add('rst-alt-flash');}
+}
 
 // ═══ v1.200: perché salti, esercizi difficili, I miei esercizi, scelta Piano/Cammino, foto da GitHub ═══
 var EX_HARD_DAYS=30;
@@ -4565,7 +4627,7 @@ function _askSkipWhy(ex){
     '<button onclick="skipWhy(\'pain\')"><span>🤕</span>Mi dà fastidio</button>'+
     '<button onclick="skipWhy(\'dislike\')"><span>🙅</span>Non mi piace</button>'+
     '<button onclick="skipWhy(\'today\')"><span>⏭️</span>Solo per oggi</button>'+
-    '</div><div class="sw-bar"><div></div></div></div>';
+    '</div><div class="sw-s">Se non va, te ne propongo subito un altro adatto</div><div class="sw-bar"><div></div></div></div>';
   document.body.appendChild(el);
   _skipWhyTo=setTimeout(function(){_closeSkipWhy();},5000);
 }
@@ -4580,15 +4642,22 @@ function skipWhy(r){
   if(r==='hard'){
     if(!P.exHard)P.exHard={};
     P.exHard[ex.id]=localDate();
-    toast('😓 Ok, lo mettiamo da parte per un mese. Poi ci riproviamo insieme',3500);
   } else {
     if(!P.avoided)P.avoided=[];
     if(P.avoided.indexOf(ex.id)<0)P.avoided.push(ex.id);
     P.exWhy[ex.id]=r;
     if(P.exHard)delete P.exHard[ex.id];
-    toast(r==='pain'?'🤕 Non te lo proporremo più. Se ti fa male una zona, segnalala in Io › Zone dolenti':'🙅 Non te lo proporremo più',4000);
   }
   save();
+  // v1.201: al suo posto, subito un esercizio coerente con quello che stai facendo
+  var alt=null;try{alt=_insertAlternative(ex,r);}catch(e){appLog('ALTERNATIVO errore: '+e.message);}
+  var head=r==='hard'?'😓 Messo da parte per un mese.':r==='pain'?'🤕 Non te lo proporremo più.':'🙅 Non te lo proporremo più.';
+  var tail='';
+  if(alt){
+    var easier=r==='hard'&&(_LV_RANK[alt.minLevel||'principiante']||0)<(_LV_RANK[ex.minLevel||'principiante']||0);
+    tail=' Al suo posto: «'+alt.n+'»'+(easier?', più leggero':r==='pain'?', su un\'altra zona':'')+' 🔄';
+  }
+  toast(head+tail+(r==='pain'?' Se ti fa male una zona, segnalala in Io › Zone dolenti':''),4500);
 }
 // ── I miei esercizi ──
 function _myExRow(e,info,btn){
@@ -11187,6 +11256,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.201',date:'29/12/2026',changes:["Se salti un esercizio perché è troppo difficile, ti dà fastidio o non ti piace, l'app te ne propone subito un altro coerente: stessa categoria, più leggero se era difficile, su un'altra zona se dava fastidio"]},
   {v:'1.200',date:'28/12/2026',changes:["Quando salti un esercizio puoi dire perché: troppo difficile (torna dopo 30 giorni), mi dà fastidio, non mi piace o solo per oggi","Nuova pagina Io › I miei esercizi: preferiti, difficili ed esclusi, e puoi cambiare idea quando vuoi","Alla fine della procedura iniziale scegli come iniziare: un Cammino guidato o il tuo Piano, con il consiglio adatto a te","In Home vedi sempre cosa stai seguendo, il Piano o il Cammino","Le foto nuove caricate su GitHub vengono trovate ogni giorno con una sola richiesta leggera","Nuova tartaruga invernale per i giorni di riposo"]},
   {v:'1.199',date:'27/12/2026',changes:["Allenamento: nuovo bottone ⏮️ per tornare all'esercizio precedente","Tocca il timer per mettere in pausa o riprendere","Vibrazione negli ultimi 3 secondi e al cambio esercizio, si spegne in Io › Aspetto e audio (non disponibile su iPhone)","Corretti gli apostrofi mancanti nelle descrizioni degli esercizi","Pulizia del codice: tolto il vecchio menu Altro e le funzioni non più usate, app più leggera"]},
   {v:'1.198',date:'27/12/2026',changes:["Allenamento: i bottoni Pausa e Salta restano sempre in fondo allo schermo, ben visibili anche sui telefoni con i tasti di sistema; foto e timer si adattano agli schermi più bassi","Cammino con 'Solo esercizi con foto': le categorie con pochissime foto (postura, alzarsi dalla sedia) non ripetono più lo stesso esercizio ogni giorno"]},
@@ -13004,7 +13074,7 @@ function getMusicType(sesType){
 }
 
 // ═══ INIT ═══
-const APP_BUILD='202612281500'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612291100'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){

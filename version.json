@@ -1,14 +1,9 @@
 {
-  "version": "1.200",
-  "build": "202612281500",
-  "date": "28/12/2026 15:00",
+  "version": "1.201",
+  "build": "202612291100",
+  "date": "29/12/2026 11:00",
   "critical": false,
   "changes": [
-    "Quando salti un esercizio puoi dire perché (difficile, fastidio, non mi piace, solo oggi)",
-    "Nuova pagina Io › I miei esercizi",
-    "All'inizio scegli tra un Cammino guidato e il tuo Piano",
-    "In Home vedi cosa stai seguendo",
-    "Foto nuove trovate ogni giorno",
-    "Nuova tartaruga invernale per i giorni di riposo"
+    "Se salti un esercizio perché difficile, fastidioso o non ti piace, l'app te ne propone subito un altro adatto"
   ]
 }
