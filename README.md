@@ -123,7 +123,11 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.203** (build 202612291900, 29/12/2026)
+**Versione attuale: 1.204** (build 202612300900, 30/12/2026)
+
+Correzione: tolta la striscia bianca in fondo alla procedura iniziale su alcuni Android.
+
+Novità della 1.203:
 
 Novità principali:
 - 🪑 Prima di ogni esercizio, sessione e tappa vedi cosa ti serve: sedia, muro, tappetino, bottigliette, elastico…

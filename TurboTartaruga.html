@@ -808,7 +808,11 @@ body:has(#screen-training.active) .riserva{bottom:calc(92px + env(safe-area-inse
 #rst-next-equip{margin-top:0}
 .eq-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--tmid);margin:4px 0 8px}
 [data-theme="dark"] .eq-chip{background:#3A2A12;color:#FFCC80;border-color:#8D5A1A}
-body:has(#screen-onboarding.active) .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+body:has(#screen-onboarding.active) .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(260px)}
+body:has(#screen-onboarding.active) .toast.show{transform:translateX(-50%) translateY(0)}
+#screen-onboarding{min-height:0}
+#wiz-wrap{position:fixed!important;top:0;bottom:0;left:0;right:0;max-width:500px;margin:0 auto;height:auto!important;z-index:50}
+body:has(#screen-onboarding.active){background:#1B5E20}
 /* FAB centrale: alone fluo che gira e onda che pulsa, per attirare l'occhio */
 .bnav-fab-wrap::before{content:'';position:absolute;top:-32px;left:50%;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:conic-gradient(from 0deg,#C6FF00,#00E676,#18FFFF,#FFB300,#FF6F61,#C6FF00);filter:blur(5px);opacity:.9;animation:fabSpin 3.2s linear infinite,fabGlow 1.6s ease-in-out infinite alternate;pointer-events:none;z-index:0}
 .bnav-fab-wrap::after{content:'';position:absolute;top:-28px;left:50%;width:68px;height:68px;margin-left:-34px;border-radius:50%;border:3px solid #C6FF00;opacity:0;animation:fabWave 2.4s ease-out infinite;pointer-events:none;z-index:0}
@@ -11158,6 +11162,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.204',date:'30/12/2026',changes:["Procedura iniziale: tolta la striscia bianca in fondo allo schermo su alcuni telefoni Android"]},
   {v:'1.203',date:'29/12/2026',changes:["Prima di ogni esercizio, della sessione e della tappa vedi cosa ti serve: sedia, muro, tappetino, bottigliette, elastico…","Procedura iniziale rifatta: più simpatica, con la tartaruga che cammina verso il traguardo, nessuna scelta già fatta e Avanti attivo solo quando hai scelto","Riposo ed esercizi a terra ora sono nella stessa schermata \"Riposo e movimento\"","Musica nella procedura iniziale che diventa più epica a ogni passo (si spegne con 🔊)","Prima schermata con come funziona l'app e i suoi punti forti; nell'ultima il promemoria che puoi cambiare tutto da Io","Il bottone centrale della tartaruga ora ha un alone colorato che gira e pulsa"]},
   {v:'1.202',date:'29/12/2026',changes:["Musiche nuove: accordi veri, batteria, riverbero e uno stile per ogni categoria; nelle pause la musica si alleggerisce","Nel Cammino la musica cresce esercizio dopo esercizio fino al finale epico, con l'accordo al traguardo","Nuovo Jukebox in Io: aggiungi i tuoi brani (MP3, M4A, OGG, WAV, FLAC) e allenati con la tua musica","Impostazioni riordinate: Profilo, Allenamento (con Avanzate), Aspetto, Suoni musica e voce, Altre impostazioni","Corretti gli accenti mancanti nei testi (più, già, velocità…)"]},
   {v:'1.201',date:'29/12/2026',changes:["Se salti un esercizio perché è troppo difficile, ti dà fastidio o non ti piace, l'app te ne propone subito un altro coerente: stessa categoria, più leggero se era difficile, su un'altra zona se dava fastidio"]},
@@ -13001,7 +13006,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202612291900'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612300900'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){

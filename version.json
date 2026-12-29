@@ -1,12 +1,9 @@
 {
-  "version": "1.203",
-  "build": "202612291900",
-  "date": "29/12/2026 19:00",
+  "version": "1.204",
+  "build": "202612300900",
+  "date": "30/12/2026 09:00",
   "critical": false,
   "changes": [
-    "Vedi prima cosa ti serve: sedia, muro, tappetino, bottigliette, elastico",
-    "Procedura iniziale rifatta, più simpatica e con musica che cresce",
-    "Riposo ed esercizi a terra nella stessa schermata",
-    "Avanti attivo solo dopo le scelte obbligatorie"
+    "Procedura iniziale: tolta la striscia bianca in fondo allo schermo"
   ]
 }
