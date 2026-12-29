@@ -1,13 +1,12 @@
 {
-  "version": "1.202",
-  "build": "202612291700",
-  "date": "29/12/2026 17:00",
+  "version": "1.203",
+  "build": "202612291900",
+  "date": "29/12/2026 19:00",
   "critical": false,
   "changes": [
-    "Musiche nuove per ogni categoria, più leggere nelle pause",
-    "Nel Cammino la musica diventa sempre più epica fino al traguardo",
-    "Nuovo Jukebox: allenati con la tua musica",
-    "Impostazioni riordinate",
-    "Accenti corretti nei testi"
+    "Vedi prima cosa ti serve: sedia, muro, tappetino, bottigliette, elastico",
+    "Procedura iniziale rifatta, più simpatica e con musica che cresce",
+    "Riposo ed esercizi a terra nella stessa schermata",
+    "Avanti attivo solo dopo le scelte obbligatorie"
   ]
 }
