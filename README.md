@@ -123,12 +123,15 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.201** (build 202612291100, 29/12/2026)
+**Versione attuale: 1.202** (build 202612291700, 29/12/2026)
 
 Novità principali:
-- 🔄 Se salti un esercizio perché difficile, fastidioso o non ti piace, l'app ne propone subito un altro coerente (stessa categoria, più leggero o su un'altra zona)
+- 🎵 Musiche nuove create dall'app: accordi, batteria e riverbero, uno stile per categoria, più leggere nelle pause
+- 🗺️ Nel Cammino la musica cresce esercizio dopo esercizio fino al finale epico
+- 🎶 Jukebox: allenati con la tua musica (MP3, M4A, OGG, WAV, FLAC), salvata solo sul telefono
+- ⚙️ Impostazioni riordinate: Profilo, Allenamento, Aspetto, Suoni musica e voce, Altre
 
-Versioni precedenti: 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.201 esercizio alternativo dopo Salta · 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

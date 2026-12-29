@@ -1,9 +1,13 @@
 {
-  "version": "1.201",
-  "build": "202612291100",
-  "date": "29/12/2026 11:00",
+  "version": "1.202",
+  "build": "202612291700",
+  "date": "29/12/2026 17:00",
   "critical": false,
   "changes": [
-    "Se salti un esercizio perché difficile, fastidioso o non ti piace, l'app te ne propone subito un altro adatto"
+    "Musiche nuove per ogni categoria, più leggere nelle pause",
+    "Nel Cammino la musica diventa sempre più epica fino al traguardo",
+    "Nuovo Jukebox: allenati con la tua musica",
+    "Impostazioni riordinate",
+    "Accenti corretti nei testi"
   ]
 }
