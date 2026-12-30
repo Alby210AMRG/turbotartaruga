@@ -1,11 +1,11 @@
 {
-  "version": "1.207",
-  "build": "202612301400",
-  "date": "30/12/2026 14:00",
+  "version": "1.208",
+  "build": "202612302200",
+  "date": "30/12/2026 22:00",
   "critical": false,
   "changes": [
-    "Nuova bolla «Chatta» in Home per aprire la chat con il Coach quando l'AI è attiva; anche toccando la frase del coach si apre la chat",
-    "Procedura iniziale: spiegato che con un'AI gratuita il Coach risponde alle domande, prepara piani su misura e manda il riepilogo settimanale, con la possibilità di farsi mostrare come attivarlo",
-    "Errori dell'AI spiegati meglio: se un modello non funziona con la tua chiave lo dice e prova da solo gli altri modelli dello stesso servizio, mostrando quali puoi usare"
+    "Bolla del Coach rinnovata: solo la tartaruga con i puntini di chi scrive, un alone quando apri la Home e il pallino rosso per i messaggi nuovi; si sposta trascinandola e resta dove la lasci (in Io › Aspetto la riporti al suo posto); c'è su tutte le schermate tranne durante l'allenamento",
+    "Il riepilogo della settimana te lo scrive il Coach in chat, con il bottone per condividerlo; tolto il riquadro dalla Home (senza AI lo trovi in Progressi › Report)",
+    "Chat del Coach più intelligente: conosce tutti gli esercizi adatti a te (rispetta livello, zone dolenti ed esclusi), il Cammino e il traguardo; spiega come si fa un esercizio con la scheda e la foto, e può cambiare zone dolenti ed esercizi esclusi dopo il tuo Sì; nuove domande rapide"
   ]
 }

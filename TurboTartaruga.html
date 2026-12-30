@@ -826,11 +826,25 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 .wz-ai{text-align:left}.wz-ai .wz-q{text-align:center}
 .wz-ai-l{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin:8px 0}.wz-ai-l span{font-size:20px;line-height:1.2}
 .wz-ai .wz-note{text-align:left;margin-top:10px}
-#coach-chat-fab{position:fixed;right:max(14px,calc(50vw - 236px));bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:center;gap:6px;padding:0 14px 0 6px;height:50px;border-radius:100px;border:none;background:linear-gradient(135deg,#6C63FF,#42A5F5);color:#fff;font-family:var(--ft);font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(66,99,245,.4);cursor:pointer;animation:ccfIn .4s ease}
-#coach-chat-fab img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.2)}
-#coach-chat-fab:active{transform:scale(.95)}
+#coach-chat-fab{position:fixed;left:0;top:0;z-index:45;display:none;width:60px;height:60px;padding:0;border-radius:50%;border:3px solid #fff;background:linear-gradient(135deg,#6C63FF,#42A5F5);box-shadow:0 6px 18px rgba(66,99,245,.45);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;animation:ccfIn .4s ease;transition:left .25s ease,top .25s ease}
+#coach-chat-fab.dragging{transition:none;cursor:grabbing;transform:scale(1.08);box-shadow:0 10px 26px rgba(66,99,245,.55)}
+#coach-chat-fab img{width:100%;height:100%;object-fit:contain;border-radius:50%;pointer-events:none}
+#coach-chat-fab .ccf-dots{position:absolute;top:-10px;right:-14px;background:#fff;border-radius:12px 12px 12px 3px;padding:5px 7px;display:flex;gap:3px;box-shadow:0 2px 6px rgba(0,0,0,.18);pointer-events:none}
+#coach-chat-fab.left .ccf-dots{right:auto;left:-14px;border-radius:12px 12px 3px 12px}
+#coach-chat-fab .ccf-dots i{width:5px;height:5px;border-radius:50%;background:#6C63FF;animation:chatDot 1.2s ease infinite}
+#coach-chat-fab .ccf-dots i:nth-child(2){animation-delay:.18s}#coach-chat-fab .ccf-dots i:nth-child(3){animation-delay:.36s}
+#coach-chat-fab .ccf-new{position:absolute;top:-3px;left:-3px;width:16px;height:16px;border-radius:50%;background:#E53935;border:2px solid #fff;display:none;pointer-events:none}
+#coach-chat-fab.unread .ccf-new{display:block}
+#coach-chat-fab.left .ccf-new{left:auto;right:-3px}
+#coach-chat-fab.pulse::before,#coach-chat-fab.pulse::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(108,99,255,.6);animation:ccfPulse 1.6s ease-out 3;pointer-events:none}
+#coach-chat-fab.pulse::after{animation-delay:.8s}
+@keyframes ccfPulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.7);opacity:0}}
 @keyframes ccfIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-body.party-mode #coach-chat-fab{display:none!important}
+.chat-card-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chat-card-btns button{flex:1;min-width:110px;padding:9px 10px;border-radius:12px;border:none;font-weight:bold;font-family:var(--fb);font-size:13px;cursor:pointer}
+.chat-card-yes{background:var(--g1);color:#fff}.chat-card-no{background:rgba(0,0,0,.07);color:var(--text)}
+.chat-ex-steps{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.5}
+.chat-share-btn{margin-top:8px;background:var(--g1);color:#fff;border:none;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:bold;cursor:pointer;font-family:var(--fb)}
 /* ═══ TEMA SCURO v1.194 — palette rivista per leggibilità (contrasti AA) ═══ */
 [data-theme="dark"]{--bg:#0E1511;--bg2:#17211B;--card:#1C2821;--text:#EEF5EF;--tmid:#C2D3C6;--tlt:#93A898;--bdr:#2F4337;
   --g1:#6FCF75;--g3:#2E4A33;--g4:#1E3324;--b3:#1F3A55;--shadow:0 4px 18px rgba(0,0,0,.45);color-scheme:dark}
@@ -1167,6 +1181,7 @@ body.party-mode #coach-chat-fab{display:none!important}
 <div id="toast" class="toast"></div>
 
 <!-- WELCOME SCREEN -->
+<button id="coach-chat-fab" aria-label="Scrivi al Coach"><img data-ttimg="saluta" alt=""><span class="ccf-dots"><i></i><i></i><i></i></span><span class="ccf-new"></span></button>
 <div id="screen-welcome" class="screen active">
   <div style="min-height:100vh;background:linear-gradient(155deg,#1B5E20,#2E7D32,#43A047,#66BB6A);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;color:#fff">
     <img src="logo-app.png" alt="TurboTartaruga" style="width:min(82vw,300px);max-height:42vh;object-fit:contain;animation:bnc 2s ease infinite alternate;margin-bottom:8px;filter:drop-shadow(0 4px 16px rgba(0,0,0,.25))">
@@ -1276,7 +1291,6 @@ body.party-mode #coach-chat-fab{display:none!important}
 
 
 <div id="screen-home" class="screen">
-  <button id="coach-chat-fab" onclick="openAIChat()" aria-label="Chatta con il Coach"><img data-ttimg="saluta" alt=""><span>Chatta</span></button>
   <div class="home-hero" style="position:relative">
 
     <div style="position:absolute;top:10px;right:12px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:10">
@@ -2296,6 +2310,7 @@ body.party-mode #coach-chat-fab{display:none!important}
       <button class="acc-hdr" onclick="toggleAcc('acc-aspetto')"><span>🎨 Aspetto</span><span class="acc-arr" id="arr-aspetto">▼</span></button>
       <div class="acc-body" id="acc-aspetto">
         <div class="sblk" style="margin:0">
+          <div class="srow"><div class="si">💬</div><div class="sinfo"><div class="stitle">Bolla della chat</div><div class="sval">Si sposta trascinandola; qui la rimetti al suo posto</div></div><button class="btn btn-s" style="padding:8px 12px;font-size:var(--fs-xs)" onclick="resetChatFabPos()">↩️ Riporta</button></div>
           <div class="srow"><div class="si">🌙</div><div class="sinfo"><div class="stitle">Tema</div></div><div class="theme-opts"><div class="th-opt sel" data-th="light" onclick="selTheme(this)">☀️</div><div class="th-opt" data-th="dark" onclick="selTheme(this)">🌙</div><div class="th-opt" data-th="auto" onclick="selTheme(this)">🔄</div></div></div>
           <div class="srow"><div class="si">🌈</div><div class="sinfo"><div class="stitle">Tema dinamico</div><div class="sval">La palette cambia automaticamente in base all'ora e alla stagione</div></div><button class="toggle" id="st-dynamictheme" onclick="toggleDynamicTheme()"></button></div>
           <div class="srow"><div class="si">🔍</div><div class="sinfo"><div class="stitle">Dimensione testo</div><div class="sval">Scegli quanto grandi vuoi i testi</div></div><div class="view-opts"><div class="vw-opt sel" data-vs="1x" onclick="selView(this)">Normale</div><div class="vw-opt" data-vs="15x" onclick="selView(this)">Grande</div><div class="vw-opt" data-vs="2x" onclick="selView(this)">Enorme</div></div></div>
@@ -3336,6 +3351,7 @@ function _confirmLeaveSettingsIfDirty(nextScr){
 }
 function go(scr){
   try{_ttImgs();}catch(_ti){}
+  try{_ccfInit();}catch(_ci){}
   try{setTimeout(_syncChatFab,0);}catch(_cf){}
   try{_caliVis();}catch(_cv){}
   if(!_confirmLeaveSettingsIfDirty(scr))return;
@@ -4205,12 +4221,174 @@ function localDate(d){
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
 
+// ═══ CHAT DEL COACH (v1.208): elenco completo, limiti dell'utente, carte esercizio/azione, riepilogo in chat ═══
+function _chatExAllowed(e){
+  if(!e||!e.id||e.cat==='party')return false;
+  if(!_isExerciseUnlocked(e))return false;
+  if(_exBlockedSet().has(e.id))return false;
+  if(P.noFloor&&e.floor)return false;
+  var az=P.avoidZones||[];
+  if(az.length&&(e.zones||[]).some(function(z){return az.indexOf(z)>=0;}))return false;
+  return true;
+}
+function _chatExList(){
+  var by={};DB.forEach(function(e){if(!_chatExAllowed(e))return;(by[e.cat]=by[e.cat]||[]).push(e.id+' '+e.n);});
+  return Object.keys(by).map(function(c){return c+': '+by[c].join('; ');}).join('\n');
+}
+function _chatHistText(m){
+  if(m.sessionCard)return '[sessione proposta: '+(m.sessionCard.title||'')+']';
+  if(m.exCard){var e=DB.find(function(d){return d.id===m.exCard.id;});return '[spiegato l\'esercizio '+(e?e.n:m.exCard.id)+']';}
+  if(m.actionCard)return '[proposta modifica: '+(m.actionCard.note||m.actionCard.action)+(m.actionCard.done?' — '+m.actionCard.done:'')+']';
+  return m.content||'';
+}
+function _parseCardFromReply(reply){
+  var jm=reply.match(/```json\s*([\s\S]+?)```/i)||reply.match(/```([\s\S]+?)```/i)||reply.match(/(\{[\s\S]*"type"\s*:\s*"(?:exercise|action)"[\s\S]*\})/);
+  if(!jm)return null;
+  try{
+    var d=JSON.parse(jm[1].trim());
+    if(d.type==='exercise'&&DB.some(function(e){return e.id===d.id;}))return {type:'exercise',id:d.id,note:String(d.note||'').slice(0,160)};
+    var acts=['addZone','removeZone','excludeEx','includeEx','noFloorOn','noFloorOff'];
+    if(d.type==='action'&&acts.indexOf(d.action)>=0){
+      var v=String(d.value||'');
+      if((d.action==='addZone'||d.action==='removeZone')&&!ZONES.some(function(z){return z.key===v;}))return null;
+      if((d.action==='excludeEx'||d.action==='includeEx')&&!DB.some(function(e){return e.id===v;}))return null;
+      return {type:'action',action:d.action,value:v,note:String(d.note||'').slice(0,140)};
+    }
+  }catch(_e){}
+  return null;
+}
+function _chatWrap(time){
+  var msgs=document.getElementById('chat-messages');if(!msgs)return null;
+  var wrap=document.createElement('div');wrap.style.cssText='display:flex;flex-direction:column;align-items:flex-start';
+  var card=document.createElement('div');card.className='chat-bubble chat-bubble-coach chat-session-card';
+  var tEl=document.createElement('div');tEl.className='chat-bubble-time';tEl.textContent=time||_chatNow();
+  wrap.appendChild(card);wrap.appendChild(tEl);msgs.appendChild(wrap);
+  return card;
+}
+function _renderExCard(d,scroll){
+  var e=DB.find(function(x){return x.id===d.id;});if(!e)return;
+  var card=_chatWrap(d.time);if(!card)return;
+  var _ps=getPhotoIds();var hasPh=Array.isArray(_ps)?_ps.indexOf(e.id)>=0:!!(_ps&&_ps[e.id]);
+  card.innerHTML='<div class="cs-title">📖 '+_escHtml(e.n)+'</div>'+
+    '<div class="cs-note">'+_escHtml(e.desc||'')+'</div>'+
+    '<ol class="chat-ex-steps">'+(e.steps||[]).map(function(s){return '<li>'+_escHtml(s)+'</li>';}).join('')+'</ol>'+
+    (d.note?'<div class="cs-note" style="margin-top:8px">🐢 '+_escHtml(d.note)+'</div>':'')+
+    '<div class="chat-card-btns"><button class="chat-card-yes" onclick="openScuolaDetail(\''+e.id+'\')">'+(hasPh?'📷 Vedi la foto':'🔎 Apri la scheda')+'</button></div>';
+  var m=document.getElementById('chat-messages');if(m&&scroll!==false)m.scrollTop=m.scrollHeight;
+}
+function _actionLabel(d){
+  var z=ZONES.filter(function(x){return x.key===d.value;})[0],e=DB.find(function(x){return x.id===d.value;});
+  return {addZone:'Segnare «'+(z?z.label:d.value)+'» come zona dolente',removeZone:'Togliere «'+(z?z.label:d.value)+'» dalle zone dolenti',
+    excludeEx:'Escludere «'+(e?e.n:d.value)+'» dalle tue sessioni',includeEx:'Rimettere «'+(e?e.n:d.value)+'» nelle tue sessioni',
+    noFloorOn:'Evitare gli esercizi a terra',noFloorOff:'Riammettere gli esercizi a terra'}[d.action]||d.action;
+}
+function _renderActionCard(d,scroll){
+  var card=_chatWrap(d.time);if(!card)return;
+  var i=(S.aiChatHistory||[]).findIndex(function(m){return m.actionCard===d;});
+  card.innerHTML='<div class="cs-title">⚙️ '+_escHtml(_actionLabel(d))+'?</div>'+(d.note?'<div class="cs-note">'+_escHtml(d.note)+'</div>':'')+
+    (d.done?'<div class="cs-note" style="margin-top:8px;font-weight:bold">'+_escHtml(d.done)+'</div>':
+    '<div class="chat-card-btns"><button class="chat-card-yes" onclick="_chatDoAction(this,true)">✅ Sì, fallo</button><button class="chat-card-no" onclick="_chatDoAction(this,false)">No, grazie</button></div>');
+  card._action=d;
+  var m=document.getElementById('chat-messages');if(m&&scroll!==false)m.scrollTop=m.scrollHeight;
+}
+function _chatDoAction(btn,yes){
+  var card=btn.closest('.chat-session-card');var d=card&&card._action;if(!d||d.done)return;
+  if(yes){
+    var v=d.value;
+    if(d.action==='addZone'){if((P.avoidZones||[]).indexOf(v)<0)toggleAvoidZone(v);}
+    else if(d.action==='removeZone'){if((P.avoidZones||[]).indexOf(v)>=0)toggleAvoidZone(v);}
+    else if(d.action==='excludeEx'){if(!P.avoided)P.avoided=[];if(P.avoided.indexOf(v)<0)P.avoided.push(v);if(!P.exWhy)P.exWhy={};P.exWhy[v]='chat';}
+    else if(d.action==='includeEx'){P.avoided=(P.avoided||[]).filter(function(x){return x!==v;});if(P.exWhy)delete P.exWhy[v];if(P.exHard)delete P.exHard[v];}
+    else if(d.action==='noFloorOn'){P.noFloor=true;SET.noFloor=true;}
+    else if(d.action==='noFloorOff'){P.noFloor=false;SET.noFloor=false;}
+    d.done='✅ Fatto! Le prossime sessioni ne terranno conto.';
+    try{refreshPlan(true);}catch(_r){}
+    appLog('CHAT AZIONE: '+d.action+' '+v);
+  } else d.done='👌 Va bene, non cambio niente.';
+  save();
+  var ok=card.querySelector('.chat-card-btns');if(ok)ok.outerHTML='<div class="cs-note" style="margin-top:8px;font-weight:bold">'+_escHtml(d.done)+'</div>';
+}
+function _chatReportShare(week){
+  var msgs=document.getElementById('chat-messages');if(!msgs)return;
+  var last=msgs.lastElementChild;if(!last)return;
+  var b=document.createElement('button');b.className='chat-share-btn';b.textContent='📤 Condividi il riepilogo';
+  b.onclick=function(){var r=(S.weeklyReports||[]).filter(function(x){return x.week===week;})[0];if(!r)return;
+    var text='🐢 TurboTartaruga \u2014 '+r.dateRange+'\n\n'+r.content;
+    if(navigator.share)navigator.share({title:'Report TurboTartaruga',text:text}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');};
+  last.insertBefore(b,last.lastElementChild);
+}
+// Il riepilogo della settimana lo scrive il Coach in chat (senza AI resta in Progressi › Report)
+function _deliverWeeklyReport(r){
+  if(!r||!r.content)return;
+  if(_aiReady()){
+    if(!S.aiChatHistory)S.aiChatHistory=[];
+    if(S.aiChatHistory.some(function(m){return m.reportWeek===r.week;}))S.aiChatHistory=S.aiChatHistory.filter(function(m){return m.reportWeek!==r.week;});
+    S.aiChatHistory.push({role:'coach',content:'📊 Ecco il riepilogo della tua settimana ('+r.dateRange+')\n\n'+r.content,time:_chatNow(),reportWeek:r.week});
+    S.chatUnread=true;save();
+    try{_syncChatFab();}catch(_s){}
+    if(_ccfScreen()==='chat')buildChatScreen();
+    else toast('📊 Il Coach ti ha scritto il riepilogo della settimana: tocca la tartaruga per leggerlo',5000);
+  } else {
+    toast('📊 Il riepilogo della settimana è pronto in Progressi › Report',5000);
+  }
+}
+
 // ═══ COACH AI (v1.207): bolla della chat in Home ed errori spiegati bene ═══
 function _aiReady(){return !!SET.aiEnabled&&_aiKeyOk()&&SET.aiFeature_chat!==false;}
+var _CCF_HIDE={welcome:1,onboarding:1,presession:1,training:1,transition:1,rest:1,complete:1,feedback:1,volrest:1,chat:1,party:1};
+var _ccfLastPulse=0,_ccfDrag=null;
+function _ccfScreen(){var a=document.querySelector('.screen.active');return a?a.id.replace('screen-',''):'';}
+function _ccfPlace(f){
+  f=f||document.getElementById('coach-chat-fab');if(!f)return;
+  var W=window.innerWidth,H=window.innerHeight,cw=Math.min(W,500),cl=(W-cw)/2,s=60;
+  var pos=SET.chatFabPos||{side:'r',y:null};
+  var y=(pos.y==null)?(H-s-110):pos.y*H;
+  y=Math.max(14,Math.min(H-s-100,y));
+  var x=pos.side==='l'?cl+12:cl+cw-s-12;
+  f.style.left=x+'px';f.style.top=y+'px';f.classList.toggle('left',pos.side==='l');
+}
 function _syncChatFab(){
   var f=document.getElementById('coach-chat-fab');if(!f)return;
-  f.style.display=_aiReady()?'flex':'none';
+  var scr=_ccfScreen();
+  var on=_aiReady()&&!_CCF_HIDE[scr];
+  if(!on){f.style.display='none';return;}
+  var was=f.style.display==='block';
+  f.style.display='block';
+  if(!_ccfDrag)_ccfPlace(f);
+  f.classList.toggle('unread',!!S.chatUnread);
+  if(scr==='home'&&(!was||Date.now()-_ccfLastPulse>60000)&&Date.now()-_ccfLastPulse>8000){
+    _ccfLastPulse=Date.now();f.classList.remove('pulse');void f.offsetWidth;f.classList.add('pulse');
+    setTimeout(function(){f.classList.remove('pulse');},5200);
+  }
 }
+function _ccfInit(){
+  var f=document.getElementById('coach-chat-fab');if(!f||f._ccfOk)return;f._ccfOk=true;
+  f.addEventListener('pointerdown',function(e){
+    _ccfDrag={x0:e.clientX,y0:e.clientY,l0:parseFloat(f.style.left)||0,t0:parseFloat(f.style.top)||0,moved:false};
+    try{f.setPointerCapture(e.pointerId);}catch(_c){}
+  });
+  f.addEventListener('pointermove',function(e){
+    if(!_ccfDrag)return;var dx=e.clientX-_ccfDrag.x0,dy=e.clientY-_ccfDrag.y0;
+    if(!_ccfDrag.moved&&Math.abs(dx)+Math.abs(dy)<9)return;
+    _ccfDrag.moved=true;f.classList.add('dragging');
+    var W=window.innerWidth,H=window.innerHeight;
+    f.style.left=Math.max(0,Math.min(W-60,_ccfDrag.l0+dx))+'px';
+    f.style.top=Math.max(8,Math.min(H-150,_ccfDrag.t0+dy))+'px';
+  });
+  function end(e,cancel){
+    if(!_ccfDrag)return;var d=_ccfDrag;_ccfDrag=null;f.classList.remove('dragging');
+    if(!d.moved){if(!cancel)openAIChat();return;}
+    var W=window.innerWidth,H=window.innerHeight,cx=(parseFloat(f.style.left)||0)+30;
+    SET.chatFabPos={side:cx<W/2?'l':'r',y:Math.round((parseFloat(f.style.top)||0)/H*1000)/1000};
+    save();_ccfPlace(f);
+  }
+  f.addEventListener('pointerup',function(e){end(e,false);});
+  f.addEventListener('pointercancel',function(e){end(e,true);});
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openAIChat();}});
+  window.addEventListener('resize',function(){_ccfPlace();});
+  setInterval(_syncChatFab,1000);
+}
+function resetChatFabPos(){SET.chatFabPos=null;save();_ccfPlace();_syncChatFab();toast('💬 Bolla della chat riportata al suo posto');}
 function _coachBubbleTap(ev){
   if(ev&&ev.target&&ev.target.closest&&ev.target.closest('button,a,input'))return;
   if(_aiReady())openAIChat();
@@ -9118,7 +9296,7 @@ function preloadExerciseImages(){
 
 // ═══ AI COACH CHAT ═══════════════════════════════════════════════════════════
 var _MAX_CHAT=20;
-function openAIChat(){go('chat');}
+function openAIChat(){if(S.chatUnread){S.chatUnread=false;save();}go('chat');}
 function buildChatScreen(){
   var msgs=document.getElementById('chat-messages');if(!msgs)return;
   msgs.innerHTML='';
@@ -9129,8 +9307,11 @@ function buildChatScreen(){
     hist.forEach(function(m){
       if(m.sessionCard){
         _renderSessionCard(m.sessionCard,false);
+      }else if(m.exCard){_renderExCard(m.exCard,false);
+      }else if(m.actionCard){_renderActionCard(m.actionCard,false);
       }else{
         _chatBubble(m.role,m.content,m.time,false);
+        if(m.reportWeek)_chatReportShare(m.reportWeek);
       }
     });
   }
@@ -9143,14 +9324,16 @@ function buildChatScreen(){
 function _buildChatChips(){
   var wrap=document.getElementById('chat-chips');if(!wrap)return;
   var chips=[
-    {icon:'💪',label:'Sessione per le braccia',msg:'Crea una sessione per le braccia'},
+    {icon:'💪',label:'Sessione per oggi',msg:'Crea una sessione per oggi adatta a me'},
+    {icon:'🤕',label:'Ho mal di schiena',msg:'Ho mal di schiena: cosa devo evitare e cosa posso fare?'},
+    {icon:'📊',label:'Come sto andando?',msg:'Come sto andando con i miei allenamenti?'},
+    {icon:'🗺️',label:'Consigliami un cammino',msg:'Quale cammino della tartaruga mi consigli e perché?'},
+    {icon:'📖',label:'Come si fa il plank?',msg:'Spiegami come si fa il plank'},
     {icon:'🦵',label:'Allena le gambe',msg:'Crea una sessione per le gambe'},
-    {icon:'🎯',label:'Allenamento core',msg:'Crea una sessione per il core e addominali'},
     {icon:'🧘',label:'Stretching e relax',msg:'Crea una sessione di stretching'},
     {icon:'🪑',label:'Da seduto',msg:'Crea una sessione da fare seduto sulla sedia'},
-    {icon:'📊',label:'I miei progressi',msg:'Come sto andando con i miei allenamenti?'},
     {icon:'😴',label:'Sonno e recupero',msg:'Dammi consigli su recupero e sonno'},
-    {icon:'❓',label:'Come funziona l\'app',msg:'Spiegami le funzioni principali dell\'app'},
+    {icon:'❓',label:'Come funziona l\'app',msg:'Spiegami le funzioni principali dell\'app'}
   ];
   wrap.innerHTML='';
   chips.forEach(function(ch){
@@ -9228,7 +9411,7 @@ function _chatBubble(role,text,time,scroll){
   wrap.style.cssText='display:flex;flex-direction:column;'+(role==='user'?'align-items:flex-end':'align-items:flex-start');
   var bub=document.createElement('div');
   bub.className='chat-bubble '+(role==='user'?'chat-bubble-user':'chat-bubble-coach');
-  bub.innerHTML=text.split('\n').join('<br>');
+  bub.innerHTML=_escHtml(String(text||'')).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n').join('<br>');
   var tEl=document.createElement('div');tEl.className='chat-bubble-time';
   tEl.style.textAlign=(role==='user'?'right':'left');
   tEl.textContent=time||_chatNow();
@@ -9264,7 +9447,7 @@ async function sendChatMessage(){
   S.aiChatHistory.push({role:'user',content:text,time:t});
   var isFirst=(S.aiChats||0)===0;S.aiChats=(S.aiChats||0)+1;save();
   _chatTyping();
-  var sys=_chatSysPrompt();var hist=S.aiChatHistory.slice(-12);
+  var sys=_chatSysPrompt();var hist=S.aiChatHistory.slice(-12).map(function(m){return {role:m.role,content:_chatHistText(m),time:m.time};});
   try{
     var prov=AI_PROVIDERS[SET.aiProvider||'gemini'];
     var headers={'Content-Type':'application/json'};
@@ -9285,7 +9468,14 @@ async function sendChatMessage(){
     _chatStopTyping();var rt=_chatNow();
     // Controlla se la reply contiene una sessione generata
     var _sessData=_parseSessionFromReply(reply,text);
-    if(_sessData){
+    var _cardData=_sessData?null:_parseCardFromReply(reply);
+    if(_cardData&&_cardData.type==='exercise'){
+      _cardData.time=rt;_renderExCard(_cardData);S.aiChatHistory.push({role:'coach',exCard:_cardData,time:rt});
+      var _chw=document.getElementById('chat-chips');if(_chw)_chw.style.display='flex';
+    }else if(_cardData&&_cardData.type==='action'){
+      _cardData.time=rt;_renderActionCard(_cardData);S.aiChatHistory.push({role:'coach',actionCard:_cardData,time:rt});
+      var _chw=document.getElementById('chat-chips');if(_chw)_chw.style.display='flex';
+    }else if(_sessData){
       _sessData.time=rt;
       _renderSessionCard(_sessData);
       S.aiChatHistory.push({role:'coach',sessionCard:_sessData,time:rt});
@@ -9323,7 +9513,7 @@ function _parseSessionFromReply(reply,userMsg){
         var cfg=DUR_CFG[dur]||DUR_CFG[12];
         data.exs=data.exs.map(function(ex){
           var dbEx=DB.find(function(d){return d.id===ex.id;});
-          if(!dbEx)return null;
+          if(!dbEx||!_chatExAllowed(dbEx))return null;
           return Object.assign({},dbEx,{a:cfg.a,r:cfg.r});
         }).filter(Boolean);
         if(data.exs.length>=3)return data;
@@ -9337,34 +9527,28 @@ function _chatSysPrompt(){
   var hist=(S.history||[]).slice(0,10);
   var name=P.name||'Utente',age=P.age||'?',level=P.level||'principiante';
   var streak=S.str||0,tot=S.tot||0,xp=S.xp||0,badges=(S.badges||[]).length;
-  var cats=[...new Set(hist.map(function(h){return h.type||h.focus;}).filter(Boolean))].join(', ')||'nessuna';
   var recent=hist.slice(0,5).map(function(h){return (h.type||h.focus||'?')+' '+(h.dur||0)+'min';}).join(', ')||'nessuna';
-  // Lista esercizi disponibili per sessioni personalizzate
-  var availExs=DB.filter(function(e){
-    if(!e.id||e.id.startsWith('p'))return false; // no party
-    if(SET.noFloor&&e.floor)return false;
-    if((P.excludedEx||[]).includes(e.id))return false;
-    return true;
-  }).slice(0,120).map(function(e){return e.id+':'+e.n+':'+e.cat;}).join('\n');
-
-  return ['Sei il Coach AI di TurboTartaruga, app italiana di fitness (sessioni 10-15 min a casa senza attrezzatura).',
-    'PROFILO: '+name+', eta '+age+', livello '+level+', streak '+streak+' giorni, '+tot+' sessioni, '+xp+' XP, '+badges+' badge.',
-    'Categorie recenti: '+cats+'. Ultime sessioni: '+recent+'.',
-    'FUNZIONALITA APP: Gambe/Braccia/Core/Stretching/Orientale/Seduto/Elastici/Cardio/Postura/Mobilita/Mattino/Pre-sonno.',
-    'XP+badge (8 livelli Uovo->Leggenda). Riserva Turbo=2 esercizi bonus. Routine mattino 4min, pre-sonno 8min.',
+  var zl=(P.avoidZones||[]).map(function(k){var z=ZONES.filter(function(x){return x.key===k;})[0];return z?z.label:k;}).join(', ')||'nessuna';
+  var bl=[..._exBlockedSet()].map(function(id){var e=DB.find(function(d){return d.id===id;});return e?e.n:id;}).slice(0,15).join(', ')||'nessuno';
+  var cam='nessun cammino attivo';
+  try{var ca=S.cammino&&S.cammino.active;if(ca){var d=_camminoDef(ca.id);if(d)cam='"'+d.nome+'", tappa '+(ca.cur||1)+' di '+d.tappe;}}catch(_c){}
+  var goal=P.goal?(tot+' sessioni su '+P.goal+' di traguardo'):'nessuno';
+  var cams=CAMMINI.filter(function(c){return !c.minLevel||_isExerciseUnlocked({minLevel:c.minLevel});}).map(function(c){return c.nome+' ('+c.sotto+', '+c.tappe+' tappe)';}).join('; ');
+  return ['Sei il Coach AI di TurboTartaruga, app italiana di fitness: sessioni di 10-15 minuti a casa, senza attrezzi complicati, per tutte le età.',
+    'PROFILO: '+name+', età '+age+', livello '+level+', '+streak+' giorni di fila, '+tot+' sessioni, '+xp+' XP, '+badges+' badge. Ultime sessioni: '+recent+'.',
+    'ZONE DOLENTI: '+zl+'. ESERCIZI ESCLUSI O TROPPO DIFFICILI: '+bl+'. '+(P.noFloor?'Evita gli esercizi a terra. ':'')+'TRAGUARDO: '+goal+'. CAMMINO: '+cam+'.',
+    'APP: piano giornaliero automatico; "Il Cammino della tartaruga" = percorsi a tappe con traguardo e mappa ('+cams+'); categorie Riscaldamento, Gambe, Braccia, Core, Stretching, Seduto, Orientale (Qi Gong, Tai Chi), Elastici, Bottiglie (bottigliette d\'acqua come pesi), Cardio, Postura, Mobilità, Equilibrio, Alzati! (alzarsi da terra e dalla sedia)'+(_caliLevelOk(level)?', Calisthenics (corpo libero avanzato, gradini di difficoltà: con "Ottima!" a fine sessione si sale di un gradino, con "Difficile" si scende)':'')+'; Modalità Party per allenarsi in gruppo; routine del mattino e pre-sonno; zone dolenti in Io › Zone dolenti; esercizi saltati come "troppo difficile" tornano dopo 30 giorni; XP, badge e livelli; Jukebox con la propria musica.',
     '',
-    'SESSIONI PERSONALIZZATE: Se l\'utente chiede di creare/fare/generare una sessione per una zona specifica (es. braccia, gambe, core, schiena, spalle, stretching, da seduto), rispondi ESCLUSIVAMENTE con un JSON strutturato in un blocco ```json. NON aggiungere testo prima o dopo il JSON.',
-    'Formato richiesto:',
-    '```json',
-    '{"type":"session","title":"Nome sessione","note":"Spiega PERCHE hai scelto questi esercizi per questo utente (max 90 char, tono amichevole)","exs":[{"id":"ID_ESERCIZIO"},{"id":"ID_ESERCIZIO"},...]}',
-    '```',
-    'Scegli 6-10 esercizi dalla lista ESERCIZI DISPONIBILI qui sotto. Usa SOLO ID presenti nella lista. Varia le categorie quando possibile.',
+    'RISPOSTE SPECIALI (rispondi SOLO con il blocco ```json, senza altro testo):',
+    '1) Se chiede di creare/fare una sessione: ```json {"type":"session","title":"Nome","note":"perché questi esercizi, max 90 caratteri","exs":[{"id":"ID"},...]} ``` con 6-10 esercizi.',
+    '2) Se chiede come si fa un esercizio dell\'elenco: ```json {"type":"exercise","id":"ID","note":"un consiglio personale, max 120 caratteri"} ```.',
+    '3) Se chiede di cambiare qualcosa (segnare/togliere una zona dolente, escludere o rimettere un esercizio, evitare o riammettere gli esercizi a terra): ```json {"type":"action","action":"addZone|removeZone|excludeEx|includeEx|noFloorOn|noFloorOff","value":"chiave zona o ID esercizio","note":"cosa cambierà, max 100 caratteri"} ```. Zone: collo, spalle, braccia, schiena, anche, ginocchia, caviglie, polsi. L\'utente confermerà con un bottone.',
+    'Usa SOLO ID dell\'elenco qui sotto: sono già esclusi gli esercizi non adatti a livello, zone dolenti ed esclusioni.',
     '',
-    'ESERCIZI DISPONIBILI (id:nome:categoria):',
-    availExs,
+    'ESERCIZI ADATTI (categoria: id nome):',
+    _chatExList(),
     '',
-    'REGOLE GENERALI: rispondi SOLO su fitness/benessere/recupero/sonno/motivazione/app TurboTartaruga.',
-    'NO diagnosi mediche. NO piani nutrizionali dettagliati. Tono amichevole, max 200 parole, italiano.',
+    'REGOLE: parla solo di fitness, benessere, recupero, sonno, motivazione e dell\'app. Niente diagnosi mediche né diete dettagliate: per dolori forti o persistenti consiglia il medico. Tono amichevole e motivante, massimo 180 parole, italiano.'
   ].join('\n');
 }
 function clearAIChat(){if(!confirm('Svuotare la chat con il Coach?'))return;S.aiChatHistory=[];save();buildChatScreen();toast('Chat svuotata');}
@@ -11356,6 +11540,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.208',date:'30/12/2026',changes:["Bolla del Coach rinnovata: solo la tartaruga con i puntini di chi scrive, un alone quando apri la Home e il pallino rosso per i messaggi nuovi; si sposta trascinandola e resta dove la lasci (in Io › Aspetto la riporti al suo posto); c'è su tutte le schermate tranne durante l'allenamento", "Il riepilogo della settimana te lo scrive il Coach in chat, con il bottone per condividerlo; tolto il riquadro dalla Home (senza AI lo trovi in Progressi › Report)", "Chat del Coach più intelligente: conosce tutti gli esercizi adatti a te (rispetta livello, zone dolenti ed esclusi), il Cammino e il traguardo; spiega come si fa un esercizio con la scheda e la foto, e può cambiare zone dolenti ed esercizi esclusi dopo il tuo Sì; nuove domande rapide"]},
   {v:'1.207',date:'30/12/2026',changes:["Nuova bolla «Chatta» in Home per aprire la chat con il Coach quando l'AI è attiva; anche toccando la frase del coach si apre la chat", "Procedura iniziale: spiegato che con un'AI gratuita il Coach risponde alle domande, prepara piani su misura e manda il riepilogo settimanale, con la possibilità di farsi mostrare come attivarlo", "Errori dell'AI spiegati meglio: se un modello non funziona con la tua chiave lo dice e prova da solo gli altri modelli dello stesso servizio, mostrando quali puoi usare"]},
   {v:'1.206',date:'30/12/2026',changes:["Nuova categoria 🦾 Calisthenics (da livello Intermedio): 11 esercizi nuovi senza attrezzi più push-up, plank, dip e squat già presenti, che restano anche nella loro categoria", "Gradini di difficoltà: se dici Ottima! a fine sessione la volta dopo sali di un gradino (es. push-up → push-up lento), se dici Difficile scendi; se salti un esercizio perché è difficile arriva il gradino sotto", "Tre nuovi cammini Calisthenics: La Palestra nel Bosco, Il Guscio d'Acciaio e La Vetta del Calisthenics"]},
   {v:'1.205',date:'30/12/2026',changes:["Corretti 13 esercizi che leggevano i passaggi di un altro esercizio (es. Superman, Bridge, Plank sulle ginocchia, Respirazione 4-7-8)","I curl delle braccia ora si fanno in autoresistenza: una mano spinge sull'altra, nessun peso necessario","Ponte spinale leggero reso davvero leggero; Circuito spalle con bottigliette spostato in Bottiglie","Procedura iniziale: la barra colorata del traguardo ora segue il cursore","Io: lo sfondo arriva fino all'ultima voce del menu"]},
@@ -13203,7 +13388,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202612301400'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612302200'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){
@@ -13787,6 +13972,7 @@ async function generateWeeklyReport(force){
   if(S.weeklyReports.length>12)S.weeklyReports=S.weeklyReports.slice(0,12);
   save();
   appLog('[R1] report salvato: hasAI='+report.hasAI+' chars='+content.length);
+  _deliverWeeklyReport(report);
   _buildWeeklyReportBox();
 }
 
@@ -13836,6 +14022,8 @@ function _checkWeeklyReportTrigger(){
 function _buildWeeklyReportBox(){
   var box=document.getElementById('weekly-report-box');
   if(!box)return;
+  // v1.208: il riepilogo ora arriva in chat dal Coach (o in Progressi › Report): niente più riquadro in Home
+  box.style.display='none';return;
   var reports=S.weeklyReports||[];
   var latest=reports[0];
   if(!latest||SET.weeklyReport===false){box.style.display='none';return;}
