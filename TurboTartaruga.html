@@ -823,6 +823,14 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 .bnav-fab-wrap:has(#bnav-fab.rest-day)::before,.bnav-fab-wrap:has(#bnav-fab.rest-day)::after{display:none}
 @media (prefers-reduced-motion:reduce){.bnav-fab-wrap::before,.bnav-fab-wrap::after{animation:none}}
 
+.wz-ai{text-align:left}.wz-ai .wz-q{text-align:center}
+.wz-ai-l{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;margin:8px 0}.wz-ai-l span{font-size:20px;line-height:1.2}
+.wz-ai .wz-note{text-align:left;margin-top:10px}
+#coach-chat-fab{position:fixed;right:max(14px,calc(50vw - 236px));bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:center;gap:6px;padding:0 14px 0 6px;height:50px;border-radius:100px;border:none;background:linear-gradient(135deg,#6C63FF,#42A5F5);color:#fff;font-family:var(--ft);font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(66,99,245,.4);cursor:pointer;animation:ccfIn .4s ease}
+#coach-chat-fab img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:rgba(255,255,255,.2)}
+#coach-chat-fab:active{transform:scale(.95)}
+@keyframes ccfIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+body.party-mode #coach-chat-fab{display:none!important}
 /* ═══ TEMA SCURO v1.194 — palette rivista per leggibilità (contrasti AA) ═══ */
 [data-theme="dark"]{--bg:#0E1511;--bg2:#17211B;--card:#1C2821;--text:#EEF5EF;--tmid:#C2D3C6;--tlt:#93A898;--bdr:#2F4337;
   --g1:#6FCF75;--g3:#2E4A33;--g4:#1E3324;--b3:#1F3A55;--shadow:0 4px 18px rgba(0,0,0,.45);color-scheme:dark}
@@ -1268,6 +1276,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 
 
 <div id="screen-home" class="screen">
+  <button id="coach-chat-fab" onclick="openAIChat()" aria-label="Chatta con il Coach"><img data-ttimg="saluta" alt=""><span>Chatta</span></button>
   <div class="home-hero" style="position:relative">
 
     <div style="position:absolute;top:10px;right:12px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:10">
@@ -1276,7 +1285,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
     </div>
     <img id="hero-turtle-img" src="logo-turtle.png" alt="" class="hero-turtle" style="width:min(65vw,240px);max-height:130px;object-fit:contain;object-position:center bottom;margin-bottom:4px;filter:drop-shadow(0 3px 10px rgba(0,0,0,.25));display:block;margin-left:auto;margin-right:auto">
     <h2 id="home-greeting">Ciao!</h2>
-    <div id="coach-bubble" style="background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:18px;border:1.5px solid rgba(255,255,255,.35);padding:11px 16px;margin:6px 12px 0;min-height:52px;transition:min-height .3s ease">
+    <div id="coach-bubble" onclick="_coachBubbleTap(event)" style="background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:18px;border:1.5px solid rgba(255,255,255,.35);padding:11px 16px;margin:6px 12px 0;min-height:52px;transition:min-height .3s ease">
       <p id="home-phrase" style="font-size:14px;font-weight:600;line-height:1.5;font-style:italic;margin:0;min-height:42px;display:flex;align-items:center;transition:opacity .4s ease">Pronto per il tuo allenamento?</p>
       <div id="home-no-session-banner" style="display:none;margin-top:8px;padding:7px 10px;background:rgba(255,152,0,.25);border-radius:10px;border:1px solid rgba(255,152,0,.4);font-size:12px;font-weight:600">
         ⏰ Oggi nessuna sessione ancora — ci sei?
@@ -3327,6 +3336,7 @@ function _confirmLeaveSettingsIfDirty(nextScr){
 }
 function go(scr){
   try{_ttImgs();}catch(_ti){}
+  try{setTimeout(_syncChatFab,0);}catch(_cf){}
   try{_caliVis();}catch(_cv){}
   if(!_confirmLeaveSettingsIfDirty(scr))return;
   const curActive=document.querySelector('.screen.active');
@@ -3554,6 +3564,7 @@ function _aiOpenAIBody(p, messages){
 function _aiSetModel(v){var p=SET.aiProvider||'gemini';if(!SET.aiModels)SET.aiModels={};SET.aiModels[p]=v;if(p==='gemini')SET.aiGeminiModel=v;save();_syncAISettings();}
 
 function _syncAISettings(){
+  try{_syncChatFab();}catch(_cf){}
   const enabled = SET.aiEnabled===true;
   const btn = document.getElementById('st-ai-enabled');
   if(btn) btn.classList.toggle('on', enabled);
@@ -3691,10 +3702,11 @@ async function testAIConnection(){
       headers,
       body: JSON.stringify(prov.buildBody(testMsg))
     });
-    const data = await r.json();
+    let data=null;try{data=await r.json();}catch(_j){}
     if(!r.ok){
-      const errMsg = data?.error?.message || data?.error?.code || ('Errore HTTP '+r.status);
-      throw new Error(errMsg);
+      const _ei=_aiErrInfo(r.status,data);
+      const _e=new Error(_aiFriendlyError(_ei,SET.aiProvider||'gemini',_gmModel));_e._ai=_ei;_e._model=_gmModel;
+      throw _e;
     }
     const reply = prov.parseResponse(data);
     if(reply){
@@ -3715,6 +3727,13 @@ async function testAIConnection(){
     }
   } catch(e){
     let msg = e.message||'Errore sconosciuto';
+    if(e._ai){
+      if(res){res.style.display='block';res.style.background='#FFEBEE';res.style.color='#C62828';res.innerHTML='❌ '+_escHtml(msg);}
+      toast('❌ '+(e._ai.kind==='model'?'Questo modello non funziona con la tua chiave':'Test non riuscito'),4500);
+      if(btn){btn.textContent='🔌 Testa connessione';btn.disabled=false;}
+      if(e._ai.kind==='model'||e._ai.kind==='quota')_aiProbeModels(key,e._model);
+      return;
+    }
     if(msg.includes('Failed to fetch')||msg.includes('CORS'))
       msg='Connessione bloccata dal browser (CORS). Prova Gemini oppure usa una rete diversa.';
     if(msg.includes('limit: 0')||msg.includes('free_tier'))
@@ -3830,6 +3849,7 @@ function saveProfile(mode){
   generatePlan();updateStreak();save();
   try{if(_musicType==='wizard')musicFinale();}catch(_wf){}
   // Slight delay so DOM settles, then force btn-start visible
+  if(_wizData.aiLater){_wizData.aiLater=false;setTimeout(function(){toast('🤖 Ecco dove si attiva il Coach AI gratuito: scegli un\'AI, crea la chiave e incollala qui',6000);openSettingsAt('acc-ai');},2600);}
   if(mode==='cammino'){_wizStartCammino();return;}
   go('home');
   setTimeout(()=>{const b=document.getElementById('btn-start');if(b)b.style.display='flex';},100);
@@ -4185,6 +4205,66 @@ function localDate(d){
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
 
+// ═══ COACH AI (v1.207): bolla della chat in Home ed errori spiegati bene ═══
+function _aiReady(){return !!SET.aiEnabled&&_aiKeyOk()&&SET.aiFeature_chat!==false;}
+function _syncChatFab(){
+  var f=document.getElementById('coach-chat-fab');if(!f)return;
+  f.style.display=_aiReady()?'flex':'none';
+}
+function _coachBubbleTap(ev){
+  if(ev&&ev.target&&ev.target.closest&&ev.target.closest('button,a,input'))return;
+  if(_aiReady())openAIChat();
+}
+// Classifica l'errore di un'AI: modello, chiave, limite, server occupato
+function _aiErrInfo(status,data){
+  var er=(data&&data.error)||{};if(typeof er==='string')er={message:er};
+  var raw=String(er.message||er.code||er.status||'')+' '+String(er.code||'')+' '+String(er.type||er.status||'');
+  var t=raw.toLowerCase(),kind='other';
+  var modelWords=/model|modello/.test(t)&&/(not exist|does not exist|not found|decommission|deprecat|no longer|not have access|access to model|blocked|not available|unsupported|not supported|permission|terms)/.test(t);
+  if(modelWords||/model_not_found|model_decommissioned|model_permission|model_terms/.test(t)||status===404)kind='model';
+  else if(status===400&&/reasoning|max_tokens|max_completion|property|parameter|argument/.test(t))kind='model';
+  else if(status===401||/invalid_api_key|invalid api key|api key not valid|incorrect api key|unauthorized|api_key_invalid/.test(t))kind='key';
+  else if(status===403)kind=/key/.test(t)?'key':'model';
+  else if(status===429||/rate.?limit|quota|resource_exhausted|tokens per/.test(t))kind='quota';
+  else if(status>=500||/overload|unavailable/.test(t))kind='busy';
+  return{kind:kind,status:status,raw:raw.trim().slice(0,160)};
+}
+function _aiModelLabel(p,id){var pr=AI_PROVIDERS[p];var m=pr&&(pr.models||[]).filter(function(x){return x.id===id;})[0];return m?m.label.replace(/\s*\(.*\)\s*$/,''):id;}
+function _aiFriendlyError(info,p,model,inChat){
+  var pr=AI_PROVIDERS[p]||{name:p,models:[]},name=pr.name,lab=_aiModelLabel(p,model);
+  var others=(pr.models||[]).filter(function(x){return x.id!==model;}).map(function(x){return '«'+_aiModelLabel(p,x.id)+'»';});
+  var where=inChat?'in 👤 Io › AI Coach, nella tendina «Modello»':'nella tendina «Modello» qui sopra';
+  var tail=info.raw?' (dettaglio: '+info.raw+')':'';
+  if(info.kind==='model')return 'Il modello «'+lab+'» non funziona con questa chiave '+name+': può non essere abilitato per il tuo account oppure essere stato ritirato. '+
+    (others.length?'Scegline un altro di '+name+' '+where+', per esempio '+others.slice(0,2).join(' o ')+'.':'Prova un altro servizio AI gratuito.')+tail;
+  if(info.kind==='key')return 'La chiave '+name+' non viene accettata. Controlla di averla copiata tutta, senza spazi, e che sia una chiave di '+name+' (non di un altro servizio).'+tail;
+  if(info.kind==='quota')return 'Hai raggiunto il limite gratuito di '+name+' per «'+lab+'». Aspetta qualche minuto'+(others.length?' oppure scegli un altro modello '+where+' (ognuno ha il suo limite)':'')+'.';
+  if(info.kind==='busy')return 'Il server di '+name+' è momentaneamente occupato 😅 Riprova tra qualche secondo.';
+  return 'Errore '+(info.status||'')+' da '+name+'.'+tail;
+}
+// Dopo un errore di modello prova gli altri modelli dello stesso servizio e mostra quali funzionano
+async function _aiProbeModels(key,bad){
+  var p=SET.aiProvider||'gemini',pr=AI_PROVIDERS[p];if(!pr||!pr.models||pr.models.length<2)return;
+  var res=document.getElementById('ai-test-result');if(!res)return;
+  var box=document.createElement('div');box.style.cssText='margin-top:10px;padding-top:8px;border-top:1px solid rgba(198,40,40,.25);color:var(--text)';
+  box.innerHTML='🔎 Provo gli altri modelli di '+_escHtml(pr.name)+'…';res.appendChild(box);
+  var ok=[],saved=(SET.aiModels||{})[p];
+  for(var i=0;i<pr.models.length;i++){
+    var m=pr.models[i].id;if(m===bad)continue;
+    try{
+      if(!SET.aiModels)SET.aiModels={};SET.aiModels[p]=m;
+      var hd={'Content-Type':'application/json'};if(pr.headers)Object.assign(hd,pr.headers(key));
+      var r=await fetch(pr.endpoint(key,m),{method:'POST',headers:hd,body:JSON.stringify(pr.buildBody('Rispondi solo: ok'))});
+      if(r.ok)ok.push(m);
+    }catch(_e){}
+  }
+  SET.aiModels[p]=saved;
+  if(!ok.length){box.innerHTML='Nessun altro modello di '+_escHtml(pr.name)+' risponde con questa chiave: ricontrolla la chiave o prova un altro servizio gratuito.';return;}
+  box.innerHTML='✅ Con la tua chiave funzionano:<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">'+ok.map(function(m){
+    return '<button onclick="_aiSetModel(\''+m+'\');var d=document.getElementById(\'ai-gemini-model\');if(d)d.value=\''+m+'\';testAIConnection()" style="padding:9px 12px;border-radius:10px;border:1.5px solid var(--g1);background:var(--card);color:var(--g1);font-weight:bold;cursor:pointer;font-family:var(--fb);text-align:left">Usa «'+_escHtml(_aiModelLabel(p,m))+'»</button>';
+  }).join('')+'</div>';
+}
+
 // ═══ CALISTHENICS (v1.206): categoria, etichetta sugli esercizi esistenti e gradini di difficoltà ═══
 function _caliLevelOk(lv){return lv==='intermedio'||lv==='esperto';}
 function _inCat(e,cat){return !!e&&(e.cat===cat||(cat==='calisthenics'&&!!e.cali));}
@@ -4265,7 +4345,7 @@ function _wzOpt(cls,data,ico,t,d,sel){
 var WIZ_STEPS=[
   {id:'wiz-nome',bg:'linear-gradient(160deg,#1B5E20,#2E7D32 60%,#43A047)',render:function(){return ''+
     _wzHead(_IMG_T_SALUTA,'Ciao, sono TurboTartaruga!','Ogni giorno ti preparo <b>10 minuti di esercizi su misura</b>, con foto, timer e una voce che ti guida. Lenta ma costante: è così che si vince la gara! 🐢')+
-    '<div class="wz-chips"><span>⏱️ 10 minuti al giorno</span><span>🎯 Su misura per te</span><span>🗺️ Cammini con traguardo</span><span>🔒 I dati restano sul telefono</span></div>'+
+    '<div class="wz-chips"><span>⏱️ 10 minuti al giorno</span><span>🎯 Su misura per te</span><span>🗺️ Cammini con traguardo</span><span>🔒 I dati restano sul telefono</span><span>🤖 Coach AI gratuito</span></div>'+
     '<div class="wz-card"><label class="wz-q" for="w-name">Come ti chiami?</label><input type="text" id="w-name" class="wz-in" placeholder="Il tuo nome" maxlength="30" autocomplete="off" oninput="_wizData.name=this.value.trim();wizRefresh()"></div>';}},
   {id:'wiz-eta',bg:'linear-gradient(160deg,#2E7D32,#388E3C 55%,#689F38)',render:function(){var n=_escHtml(_wizData.name||'');return ''+
     _wzHead(null,'Piacere'+(n?', '+n:'')+'! 😄','Due cose su di te, così scelgo gli esercizi giusti')+
@@ -4328,7 +4408,13 @@ var WIZ_STEPS=[
   {id:'wiz-coach',bg:'linear-gradient(160deg,#004D40,#00695C 55%,#26A69A)',render:function(){return ''+
     _wzHead(_IMG_T_CERCA,'Il tuo coach personale 🐢','Ogni giorno ti scrivo una frase su misura sui tuoi progressi. Se vuoi, tengo d\'occhio anche il meteo per consigliarti meglio')+
     '<div class="wz-card"><button id="wiz-gps-btn" class="wz-mini big" onclick="wizRequestGPS()">📍 Attiva posizione per il meteo</button>'+
-    '<div id="wiz-gps-status" class="wz-note"></div><div class="wz-note">La posizione serve solo per il meteo e non viene mai condivisa 🔒</div></div>';}},
+    '<div id="wiz-gps-status" class="wz-note"></div><div class="wz-note">La posizione serve solo per il meteo e non viene mai condivisa 🔒</div></div>'+
+    '<div class="wz-card wz-ai"><div class="wz-q">🤖 Vuoi chattare con me? È gratis!</div>'+
+    '<div class="wz-ai-l"><span>💬</span><div>Rispondo alle tue domande e ti do <b>consigli</b> su esercizi, dolori e motivazione</div></div>'+
+    '<div class="wz-ai-l"><span>📋</span><div>Ti preparo <b>allenamenti e piani su misura</b> per te</div></div>'+
+    '<div class="wz-ai-l"><span>📊</span><div>Ogni settimana ti mando il <b>riepilogo dei tuoi progressi</b></div></div>'+
+    '<div class="wz-note">Basta collegare un\'intelligenza artificiale <b>gratuita</b> (Gemini, Groq, Mistral o OpenRouter): 2 minuti, nessuna carta di credito. Lo fai quando vuoi in <b>👤 Io › AI Coach</b>.</div>'+
+    '<button id="wiz-ai-btn" class="wz-mini big'+(_wizData.aiLater?' sel':'')+'" onclick="wizAiLater(this)">'+(_wizData.aiLater?'✅ Te lo mostro alla fine':'👀 Mostrami come attivarlo alla fine')+'</button></div>';}},
   {id:'wiz-fine',bg:'linear-gradient(160deg,#1B5E20,#2E7D32 55%,#43A047)',render:function(){return ''+
     _wzHead(_IMG_T_TRAGUARDO,'Tutto pronto, <span id="wiz-final-name">Tartaruga</span>! 🎉','Come vuoi iniziare?')+
     '<div id="wiz-start-choice"></div>'+
@@ -4336,6 +4422,7 @@ var WIZ_STEPS=[
     '<div class="wz-tip">🔧 Hai cambiato idea? Tranquillo: tocca <b>👤 Io</b> in basso e cambi tutto quando vuoi. Anche le tartarughe, ogni tanto, cambiano strada!</div>';}}
 ];
 function _wizId(){return (WIZ_STEPS[_wizStep]||{}).id;}
+function wizAiLater(btn){_wizData.aiLater=!_wizData.aiLater;if(btn){btn.classList.toggle('sel',_wizData.aiLater);btn.textContent=_wizData.aiLater?'✅ Te lo mostro alla fine':'👀 Mostrami come attivarlo alla fine';}}
 function initWizard(){
   _wizStep=0;
   _wizData={name:'',age:0,sex:null,level:null,levelPick:null,cats:[],restDays:null,noRest:false,noFloor:null,goal:null,goalPick:null,morningRoutine:null,sleepRoutine:null,notifTime:'evening',wantNotif:true};
@@ -9192,7 +9279,7 @@ async function sendChatMessage(){
     // FIX v1.194: prima la chat mandava sempre il modello 'gpt-4o-mini' anche a Groq/OpenRouter (che rispondevano errore)
     body=prov.buildChat?prov.buildChat(sys,_hm,fullP):prov.buildBody(fullP);
     var resp=await fetch(prov.endpoint(key,gmModel),{method:'POST',headers:headers,body:JSON.stringify(body)});
-    if(!resp.ok)throw new Error('HTTP '+resp.status);
+    if(!resp.ok){var _ed=null;try{_ed=await resp.json();}catch(_j){}var _ei2=_aiErrInfo(resp.status,_ed);var _ce=new Error(_aiFriendlyError(_ei2,SET.aiProvider||'gemini',_aiModelFor(SET.aiProvider||'gemini',gmModel),true));_ce._ai=_ei2;throw _ce;}
     var data=await resp.json();var reply=prov.parseResponse(data);
     if(!reply)throw new Error('Risposta vuota');
     _chatStopTyping();var rt=_chatNow();
@@ -9213,7 +9300,8 @@ async function sendChatMessage(){
     if(isFirst){var nb=checkBadges();save();if(nb.length)nb.forEach(function(b){toast('Badge: '+b.name+'!',3500);});}else save();
   }catch(e){
     _chatStopTyping();var em=e.message||'Errore';
-    if(em.includes('Failed to fetch')||em.includes('CORS'))
+    if(e._ai){}
+    else if(em.includes('Failed to fetch')||em.includes('CORS'))
       em='Connessione non disponibile. Riprova quando sei online.';
     else if(em.includes('503')||em.includes('overloaded'))
       em='Il server AI è momentaneamente sovraccarico 😅 Riprova tra qualche secondo!';
@@ -11268,6 +11356,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.207',date:'30/12/2026',changes:["Nuova bolla «Chatta» in Home per aprire la chat con il Coach quando l'AI è attiva; anche toccando la frase del coach si apre la chat", "Procedura iniziale: spiegato che con un'AI gratuita il Coach risponde alle domande, prepara piani su misura e manda il riepilogo settimanale, con la possibilità di farsi mostrare come attivarlo", "Errori dell'AI spiegati meglio: se un modello non funziona con la tua chiave lo dice e prova da solo gli altri modelli dello stesso servizio, mostrando quali puoi usare"]},
   {v:'1.206',date:'30/12/2026',changes:["Nuova categoria 🦾 Calisthenics (da livello Intermedio): 11 esercizi nuovi senza attrezzi più push-up, plank, dip e squat già presenti, che restano anche nella loro categoria", "Gradini di difficoltà: se dici Ottima! a fine sessione la volta dopo sali di un gradino (es. push-up → push-up lento), se dici Difficile scendi; se salti un esercizio perché è difficile arriva il gradino sotto", "Tre nuovi cammini Calisthenics: La Palestra nel Bosco, Il Guscio d'Acciaio e La Vetta del Calisthenics"]},
   {v:'1.205',date:'30/12/2026',changes:["Corretti 13 esercizi che leggevano i passaggi di un altro esercizio (es. Superman, Bridge, Plank sulle ginocchia, Respirazione 4-7-8)","I curl delle braccia ora si fanno in autoresistenza: una mano spinge sull'altra, nessun peso necessario","Ponte spinale leggero reso davvero leggero; Circuito spalle con bottigliette spostato in Bottiglie","Procedura iniziale: la barra colorata del traguardo ora segue il cursore","Io: lo sfondo arriva fino all'ultima voce del menu"]},
   {v:'1.204',date:'30/12/2026',changes:["Procedura iniziale: tolta la striscia bianca in fondo allo schermo su alcuni telefoni Android"]},
@@ -13114,7 +13203,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202612301300'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612301400'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){
