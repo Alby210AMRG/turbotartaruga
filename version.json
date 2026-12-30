@@ -1,11 +1,11 @@
 {
-  "version": "1.208",
-  "build": "202612302200",
-  "date": "30/12/2026 22:00",
+  "version": "1.209",
+  "build": "202612302300",
+  "date": "30/12/2026 23:00",
   "critical": false,
   "changes": [
-    "Bolla del Coach rinnovata: solo la tartaruga con i puntini di chi scrive, un alone quando apri la Home e il pallino rosso per i messaggi nuovi; si sposta trascinandola e resta dove la lasci (in Io › Aspetto la riporti al suo posto); c'è su tutte le schermate tranne durante l'allenamento",
-    "Il riepilogo della settimana te lo scrive il Coach in chat, con il bottone per condividerlo; tolto il riquadro dalla Home (senza AI lo trovi in Progressi › Report)",
-    "Chat del Coach più intelligente: conosce tutti gli esercizi adatti a te (rispetta livello, zone dolenti ed esclusi), il Cammino e il traguardo; spiega come si fa un esercizio con la scheda e la foto, e può cambiare zone dolenti ed esercizi esclusi dopo il tuo Sì; nuove domande rapide"
+    "Il tasto indietro (in alto e quello del telefono) ora torna alla schermata da cui sei arrivato: da Impostazioni › Zone dolenti torni alle Impostazioni, da Io › Jukebox torni a Io, e così via",
+    "Impostazioni › Allenamento: il bottone «Rigenera 15 giorni» ora è subito sotto i giorni di riposo, e la fine della pagina non resta più nascosta sotto la barra in basso",
+    "Foto rifatte su GitHub: l'app si accorge che sono cambiate e scarica le nuove; in Io › Dati e backup c'è anche «Ricarica le foto degli esercizi»"
   ]
 }

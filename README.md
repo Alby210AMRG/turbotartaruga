@@ -123,14 +123,14 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.208** (build 202612302200, 30/12/2026)
+**Versione attuale: 1.209** (build 202612302300, 30/12/2026)
 
 Novità principali:
-- 🐢 Bolla del Coach rinnovata: tartaruga con i puntini, alone e pallino per i messaggi nuovi; si sposta trascinandola e resta dove la lasci; su tutte le schermate tranne durante l'allenamento
-- 📊 Il riepilogo della settimana lo scrive il Coach in chat (con Condividi); tolto il riquadro dalla Home
-- 🧠 Chat più intelligente: tutti gli esercizi adatti a te (livello, zone dolenti, esclusi), Cammino e traguardo; spiega gli esercizi con scheda e foto; modifica zone ed esclusi dopo il tuo Sì; nuove domande rapide
+- ↩️ Il tasto indietro (in alto e quello del telefono) torna alla schermata da cui sei arrivato
+- 🔄 Impostazioni › Allenamento: «Rigenera 15 giorni» subito sotto i giorni di riposo; la fine delle pagine non resta più sotto la barra
+- 📷 Foto rifatte su GitHub: l'app scarica le nuove da sola; in Io › Dati e backup c'è «Ricarica le foto degli esercizi»
 
-Versioni precedenti: 1.207 bolla Chatta, Coach AI nella procedura iniziale ed errori AI chiari · 1.206 Calisthenics, gradini di difficoltà e 3 cammini · 1.205 corretti 13 esercizi e curl in autoresistenza · 1.204 procedura iniziale a tutto schermo · 1.203 cosa serve per l'esercizio, procedura iniziale rifatta e bottone luminoso · 1.202 musiche nuove, Jukebox e Impostazioni riordinate · 1.201 esercizio alternativo dopo Salta · 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.208 bolla del Coach spostabile, riepilogo in chat e chat più intelligente · 1.207 bolla Chatta, Coach AI nella procedura iniziale ed errori AI chiari · 1.206 Calisthenics, gradini di difficoltà e 3 cammini · 1.205 corretti 13 esercizi e curl in autoresistenza · 1.204 procedura iniziale a tutto schermo · 1.203 cosa serve per l'esercizio, procedura iniziale rifatta e bottone luminoso · 1.202 musiche nuove, Jukebox e Impostazioni riordinate · 1.201 esercizio alternativo dopo Salta · 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

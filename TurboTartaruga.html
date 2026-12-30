@@ -221,7 +221,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 .ex-card-mini-desc{font-size:10px;color:var(--tlt);line-height:1.4;margin-top:1px}
 .ex-floor-tag{font-size:9px;background:#FFF3E0;color:#E65100;padding:1px 6px;border-radius:100px;flex-shrink:0}
 /* misc */
-.scrollable{overflow-y:auto;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}.tc{text-align:center}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}
+.scrollable{overflow-y:auto;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}.tc{text-align:center}.mt10{margin-top:10px}.mt12{margin-top:12px}.mt14{margin-top:14px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);background:#1C2B1C;color:#fff;padding:11px 20px;border-radius:100px;font-size:13px;z-index:9999;transition:transform .3s;white-space:nowrap;pointer-events:none;max-width:90vw}
 [data-theme="dark"] .toast{background:#E8F5E9;color:#1C2B1C}.toast.show{transform:translateX(-50%) translateY(0)}
 /* FAB removed — settings button is now in home hero */
@@ -1450,7 +1450,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 <!-- CHAT AI COACH -->
 <div class="screen" id="screen-chat">
   <div class="chat-header">
-    <button class="chat-header-back" onclick="go('home')">&#8592;</button>
+    <button class="chat-header-back" onclick="goBack()">&#8592;</button>
     <div class="chat-hdr-av"><img data-ttimg="saluta" alt=""></div>
     <div style="flex:1"><div style="font-family:var(--ft);font-weight:700;font-size:17px">Coach AI</div><div style="font-size:12px;color:var(--tlt)">La tartaruga risponde su allenamento e app</div></div>
     <button class="chat-hdr-clear" onclick="clearAIChat()">&#128465; Svuota</button>
@@ -1511,7 +1511,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 <!-- LE MIE TARTARUGHE -->
 <div id="screen-myworkouts" class="screen" style="flex-direction:column;height:100vh">
   <div class="hdr">
-    <button class="hdr-back" onclick="go('home')">←</button>
+    <button class="hdr-back" onclick="goBack()">←</button>
     <h1>Esercizi</h1>
   </div>
   <div class="seg-tabs" role="tablist"><button role="tab" class="" onclick="eseTab('scuola')">Scuola</button><button role="tab" class="on" onclick="eseTab('schede')">Le mie schede</button></div>
@@ -1573,7 +1573,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 
 <!-- PRE-SESSION -->
 <div id="screen-presession" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>⚙️ Imposta sessione</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>⚙️ Imposta sessione</h1></div>
   <div style="padding:14px 13px" class="scrollable">
     <div class="card" style="margin:0 0 12px"><div class="card-title">⏱ Durata</div>
       <div style="display:flex;gap:8px" id="dur-opts"></div>
@@ -1782,7 +1782,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 
 <!-- CALENDAR -->
 <div id="screen-calendar" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>Progressi</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>Progressi</h1></div>
   <div class="seg-tabs" role="tablist"><button role="tab" data-t="stats" class="" onclick="progTab('stats')">Statistiche</button><button role="tab" data-t="calendar" class="on" onclick="progTab('calendar')">Calendario</button><button role="tab" data-t="badge" class="" onclick="progTab('badge')">Badge</button><button role="tab" data-t="report" class="" onclick="progTab('report')">Report</button></div>
   <div class="scrollable">
     <div class="cal-nav">
@@ -1807,7 +1807,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 
 <!-- PROGRESS -->
 <div id="screen-progress" class="screen" style="flex-direction:column;height:100vh">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>Progressi</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>Progressi</h1></div>
   <div class="seg-tabs" role="tablist" id="prog-tabs"><button role="tab" data-t="stats" class="on" onclick="progTab('stats')">Statistiche</button><button role="tab" data-t="calendar" class="" onclick="progTab('calendar')">Calendario</button><button role="tab" data-t="badge" class="" onclick="progTab('badge')">Badge</button><button role="tab" data-t="report" class="" onclick="progTab('report')">Report</button></div>
   <div class="prog-seg">
     <button class="prog-seg-btn active" id="tab-progressi" onclick="switchProgressTab('progressi')">📊 Statistiche</button>
@@ -1901,7 +1901,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 
 <!-- PROFILE -->
 <div id="screen-profile" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>🏅 Badge & XP</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>🏅 Badge & XP</h1></div>
   <div class="scrollable">
 
     <!-- ══ SEZIONE 1: PERCORSO XP ══ -->
@@ -2174,7 +2174,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 <!-- SETTINGS -->
 <div id="screen-settings" class="screen">
   <div class="hdr"><button class="hdr-back" onclick="goBackFromSettings()">←</button><h1>⚙️ Impostazioni</h1></div>
-  <div class="scrollable" style="padding-bottom:30px;padding-top:8px">
+  <div class="scrollable" style="padding-bottom:calc(130px + env(safe-area-inset-bottom,0px));padding-top:8px">
 
     <!-- 1. PROFILO -->
     <div class="acc-card">
@@ -2221,6 +2221,11 @@ body:has(#screen-onboarding.active){background:#1B5E20}
           </div>
           <div class="srow" style="flex-direction:column;align-items:flex-start;gap:9px"><div class="stitle">Categorie attive</div><div id="st-cats" style="width:100%"></div></div>
           <div class="srow" style="flex-direction:column;align-items:flex-start;gap:9px"><div class="stitle">Giorni di riposo</div><div class="day-sel" id="st-restdays" style="width:100%;margin-top:4px"></div><button class="btn btn-s" style="padding:8px 16px;font-size:var(--fs-xs);margin-top:8px" onclick="saveRestDays()">✅ Salva giorni riposo</button></div>
+          <div class="srow" style="flex-direction:column;align-items:flex-start;gap:6px">
+            <div class="stitle">🔄 Rigenera 15 giorni</div>
+            <div class="sval">Dopo aver cambiato categorie o giorni di riposo, rigenera i prossimi 15 giorni. Oggi viene rifatto solo se non hai ancora fatto la sessione; lo storico non si tocca.</div>
+            <button class="btn btn-s btn-full mt10" style="padding:10px" onclick="refreshPlanFromSettings()">🔄 Rigenera 15 giorni</button>
+          </div>
           <div class="srow" style="flex-direction:column;align-items:flex-start;gap:10px">
             <div style="display:flex;width:100%;align-items:center;justify-content:space-between"><div><div class="si" style="display:inline;margin-right:8px">⭐</div><span class="stitle">Preferiti per sessione</span></div><span style="font-family:var(--ft);font-size:20px;font-weight:bold;color:var(--g1)" id="fav-count-disp">3</span></div>
             <input type="range" min="0" max="5" value="3" id="fav-count-range" oninput="setFavCount(this.value)" onchange="toast(P.favCount===0?'⭐ Preferiti disattivati':'⭐ Preferiti per sessione: '+P.favCount)" style="width:100%">
@@ -2244,7 +2249,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
             <div style="display:flex;width:100%;align-items:center;justify-content:space-between"><div><div class="stitle">📋 Tutti gli esercizi</div><div class="sval" id="ex-count-lbl">— esercizi</div></div><button class="sedit" id="ex-toggle-btn" onclick="toggleExList()">▼ Mostra</button></div>
             <div id="ex-list-wrap" style="display:none;width:100%"></div>
           </div>
-          <div class="srow" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <div class="srow" style="display:none;flex-direction:column;align-items:flex-start;gap:8px">
             <div class="stitle">🔄 Rigenera 15 giorni</div>
             <div class="sval">Rigenera i prossimi 15 giorni con profilo, categorie e giorni di riposo aggiornati. Se la sessione di oggi non è ancora stata fatta, rigenera anche oggi; se è già stata fatta, oggi resta invariato e rigenera i 15 giorni successivi.</div>
             <button class="btn btn-s btn-full mt10" style="padding:10px" onclick="refreshPlanFromSettings()">🔄 Rigenera 15 giorni</button>
@@ -2384,6 +2389,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
       <button class="acc-hdr" onclick="toggleAcc('acc-dati')"><span>💾 Dati e backup</span><span class="acc-arr" id="arr-dati">▼</span></button>
       <div class="acc-body" id="acc-dati">
         <div class="sblk" style="margin:0;gap:0">
+        <div class="srow"><div class="si">📷</div><div class="sinfo"><div class="stitle">Ricarica le foto degli esercizi</div><div class="sval">Se hai foto vecchie: scarica di nuovo quelle aggiornate</div></div><button class="btn btn-s" style="padding:8px 12px;font-size:var(--fs-xs)" onclick="reloadExercisePhotos()">🔄 Ricarica</button></div>
 
           <!-- Esporta JSON -->
           <div style="padding:12px 0;border-bottom:1px solid var(--bdr)">
@@ -3357,6 +3363,7 @@ function go(scr){
   if(!_confirmLeaveSettingsIfDirty(scr))return;
   const curActive=document.querySelector('.screen.active');
   _prevScreen=curActive?curActive.id.replace('screen-',''):'home';
+  try{_navRemember(_prevScreen,scr);}catch(_nr){}
   clearInterval(T.iv);clearInterval(restIv);clearInterval(transIv);
   if(scr!=='rest'&&scr!=='training'&&scr!=='transition')try{_closeSkipWhy();}catch(_cs){}
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
@@ -3404,7 +3411,7 @@ function goBackFromSettings(){
     toast('⏸️ Sessione in pausa — premi Riprendi per continuare!');
     return;
   }
-  go('io'); // v1.196: le Impostazioni stanno in Io; il controllo modifiche pendenti avviene dentro go()
+  goBack(); // v1.209: torna da dove sei arrivato (di solito Io)
 }
 function go_scr(scr){try{updateBnav(scr);}catch(_e){}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById('screen-'+scr);if(el){el.classList.add('active');window.scrollTo(0,0);}}
 function applyTheme(){
@@ -4221,6 +4228,50 @@ function localDate(d){
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
 
+// ═══ v1.209: tasto indietro che torna da dove sei arrivato ═══
+var _navFrom={};
+var _NAV_SKIP={training:1,rest:1,transition:1,complete:1,feedback:1,volrest:1,presession:1,welcome:1,onboarding:1};
+var _NAV_GROUP={progress:'prog',calendar:'prog','report-sett':'prog'};
+var _NAV_PARENT={jukebox:'io',myex:'io',zones:'io',settings:'io',profile:'progress',cammino:'home',chat:'home'};
+var _navBacking=false;
+function _navRemember(from,to){
+  if(_navBacking||!from||from===to)return;
+  if(_NAV_GROUP[from]&&_NAV_GROUP[from]===_NAV_GROUP[to]){_navFrom[to]=_navFrom[from]||'home';return;}
+  if(_NAV_SKIP[from])return;
+  _navFrom[to]=from;
+}
+function goBack(){
+  var cur=_ccfScreen();
+  var t=_navFrom[cur];
+  if(!t||t===cur||_NAV_SKIP[t])t=_NAV_PARENT[cur]||'home';
+  if(cur==='home')return;
+  _navBacking=true;
+  try{
+    go(t);
+  }finally{_navBacking=false;}
+}
+// ═══ v1.209: foto rifatte su GitHub → l'app butta la copia vecchia e scarica la nuova ═══
+function _photoShaCheck(list){
+  var old={};try{old=JSON.parse(localStorage.getItem('tt4_photo_sha')||'{}');}catch(_e){}
+  var cur={},changed=[];
+  list.forEach(function(f){if(f&&f.type==='file'&&/\.png$/i.test(f.name)&&f.sha){cur[f.name]=f.sha;if(old[f.name]&&old[f.name]!==f.sha)changed.push(f.name);}});
+  localStorage.setItem('tt4_photo_sha',JSON.stringify(cur));
+  if(!changed.length||typeof caches==='undefined')return;
+  var base=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'')+'images/exercises/';
+  caches.open('turbotartaruga-assets-v2').then(function(c){
+    return Promise.all(changed.map(function(n){return c.delete(base+n);}));
+  }).then(function(){appLog('FOTO: aggiornate '+changed.length+' foto rifatte ('+changed.join(', ')+')');}).catch(function(){});
+}
+async function reloadExercisePhotos(){
+  try{
+    if(typeof caches!=='undefined')await caches.delete('turbotartaruga-assets-v2');
+    localStorage.removeItem('tt4_photo_sha');
+    toast('📷 Foto degli esercizi ricaricate: vedrai subito le versioni nuove',4000);
+    appLog('FOTO: copia locale delle foto cancellata a mano');
+    try{checkPhotosAvailable(true);}catch(_r){}
+  }catch(e){toast('Non riesco a ricaricare le foto: '+(e.message||e));}
+}
+
 // ═══ CHAT DEL COACH (v1.208): elenco completo, limiti dell'utente, carte esercizio/azione, riepilogo in chat ═══
 function _chatExAllowed(e){
   if(!e||!e.id||e.cat==='party')return false;
@@ -5029,6 +5080,7 @@ async function _photosFromGitHub(){
     if(!r.ok)return null;
     var list=await r.json();if(!Array.isArray(list))return null;
     var names=new Set(list.filter(function(f){return f&&f.type==='file'&&/\.png$/i.test(f.name);}).map(function(f){return f.name.replace(/\.png$/i,'');}));
+    try{_photoShaCheck(list);}catch(_sc){}
     appLog('FOTO: elenco da GitHub, '+names.size+' file');
     return DB.map(function(e){return e.id;}).filter(function(id){return names.has(id);});
   }catch(e){appLog('FOTO: GitHub non raggiungibile ('+e.message+')');return null;}
@@ -9273,7 +9325,7 @@ function preloadExerciseImages(){
     batch.forEach(function(id){
       var img=new Image();
       // Cache-bust con build per forzare ri-download se immagine aggiornata
-      img.src='images/exercises/'+id+'.png'; // no cache-bust: le immagini non cambiano tra build
+      img.src='images/exercises/'+id+'.png';
       img.onload=function(){
         cached[id]=1;
         done++;
@@ -11540,6 +11592,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.209',date:'30/12/2026',changes:["Il tasto indietro (in alto e quello del telefono) ora torna alla schermata da cui sei arrivato: da Impostazioni › Zone dolenti torni alle Impostazioni, da Io › Jukebox torni a Io, e così via", "Impostazioni › Allenamento: il bottone «Rigenera 15 giorni» ora è subito sotto i giorni di riposo, e la fine della pagina non resta più nascosta sotto la barra in basso", "Foto rifatte su GitHub: l'app si accorge che sono cambiate e scarica le nuove; in Io › Dati e backup c'è anche «Ricarica le foto degli esercizi»"]},
   {v:'1.208',date:'30/12/2026',changes:["Bolla del Coach rinnovata: solo la tartaruga con i puntini di chi scrive, un alone quando apri la Home e il pallino rosso per i messaggi nuovi; si sposta trascinandola e resta dove la lasci (in Io › Aspetto la riporti al suo posto); c'è su tutte le schermate tranne durante l'allenamento", "Il riepilogo della settimana te lo scrive il Coach in chat, con il bottone per condividerlo; tolto il riquadro dalla Home (senza AI lo trovi in Progressi › Report)", "Chat del Coach più intelligente: conosce tutti gli esercizi adatti a te (rispetta livello, zone dolenti ed esclusi), il Cammino e il traguardo; spiega come si fa un esercizio con la scheda e la foto, e può cambiare zone dolenti ed esercizi esclusi dopo il tuo Sì; nuove domande rapide"]},
   {v:'1.207',date:'30/12/2026',changes:["Nuova bolla «Chatta» in Home per aprire la chat con il Coach quando l'AI è attiva; anche toccando la frase del coach si apre la chat", "Procedura iniziale: spiegato che con un'AI gratuita il Coach risponde alle domande, prepara piani su misura e manda il riepilogo settimanale, con la possibilità di farsi mostrare come attivarlo", "Errori dell'AI spiegati meglio: se un modello non funziona con la tua chiave lo dice e prova da solo gli altri modelli dello stesso servizio, mostrando quali puoi usare"]},
   {v:'1.206',date:'30/12/2026',changes:["Nuova categoria 🦾 Calisthenics (da livello Intermedio): 11 esercizi nuovi senza attrezzi più push-up, plank, dip e squat già presenti, che restano anche nella loro categoria", "Gradini di difficoltà: se dici Ottima! a fine sessione la volta dopo sali di un gradino (es. push-up → push-up lento), se dici Difficile scendi; se salti un esercizio perché è difficile arriva il gradino sotto", "Tre nuovi cammini Calisthenics: La Palestra nel Bosco, Il Guscio d'Acciaio e La Vetta del Calisthenics"]},
@@ -13388,7 +13441,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202612302200'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612302300'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){
@@ -13567,7 +13620,7 @@ window.addEventListener('popstate',(e)=>{
     if(T._returnToTraining){
       goBackFromSettings();
     } else {
-      go('home');
+      goBack();
     }
     return;
   }
@@ -14321,7 +14374,7 @@ if('serviceWorker' in navigator){
 
 <!-- ── SCREEN IO (v1.195): profilo, impostazioni e app ───────────── -->
 <div id="screen-io" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>Io</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>Io</h1></div>
   <div class="scrollable" style="padding:8px 0 calc(96px + env(safe-area-inset-bottom,0px))">
     <div class="io-card" style="display:flex;align-items:center;gap:14px;padding:14px 16px">
       <div style="width:60px;height:60px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><img src="logo-turtle.png" alt="" style="width:50px;height:50px;object-fit:contain"></div>
@@ -14353,27 +14406,27 @@ if('serviceWorker' in navigator){
 
 <!-- ── SCREEN IL CAMMINO DELLA TARTARUGA ───────────────────────── -->
 <div id="screen-cammino" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>🗺️ Il Cammino</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>🗺️ Il Cammino</h1></div>
   <div id="cammino-body" style="padding:14px 13px calc(90px + env(safe-area-inset-bottom,0px)) 13px"></div>
 </div>
 
 <!-- ── ALTRO BOTTOM SHEET ──────────────────────────────────────── -->
 <div id="screen-jukebox" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('io')">←</button><h1>🎵 Jukebox</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>🎵 Jukebox</h1></div>
   <div class="scrollable" style="padding:10px 0 calc(96px + env(safe-area-inset-bottom,0px))">
     <p style="font-size:14px;color:var(--tmid);margin:0 17px 12px;line-height:1.5">Scegli cosa ascoltare mentre ti alleni: la musica della tartaruga oppure i tuoi brani.</p>
     <div id="jb-body"></div>
   </div>
 </div>
 <div id="screen-myex" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('io')">←</button><h1>📋 I miei esercizi</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>📋 I miei esercizi</h1></div>
   <div class="scrollable" style="padding:10px 0 calc(96px + env(safe-area-inset-bottom,0px))">
     <p style="font-size:14px;color:var(--tmid);margin:0 17px 12px;line-height:1.5">Qui decidi tu: quando salti un esercizio puoi dire perché, e puoi sempre cambiare idea.</p>
     <div id="myex-body"></div>
   </div>
 </div>
 <div id="screen-zones" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>🩹 Zone Dolenti</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>🩹 Zone Dolenti</h1></div>
   <div style="padding:16px 15px calc(80px + env(safe-area-inset-bottom,0px)) 15px">
     <p style="font-size:13px;color:var(--tlt);margin-bottom:16px;line-height:1.5">Segnala le zone che ti fanno male: l'app eviterà automaticamente gli esercizi che le coinvolgono, sia nel piano che nelle sessioni extra. Puoi cambiarle quando vuoi.</p>
     <div style="display:flex;gap:18px;align-items:flex-start">
@@ -14384,7 +14437,7 @@ if('serviceWorker' in navigator){
   </div>
 </div>
 <div id="screen-report-sett" class="screen">
-  <div class="hdr"><button class="hdr-back" onclick="go('home')">←</button><h1>Progressi</h1></div>
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>Progressi</h1></div>
   <div class="seg-tabs" role="tablist"><button role="tab" data-t="stats" class="" onclick="progTab('stats')">Statistiche</button><button role="tab" data-t="calendar" class="" onclick="progTab('calendar')">Calendario</button><button role="tab" data-t="badge" class="" onclick="progTab('badge')">Badge</button><button role="tab" data-t="report" class="on" onclick="progTab('report')">Report</button></div>
   <div style="padding:16px 13px calc(80px + env(safe-area-inset-bottom,0px)) 13px" id="report-sett-list">
     <div class="empty-state"><img data-ttimg="cerca" alt=""><div class="es-t">Nessun report ancora</div><div class="es-d">Ogni lunedì la tartaruga prepara il riepilogo<br>della tua settimana. Il primo arriva presto!</div></div>
