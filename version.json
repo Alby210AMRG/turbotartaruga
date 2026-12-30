@@ -1,13 +1,11 @@
 {
-  "version": "1.205",
-  "build": "202612301130",
-  "date": "30/12/2026 11:30",
+  "version": "1.206",
+  "build": "202612301300",
+  "date": "30/12/2026 13:00",
   "critical": false,
   "changes": [
-    "Corretti 13 esercizi che leggevano i passaggi di un altro esercizio (es. Superman, Bridge, Plank sulle ginocchia, Respirazione 4-7-8)",
-    "I curl delle braccia ora si fanno in autoresistenza: una mano spinge sull'altra, nessun peso necessario",
-    "Ponte spinale leggero reso davvero leggero; Circuito spalle con bottigliette spostato in Bottiglie",
-    "Procedura iniziale: la barra colorata del traguardo ora segue il cursore",
-    "Io: lo sfondo arriva fino all'ultima voce del menu"
+    "Nuova categoria 🦾 Calisthenics (da livello Intermedio): 11 esercizi nuovi senza attrezzi più push-up, plank, dip e squat già presenti, che restano anche nella loro categoria",
+    "Gradini di difficoltà: se dici Ottima! a fine sessione la volta dopo sali di un gradino (es. push-up → push-up lento), se dici Difficile scendi; se salti un esercizio perché è difficile arriva il gradino sotto",
+    "Tre nuovi cammini Calisthenics: La Palestra nel Bosco, Il Guscio d'Acciaio e La Vetta del Calisthenics"
   ]
 }

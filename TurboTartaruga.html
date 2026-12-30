@@ -1362,6 +1362,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
         <button class="fbtn fbtn-sub" data-f="gambe" onclick="setScelgoFeeling(this)"><span class="fi">🦵</span>Gambe</button>
         <button class="fbtn fbtn-sub" data-f="equilibrio" onclick="setScelgoFeeling(this)"><span class="fi">🦢</span>Equilibrio</button>
         <button class="fbtn fbtn-sub" data-f="alzati" onclick="setScelgoFeeling(this)"><span class="fi">🧍</span>Alzati!</button>
+        <button class="fbtn fbtn-sub cali-only" data-f="calisthenics" onclick="setScelgoFeeling(this)"><span class="fi">🦾</span>Calisthenics</button>
         <button class="fbtn fbtn-sub" data-f="braccia" onclick="setScelgoFeeling(this)"><span class="fi">💪</span>Braccia</button>
         <button class="fbtn fbtn-sub" data-f="core" onclick="setScelgoFeeling(this)"><span class="fi">🎯</span>Core</button>
         <button class="fbtn fbtn-sub" data-f="stretching" onclick="setScelgoFeeling(this)"><span class="fi">🤸</span>Stretch</button>
@@ -2697,16 +2698,16 @@ var DB=[
   {id:'g17',n:'Calf raise singolo',cat:'gambe',t:'🦵 Gambe',zona:'🦵 Polpaccio · 🦴 Caviglie',desc:'Appoggiato al muro, su un piede solo: sali sulla punta più volte. Movimenti lenti e controllati.',switch:true,floor:false,steps:["Appoggiati al muro con le mani","Trasferisci il peso su un piede solo","Sali sulla punta del piede più volte","Scendi con controllo, poi cambia gamba"],tips:["Movimento lento, non a scatti","Usa il muro solo per l’equilibrio, non per spingere"],zones:['caviglie']},
   {id:'g18',n:'Squat isometrico al muro',cat:'gambe',t:'🦵 Gambe',zona:'🦵 Quadricipiti · 🍑 Glutei',desc:'Schiena al muro, gambe a 90°. Tieni la posizione. Respira regolarmente. Brucia? È normale!',floor:false,steps:["Schiena appoggiata al muro","Scendi finche le gambe sono a circa 90 gradi","Tieni la posizione respirando regolarmente","Risali lentamente quando hai finito"],tips:["Sentire bruciore nelle gambe e normale","Riduci l’angolo se e troppo intenso"],zones:['schiena']},
   // ── BRACCIA extra (b11-b15) ────────────────────────────────────────
-  {id:'b11',n:'Tricep dip su sedia',cat:'braccia',t:'💪 Braccia',zona:'💪 Tricipiti · 💪 Spalle',desc:'Mani sul bordo della sedia, piedi avanti. Scendi piegando i gomiti poi spingi su. Schiena vicina alla sedia.',floor:false,steps:["Siediti sul bordo di una sedia stabile, mani accanto ai fianchi","Sposta i piedi in avanti e solleva il corpo dalla sedia","Piega i gomiti abbassando i fianchi verso il pavimento","Spingi sulle braccia per risalire"],tips:["Tieni i fianchi vicini alla sedia durante la discesa","Scendi solo fino a dove ti senti sicuro"],zones:['spalle','schiena','braccia']},
-  {id:'b12',n:'Push-up a diamante',cat:'braccia',t:'💪 Braccia',zona:'💪 Tricipiti · 💪 Petto interno',desc:'Mani vicine formando un diamante. Push-up lento. Più difficile del classico, ottimo per i tricipiti.',floor:true,steps:["In posizione di plank o sulle ginocchia, forma un diamante con le mani sotto il petto","Piega i gomiti abbassando il petto verso le mani","Scendi con controllo, senza fretta","Spingi per tornare su"],tips:["Più impegnativo di un push-up classico: riduci le ripetizioni se serve","Versione facile: appoggia le ginocchia a terra"],zones:['ginocchia','braccia']},
+  {id:'b11',cali:true,n:'Tricep dip su sedia',cat:'braccia',t:'💪 Braccia',zona:'💪 Tricipiti · 💪 Spalle',desc:'Mani sul bordo della sedia, piedi avanti. Scendi piegando i gomiti poi spingi su. Schiena vicina alla sedia.',floor:false,steps:["Siediti sul bordo di una sedia stabile, mani accanto ai fianchi","Sposta i piedi in avanti e solleva il corpo dalla sedia","Piega i gomiti abbassando i fianchi verso il pavimento","Spingi sulle braccia per risalire"],tips:["Tieni i fianchi vicini alla sedia durante la discesa","Scendi solo fino a dove ti senti sicuro"],zones:['spalle','schiena','braccia']},
+  {id:'b12',cali:true,n:'Push-up a diamante',cat:'braccia',t:'💪 Braccia',zona:'💪 Tricipiti · 💪 Petto interno',desc:'Mani vicine formando un diamante. Push-up lento. Più difficile del classico, ottimo per i tricipiti.',floor:true,steps:["In posizione di plank o sulle ginocchia, forma un diamante con le mani sotto il petto","Piega i gomiti abbassando il petto verso le mani","Scendi con controllo, senza fretta","Spingi per tornare su"],tips:["Più impegnativo di un push-up classico: riduci le ripetizioni se serve","Versione facile: appoggia le ginocchia a terra"],zones:['ginocchia','braccia']},
   {id:'b13',n:"Push-up al muro mani strette",cat:'braccia',t:"💪 Braccia",zona:"💪 Tricipiti · 💪 Petto",desc:"Push-up verticale contro il muro con le mani vicine, per enfatizzare i tricipiti.",floor:false,steps:["Stai di fronte al muro a un passo di distanza","Appoggia le mani vicine tra loro, all’altezza del petto","Piega i gomiti avvicinando il petto al muro","Spingi per tornare alla posizione iniziale"],tips:["I gomiti restano vicini al corpo durante la discesa","Più impegnativo della versione a mani larghe"],zones:['braccia','polsi']},
   {id:'b14',n:'Rotazione interna spalla',cat:'braccia',t:'💪 Braccia',zona:'💪 Spalle · 🦴 Cuffia rotatori',desc:'Gomito a 90°, ruota l\'avambraccio verso la pancia poi verso l\'esterno. Lento. Salute delle spalle.',switch:true,floor:false,steps:["Tieni il gomito piegato a 90 gradi vicino al fianco","Ruota l’avambraccio verso la pancia","Poi ruota lentamente verso l’esterno","Ripeti con movimenti lenti e controllati"],tips:["Il gomito resta fermo vicino al corpo per tutto il movimento","Ottimo per la salute delle spalle, non serve forza"],zones:['polsi','spalle','braccia']},
   {id:'b15',n:'Press frontale simulato',cat:'braccia',t:'💪 Braccia',zona:'💪 Deltoidi · 💪 Tricipiti',desc:'Porta i pugni chiusi avanti all\'altezza delle spalle, spingi in avanti con resistenza. 15 ripetizioni.',floor:false,steps:["Porta i pugni chiusi davanti alle spalle","Spingi in avanti come se premessi contro una resistenza","Torna lentamente alla posizione di partenza","Ripeti per 15 volte"],tips:["Immagina di spingere contro qualcosa di pesante","Mantieni le spalle basse, lontane dalle orecchie"],zones:['spalle','braccia']},
   // ── CORE extra (c9-c12) ────────────────────────────────────────────
   {id:'c9', n:'Dead bug',cat:'core',t:'🎯 Core',zona:'🎯 Core profondo · 🎯 Stabilità',desc:'Sdraiato, braccia su e ginocchia a 90°. Abbassa alternando braccio dx e gamba sx. Core sempre attivo.',floor:true,steps:["Sdraiati con braccia tese verso il soffitto e ginocchia a 90 gradi","Abbassa lentamente il braccio destro e la gamba sinistra insieme","Torna alla posizione iniziale con controllo","Ripeti alternando braccio e gamba opposti"],tips:["La zona lombare resta premuta a terra per tutto il tempo","Rallenta se perdi il controllo del core"],zones:['ginocchia','schiena','braccia']},
   {id:'c10',n:'Bird-dog',cat:'core',t:'🎯 Core',zona:'🎯 Core · 🍑 Glutei · 🔄 Equilibrio',desc:'A quattro zampe: estendi il braccio dx e la gamba sx insieme. Tieni 3 sec. Alterna. Schiena piatta.',switch:true,floor:true,steps:["Mettiti a quattro zampe, schiena piatta","Estendi il braccio destro e la gamba sinistra insieme","Tieni la posizione per 3 secondi","Torna giu con controllo e alterna lato"],tips:["Non inarcare la schiena, resta piatta e stabile","Muoviti lentamente per mantenere l’equilibrio"],zones:['schiena','braccia']},
-  {id:'c11',n:'Hollow hold',cat:'core',t:'🎯 Core',zona:'🎯 Addominali · 🎯 Core profondo',desc:'Sdraiato, solleva leggermente spalle e gambe. Corpo a banana. Respira. Più è basso più è difficile.',floor:true,steps:["Sdraiati sulla schiena, braccia sopra la testa","Solleva leggermente spalle e gambe da terra","Forma una linea a banana con il corpo","Respira mantenendo la posizione"],tips:["Più le gambe sono basse, più e impegnativo","Se senti la schiena, alza leggermente la posizione"],zones:['spalle','schiena','braccia']},
-  {id:'c12',n:'Plank laterale',cat:'core',t:'🎯 Core',zona:'🎯 Obliqui · 🎯 Core laterale',desc:'Su un fianco, appoggiato sull\'avambraccio e sul bordo del piede. Fianchi alti e allineati. Tieni.',floor:true,steps:["Sdraiati su un fianco, appoggiato sull’avambraccio","Solleva i fianchi da terra","Allinea corpo e gambe in una linea retta","Mantieni la posizione respirando regolarmente"],tips:["I fianchi non devono cadere verso il basso","Versione facile: appoggia anche il ginocchio a terra"],zones:['ginocchia','polsi','anche','braccia']},
+  {id:'c11',cali:true,n:'Hollow hold',cat:'core',t:'🎯 Core',zona:'🎯 Addominali · 🎯 Core profondo',desc:'Sdraiato, solleva leggermente spalle e gambe. Corpo a banana. Respira. Più è basso più è difficile.',floor:true,steps:["Sdraiati sulla schiena, braccia sopra la testa","Solleva leggermente spalle e gambe da terra","Forma una linea a banana con il corpo","Respira mantenendo la posizione"],tips:["Più le gambe sono basse, più e impegnativo","Se senti la schiena, alza leggermente la posizione"],zones:['spalle','schiena','braccia']},
+  {id:'c12',cali:true,n:'Plank laterale',cat:'core',t:'🎯 Core',zona:'🎯 Obliqui · 🎯 Core laterale',desc:'Su un fianco, appoggiato sull\'avambraccio e sul bordo del piede. Fianchi alti e allineati. Tieni.',floor:true,steps:["Sdraiati su un fianco, appoggiato sull’avambraccio","Solleva i fianchi da terra","Allinea corpo e gambe in una linea retta","Mantieni la posizione respirando regolarmente"],tips:["I fianchi non devono cadere verso il basso","Versione facile: appoggia anche il ginocchio a terra"],zones:['ginocchia','polsi','anche','braccia']},
   // ── CORE extra non-floor (c13-c20) ─────────────────────────────────
   {id:'c13',n:'Crunch in piedi',cat:'core',t:'🎯 Core',zona:'🎯 Addominali · 🎯 Obliqui',desc:'In piedi, mani alla nuca, gomiti larghi. Porta il ginocchio destro verso il gomito sinistro e viceversa, contraendo gli addominali. Continua alternando.',floor:false,steps:["Stai in piedi, mani dietro la nuca, gomiti larghi","Porta il ginocchio destro verso il gomito sinistro","Torna in posizione e ripeti dall’altro lato","Continua alternando con un ritmo controllato"],tips:["Contrai gli addominali ad ogni movimento","Non serve velocità, conta la qualità del movimento"],zones:['ginocchia','collo','braccia']},
   {id:'c14',n:'Sollevamento ginocchio in piedi',cat:'core',t:'🎯 Core',zona:'🎯 Addominali inferiori · 🦵 Flessori anca',desc:'In piedi con una mano al muro. Porta il ginocchio verso il petto lentamente, tieni 2 sec, abbassa. Alterna lati.',switch:true,floor:false,steps:["Stai in piedi, una mano al muro per stabilità","Porta un ginocchio verso il petto lentamente","Tieni la posizione per 2 secondi","Abbassa con controllo e alterna lato"],tips:["Il busto resta dritto, non inclinarti indietro","Movimento lento per lavorare bene gli addominali"],zones:['ginocchia','anche']},
@@ -2899,7 +2900,7 @@ var DB=[
   {id:'w26',n:"Jumping jack veloce",cat:'riscaldamento',t:"🔥 Riscaldamento",zona:"🦵 Gambe · 💪 Spalle · ❤️ Cardio",desc:"Jumping jack a ritmo sostenuto per un riscaldamento cardio intenso.",floor:false,minLevel:'esperto',steps:["Stai in piedi, piedi uniti","Salta aprendo gambe e braccia insieme","Salta di nuovo tornando alla posizione iniziale","Mantieni un ritmo sostenuto per tutta la durata"],tips:["Atterra sempre morbido sulle piante dei piedi","Esercizio Strong: buon innalzamento del battito"],zones:['spalle','ginocchia']},
   {id:'w27',n:"Mountain climber veloce",cat:'riscaldamento',t:"🔥 Riscaldamento",zona:"🎯 Core · ❤️ Cardio",desc:"Mountain climber a ritmo sostenuto per attivare core e cardio insieme.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani sotto le spalle","Porta velocemente un ginocchio al petto","Alterna le gambe a ritmo sostenuto","Mantieni il bacino stabile per tutta la durata"],tips:["Il bacino non deve oscillare troppo","Esercizio Strong: richiede un buon controllo del core"],zones:['ginocchia','polsi']},
   {id:'w28',n:"Squat jump leggero",cat:'riscaldamento',t:"🔥 Riscaldamento",zona:"🦵 Gambe · ❤️ Cardio",desc:"Piccolo salto dopo lo squat per attivare le gambe con energia.",floor:false,minLevel:'esperto',steps:["Scendi in uno squat","Spingi verso l’alto con un piccolo salto","Atterra morbido tornando in squat","Ripeti con un ritmo continuo"],tips:["Atterraggio morbido per proteggere le ginocchia","Esercizio Strong: riduci l’altezza del salto se necessario"],zones:['ginocchia']},
-  {id:'w29',n:"Plank jack",cat:'riscaldamento',t:"🔥 Riscaldamento",zona:"🎯 Core · 🦵 Gambe",desc:"In posizione di plank, apri e chiudi le gambe con un piccolo salto.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani sotto le spalle","Salta aprendo le gambe ai lati","Salta di nuovo richiudendole","Mantieni il bacino stabile per tutto il movimento"],tips:["Il bacino non deve alzarsi durante i salti","Esercizio Strong: ottimo per core e cardio insieme"],zones:['polsi','spalle','ginocchia']},
+  {id:'w29',cali:true,n:"Plank jack",cat:'riscaldamento',t:"🔥 Riscaldamento",zona:"🎯 Core · 🦵 Gambe",desc:"In posizione di plank, apri e chiudi le gambe con un piccolo salto.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani sotto le spalle","Salta aprendo le gambe ai lati","Salta di nuovo richiudendole","Mantieni il bacino stabile per tutto il movimento"],tips:["Il bacino non deve alzarsi durante i salti","Esercizio Strong: ottimo per core e cardio insieme"],zones:['polsi','spalle','ginocchia']},
   {id:'b16',n:"Alzate frontali leggere",cat:'braccia',t:"💪 Braccia",zona:"💪 Spalle · 🦾 Deltoidi",desc:"In piedi, solleva le braccia in avanti fino all’altezza delle spalle, con o senza pesetti leggeri.",floor:false,minLevel:'principiante',steps:["Stai in piedi, braccia lungo i fianchi","Solleva le braccia in avanti fino all’altezza delle spalle","Tieni un istante in alto","Abbassa con controllo e ripeti"],tips:["Movimento lento, senza slancio","Puoi usare bottigliette d acqua per un po di resistenza"],zones:['spalle','braccia']},
   {id:'b17',n:"Estensione tricipite da seduto",cat:'braccia',t:"💪 Braccia",zona:"💪 Tricipiti",desc:"Seduto, estendi un braccio verso l’alto e piega il gomito dietro la testa.",floor:false,minLevel:'principiante',steps:["Siediti con la schiena dritta","Solleva un braccio verso il soffitto","Piega il gomito portando la mano dietro la nuca","Distendi di nuovo e ripeti, poi cambia braccio"],tips:["Il gomito resta puntato verso l’alto","Movimento lento e controllato"],zones:['braccia']},
   {id:'b18',n:"Curl lento in autoresistenza",cat:'braccia',t:"💪 Braccia",zona:"💪 Bicipiti",desc:"Una mano spinge sul polso dell’altra mentre pieghi il braccio: il bicipite lavora senza pesi.",floor:false,minLevel:'principiante',steps:["Stai in piedi, gomito destro piegato vicino al fianco, palmo in su", "Appoggia la mano sinistra sul polso destro e spingi verso il basso", "Piega lentamente il braccio destro verso la spalla vincendo la resistenza", "Distendi lentamente continuando a spingere; a metà tempo cambia braccio"],tips:["Più spingi con la mano sopra, più è faticoso", "Il gomito resta fermo vicino al fianco"],zones:['braccia']},
@@ -2910,26 +2911,26 @@ var DB=[
   {id:'b23',n:"Curl con pausa in autoresistenza",cat:'braccia',t:"💪 Braccia",zona:"💪 Bicipiti",desc:"Curl con la mano che fa resistenza e una pausa di 2 secondi in cima.",floor:false,minLevel:'intermedio',steps:["Gomito destro piegato vicino al fianco, la mano sinistra spinge sul polso destro", "Piega il braccio destro verso la spalla vincendo la resistenza", "In cima tieni 2 secondi spingendo forte con entrambe", "Distendi lentamente; a metà tempo cambia braccio"],tips:["La pausa aumenta il lavoro sui bicipiti", "Respira anche durante la pausa"],zones:['braccia']},
   {id:'b24',n:"Alzate laterali con pausa",cat:'braccia',t:"💪 Braccia",zona:"💪 Spalle",desc:"Alzate laterali con una pausa isometrica all’altezza delle spalle.",floor:false,minLevel:'intermedio',steps:["Stai in piedi, braccia lungo i fianchi","Solleva le braccia lateralmente fino alle spalle","Tieni la posizione per 2 secondi","Abbassa con controllo e ripeti"],tips:["La pausa rende l’esercizio più impegnativo", "Non alzare le spalle durante il movimento", "Per più intensità tieni due bottigliette"],zones:['spalle','braccia']},
   {id:'b25',n:"Plank su avambracci breve",cat:'braccia',t:"💪 Braccia",zona:"💪 Spalle · 🎯 Core",desc:"Plank sugli avambracci per rafforzare braccia, spalle e core insieme.",floor:true,minLevel:'intermedio',steps:["Mettiti a terra sugli avambracci e sulle ginocchia o punte dei piedi","Allinea il corpo dalla testa ai talloni","Mantieni la posizione respirando regolarmente","Rilascia quando senti la fatica"],tips:["Il bacino non deve alzarsi o abbassarsi","Versione sulle ginocchia più accessibile"],zones:['spalle','braccia']},
-  {id:'b26',n:"Push-up completo",cat:'braccia',t:"💪 Braccia",zona:"💪 Petto · 💪 Tricipiti · 🎯 Core",desc:"Push-up classico a terra, dalle ginocchia o in versione completa.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani leggermente più larghe delle spalle","Piega i gomiti abbassando il petto verso il pavimento","Spingi per tornare su, mantenendo il corpo dritto","Ripeti mantenendo un ritmo controllato"],tips:["Versione da ginocchia se serve ridurre il carico","Esercizio Strong: il corpo forma una linea retta"],zones:['braccia','spalle','polsi']},
-  {id:'b27',n:"Push-up diamante",cat:'braccia',t:"💪 Braccia",zona:"💪 Tricipiti · 💪 Petto",desc:"Push-up con le mani vicine a formare un diamante, per enfatizzare i tricipiti.",floor:true,minLevel:'esperto',steps:["Mettiti in plank con le mani vicine sotto il petto, a formare un diamante","Piega i gomiti abbassando il petto verso le mani","Scendi con controllo, senza fretta","Spingi per tornare su"],tips:["Più impegnativo di un push-up classico: riduci le ripetizioni se serve","Esercizio Strong: versione da ginocchia disponibile"],zones:['braccia','spalle','polsi']},
-  {id:'b28',n:"Plank con tocco spalla",cat:'braccia',t:"💪 Braccia",zona:"🎯 Core · 💪 Spalle",desc:"In plank, tocca alternativamente le spalle opposte mantenendo il bacino stabile.",floor:true,minLevel:'esperto',steps:["Mettiti in plank sulle mani, braccia distese","Tocca la spalla sinistra con la mano destra","Torna in plank e tocca la spalla destra con la sinistra","Mantieni il bacino il più stabile possibile"],tips:["Allarga leggermente i piedi per più stabilità","Esercizio Strong: evita di far oscillare i fianchi"],zones:['polsi','spalle']},
-  {id:'b29',n:"Tricipiti dip banco elevato",cat:'braccia',t:"💪 Braccia",zona:"💪 Tricipiti",desc:"Dip su una superficie elevata per aumentare il carico rispetto alla sedia.",floor:false,minLevel:'esperto',steps:["Appoggia le mani su una superficie stabile e alta","Distendi le gambe in avanti per aumentare il carico","Piega i gomiti abbassando i fianchi","Spingi sulle braccia per risalire"],tips:["Più le gambe sono distese, più aumenta l’intensita","Esercizio Strong: mantieni i gomiti vicini al corpo"],zones:['braccia','spalle','polsi']},
+  {id:'b26',cali:true,n:"Push-up completo",cat:'braccia',t:"💪 Braccia",zona:"💪 Petto · 💪 Tricipiti · 🎯 Core",desc:"Push-up classico a terra, dalle ginocchia o in versione completa.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani leggermente più larghe delle spalle","Piega i gomiti abbassando il petto verso il pavimento","Spingi per tornare su, mantenendo il corpo dritto","Ripeti mantenendo un ritmo controllato"],tips:["Versione da ginocchia se serve ridurre il carico","Esercizio Strong: il corpo forma una linea retta"],zones:['braccia','spalle','polsi']},
+  {id:'b27',cali:true,n:"Push-up diamante",cat:'braccia',t:"💪 Braccia",zona:"💪 Tricipiti · 💪 Petto",desc:"Push-up con le mani vicine a formare un diamante, per enfatizzare i tricipiti.",floor:true,minLevel:'esperto',steps:["Mettiti in plank con le mani vicine sotto il petto, a formare un diamante","Piega i gomiti abbassando il petto verso le mani","Scendi con controllo, senza fretta","Spingi per tornare su"],tips:["Più impegnativo di un push-up classico: riduci le ripetizioni se serve","Esercizio Strong: versione da ginocchia disponibile"],zones:['braccia','spalle','polsi']},
+  {id:'b28',cali:true,n:"Plank con tocco spalla",cat:'braccia',t:"💪 Braccia",zona:"🎯 Core · 💪 Spalle",desc:"In plank, tocca alternativamente le spalle opposte mantenendo il bacino stabile.",floor:true,minLevel:'esperto',steps:["Mettiti in plank sulle mani, braccia distese","Tocca la spalla sinistra con la mano destra","Torna in plank e tocca la spalla destra con la sinistra","Mantieni il bacino il più stabile possibile"],tips:["Allarga leggermente i piedi per più stabilità","Esercizio Strong: evita di far oscillare i fianchi"],zones:['polsi','spalle']},
+  {id:'b29',cali:true,n:"Tricipiti dip banco elevato",cat:'braccia',t:"💪 Braccia",zona:"💪 Tricipiti",desc:"Dip su una superficie elevata per aumentare il carico rispetto alla sedia.",floor:false,minLevel:'esperto',steps:["Appoggia le mani su una superficie stabile e alta","Distendi le gambe in avanti per aumentare il carico","Piega i gomiti abbassando i fianchi","Spingi sulle braccia per risalire"],tips:["Più le gambe sono distese, più aumenta l’intensita","Esercizio Strong: mantieni i gomiti vicini al corpo"],zones:['braccia','spalle','polsi']},
   {id:'b30',n:"Curl e spinta in autoresistenza",cat:'braccia',t:"💪 Braccia",zona:"💪 Bicipiti · 💪 Spalle",desc:"Curl con la mano che fa resistenza, poi spinta sopra la testa con i palmi che premono uno contro l’altro.",floor:false,minLevel:'esperto',steps:["Piega un braccio verso la spalla mentre l’altra mano spinge sul polso", "Ripeti il curl con l’altro braccio", "Unisci i palmi davanti al petto e premili forte uno contro l’altro", "Senza smettere di premere, spingi le mani sopra la testa e riabbassale"],tips:["Movimento fluido e controllato", "Più premi, più lavorano braccia e spalle"],zones:['braccia','spalle']},
   {id:'g19',n:"Mezzo squat da sedia",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat leggero usando una sedia come riferimento di sicurezza dietro di te.",floor:false,minLevel:'principiante',steps:["Stai in piedi davanti a una sedia, di spalle","Scendi lentamente come per sederti, senza toccare","Risali spingendo con le gambe","Ripeti mantenendo il petto alto"],tips:["La sedia e li per sicurezza, non serve sedersi","Scendi solo fino a dove ti senti comodo"],zones:['ginocchia']},
   {id:'g20',n:"Sollevamento tallone doppio",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Polpacci",desc:"In piedi su entrambi i piedi, sali sulle punte e scendi con controllo.",floor:false,minLevel:'principiante',steps:["Stai in piedi, piedi alla larghezza dei fianchi","Sali lentamente sulle punte dei piedi","Tieni un istante in alto","Scendi con controllo e ripeti"],tips:["Appoggiati a qualcosa se serve equilibrio","Movimento lento per lavorare bene i polpacci"],zones:['caviglie']},
   {id:'g21',n:"Marcia sul posto lenta gambe",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🦴 Anche",desc:"Marcia lenta e controllata sollevando bene le ginocchia.",floor:false,minLevel:'principiante',steps:["Stai in piedi, braccia rilassate","Solleva un ginocchio verso l’alto lentamente","Abbassa e ripeti con l’altra gamba","Mantieni un ritmo lento e controllato"],tips:["Solleva il ginocchio a un altezza comoda per te","Ottimo per attivare le gambe con dolcezza"],zones:['ginocchia','anche']},
   {id:'g22',n:"Apertura e chiusura gambe laterale",cat:'gambe',t:"🦵 Gambe",zona:"🍑 Glutei · 🦵 Adduttori",desc:"In piedi, apri e chiudi le gambe lateralmente con piccoli passi.",floor:false,minLevel:'principiante',steps:["Stai in piedi, piedi uniti","Apri una gamba di lato con un piccolo passo","Riporta il piede al centro","Ripeti alternando i lati con calma"],tips:["Movimento piccolo e controllato","Utile per attivare glutei e adduttori"],zones:['anche']},
   {id:'g23',n:"Estensione gamba da seduto",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti",desc:"Seduto su una sedia, estendi una gamba alla volta fino a distenderla.",floor:false,minLevel:'principiante',steps:["Siediti con la schiena dritta","Distendi una gamba fino a renderla dritta","Tieni un istante in alto","Abbassa con controllo, poi cambia gamba"],tips:["Movimento lento, senza slancio","Ottimo anche da fare guardando la TV"],zones:['ginocchia']},
-  {id:'g24',n:"Squat con pausa",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat classico con una pausa isometrica di 2 secondi in basso.",floor:false,minLevel:'intermedio',steps:["Stai in piedi, piedi larghezza fianchi","Scendi in uno squat controllato","Tieni la posizione bassa per 2 secondi","Risali spingendo con le gambe"],tips:["La pausa aumenta il lavoro sulle gambe","Ginocchia in linea con le punte dei piedi"],zones:['ginocchia']},
+  {id:'g24',cali:true,n:"Squat con pausa",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat classico con una pausa isometrica di 2 secondi in basso.",floor:false,minLevel:'intermedio',steps:["Stai in piedi, piedi larghezza fianchi","Scendi in uno squat controllato","Tieni la posizione bassa per 2 secondi","Risali spingendo con le gambe"],tips:["La pausa aumenta il lavoro sulle gambe","Ginocchia in linea con le punte dei piedi"],zones:['ginocchia']},
   {id:'g25',n:"Affondo posteriore alternato",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Affondo all’indietro alternando le gambe con un ritmo continuo.",floor:false,minLevel:'intermedio',steps:["Stai in piedi, piedi larghezza fianchi","Fai un passo indietro piegando entrambe le ginocchia","Spingi per tornare al centro","Alterna gamba con un ritmo continuo"],tips:["Il ginocchio anteriore non supera la punta del piede","Meno impatto sulle ginocchia rispetto all’affondo in avanti"],zones:['ginocchia','anche']},
   {id:'g26',n:"Sumo squat pulsante",cat:'gambe',t:"🦵 Gambe",zona:"🍑 Glutei · 🦵 Adduttori",desc:"Squat sumo con piccoli rimbalzi pulsanti in basso per intensificare il lavoro.",floor:false,minLevel:'intermedio',steps:["Stai in piedi, gambe larghe, punte verso l’esterno","Scendi in uno squat sumo","Fai piccoli rimbalzi pulsanti in basso","Risali dopo alcuni rimbalzi e ripeti"],tips:["I rimbalzi sono piccoli, non ampi","Senti il lavoro su glutei e interno coscia"],zones:['ginocchia','anche']},
   {id:'g27',n:"Step up su gradino",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Sali e scendi da un gradino o rialzo stabile, alternando la gamba guida.",floor:false,minLevel:'intermedio',steps:["Trova un gradino o rialzo stabile","Sali portando un piede sul gradino, poi l’altro","Scendi nello stesso ordine","Alterna la gamba che guida la salita"],tips:["Usa un corrimano o appoggio se serve","Movimento controllato in salita e discesa"],zones:['ginocchia']},
   {id:'g28',n:"Ponte glutei con marcia",cat:'gambe',t:"🦵 Gambe",zona:"🍑 Glutei · 🎯 Core",desc:"Ponte glutei mantenendo i fianchi sollevati mentre marci alternando le gambe.",floor:true,minLevel:'intermedio',steps:["Sdraiati con le ginocchia piegate, piedi a terra","Solleva i fianchi in un ponte","Mantenendo i fianchi alti, solleva un piede da terra","Abbassa e alterna con l’altro piede"],tips:["I fianchi restano stabili durante la marcia","Buon lavoro extra per il core insieme ai glutei"],zones:['ginocchia','schiena']},
-  {id:'g29',n:"Squat jump",cat:'gambe',t:"🦵 Gambe",zona:"🍑 Glutei · ❤️ Cardio",desc:"Squat con un salto esplosivo verso l’alto, per potenza e cardio insieme.",floor:false,minLevel:'esperto',steps:["Scendi in uno squat","Spingi con energia verso l’alto in un salto","Atterra morbido tornando in squat","Ripeti con un ritmo continuo"],tips:["Atterraggio morbido, piegando le ginocchia","Esercizio Strong: riduci l’altezza del salto se necessario"],zones:['ginocchia']},
-  {id:'g30',n:"Affondo saltato alternato",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · ❤️ Cardio",desc:"Affondo con cambio di gamba a mezz’aria, per potenza e coordinazione.",floor:false,minLevel:'esperto',steps:["Parti in affondo, un ginocchio piegato davanti","Salta cambiando gamba a mezz’aria","Atterra nell’affondo opposto","Ripeti con un ritmo controllato"],tips:["Atterraggio morbido per proteggere le ginocchia","Esercizio Strong: puoi rallentare il ritmo se necessario"],zones:['ginocchia','anche']},
-  {id:'g31',n:"Squat bulgaro",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat monogamba con il piede posteriore appoggiato su una sedia o rialzo.",floor:false,minLevel:'esperto',steps:["Appoggia il collo del piede posteriore su una sedia","Scendi piegando il ginocchio anteriore","Risali spingendo con la gamba davanti","Ripeti tutte le volte, poi cambia gamba"],tips:["Tienti a qualcosa per l’equilibrio se serve","Esercizio Strong: molto efficace per una gamba alla volta"],zones:['ginocchia']},
-  {id:'g32',n:"Pistol squat assistito",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat su una gamba sola con l’aiuto di un appoggio per l’equilibrio.",floor:false,minLevel:'esperto',steps:["Stai davanti a un appoggio stabile, tienilo con le mani","Solleva una gamba distesa in avanti","Scendi lentamente sull’altra gamba, quanto riesci","Risali aiutandoti con le braccia se serve"],tips:["Scendi solo fino a dove riesci con controllo","Esercizio Strong: molto impegnativo, procedi gradualmente"],zones:['ginocchia']},
-  {id:'g33',n:"Wall sit prolungato",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti",desc:"Squat isometrico contro il muro mantenuto più a lungo del solito.",floor:false,minLevel:'esperto',steps:["Schiena appoggiata al muro","Scendi finche le gambe sono a circa 90 gradi","Mantieni la posizione il più a lungo possibile","Risali lentamente quando hai finito"],tips:["Respira regolarmente durante la tenuta","Esercizio Strong: il bruciore e normale, riduci l’angolo se troppo intenso"],zones:['ginocchia']},
+  {id:'g29',cali:true,n:"Squat jump",cat:'gambe',t:"🦵 Gambe",zona:"🍑 Glutei · ❤️ Cardio",desc:"Squat con un salto esplosivo verso l’alto, per potenza e cardio insieme.",floor:false,minLevel:'esperto',steps:["Scendi in uno squat","Spingi con energia verso l’alto in un salto","Atterra morbido tornando in squat","Ripeti con un ritmo continuo"],tips:["Atterraggio morbido, piegando le ginocchia","Esercizio Strong: riduci l’altezza del salto se necessario"],zones:['ginocchia']},
+  {id:'g30',cali:true,n:"Affondo saltato alternato",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · ❤️ Cardio",desc:"Affondo con cambio di gamba a mezz’aria, per potenza e coordinazione.",floor:false,minLevel:'esperto',steps:["Parti in affondo, un ginocchio piegato davanti","Salta cambiando gamba a mezz’aria","Atterra nell’affondo opposto","Ripeti con un ritmo controllato"],tips:["Atterraggio morbido per proteggere le ginocchia","Esercizio Strong: puoi rallentare il ritmo se necessario"],zones:['ginocchia','anche']},
+  {id:'g31',cali:true,n:"Squat bulgaro",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat monogamba con il piede posteriore appoggiato su una sedia o rialzo.",floor:false,minLevel:'esperto',steps:["Appoggia il collo del piede posteriore su una sedia","Scendi piegando il ginocchio anteriore","Risali spingendo con la gamba davanti","Ripeti tutte le volte, poi cambia gamba"],tips:["Tienti a qualcosa per l’equilibrio se serve","Esercizio Strong: molto efficace per una gamba alla volta"],zones:['ginocchia']},
+  {id:'g32',cali:true,n:"Pistol squat assistito",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti · 🍑 Glutei",desc:"Squat su una gamba sola con l’aiuto di un appoggio per l’equilibrio.",floor:false,minLevel:'esperto',steps:["Stai davanti a un appoggio stabile, tienilo con le mani","Solleva una gamba distesa in avanti","Scendi lentamente sull’altra gamba, quanto riesci","Risali aiutandoti con le braccia se serve"],tips:["Scendi solo fino a dove riesci con controllo","Esercizio Strong: molto impegnativo, procedi gradualmente"],zones:['ginocchia']},
+  {id:'g33',cali:true,n:"Wall sit prolungato",cat:'gambe',t:"🦵 Gambe",zona:"🦵 Quadricipiti",desc:"Squat isometrico contro il muro mantenuto più a lungo del solito.",floor:false,minLevel:'esperto',steps:["Schiena appoggiata al muro","Scendi finche le gambe sono a circa 90 gradi","Mantieni la posizione il più a lungo possibile","Risali lentamente quando hai finito"],tips:["Respira regolarmente durante la tenuta","Esercizio Strong: il bruciore e normale, riduci l’angolo se troppo intenso"],zones:['ginocchia']},
   {id:'s16',n:"Stretching collo completo",cat:'stretching',t:"🤸 Stretching",zona:"🦴 Collo",desc:"Sequenza completa di allungamenti del collo in tutte le direzioni.",floor:false,switch:true,minLevel:'principiante',steps:["Siediti o stai in piedi con la schiena dritta","Inclina la testa avanti, poi indietro dolcemente","Inclina verso una spalla, poi verso l’altra","Ruota lentamente in entrambe le direzioni"],tips:["Ogni movimento lento e senza forzare","Ottimo contro le tensioni da scrivania"],zones:['collo']},
   {id:'s17',n:"Stretching polsi e avambracci",cat:'stretching',t:"🤸 Stretching",zona:"🦴 Polsi · 💪 Avambracci",desc:"Allungamento completo di polsi e avambracci in flessione ed estensione.",floor:false,switch:true,minLevel:'principiante',steps:["Tendi un braccio davanti a te, palmo verso l’alto","Con l’altra mano, piega delicatamente il polso verso il basso","Tieni 15 secondi, poi ripeti con il palmo verso il basso","Cambia braccio e ripeti tutta la sequenza"],tips:["Utile dopo l’uso prolungato del computer","Spinta leggera, mai forzata"],zones:['polsi']},
   {id:'s18',n:"Torsione spinale seduta leggera",cat:'stretching',t:"🤸 Stretching",zona:"🔄 Colonna",desc:"Torsione dolce del busto da seduti, per sciogliere la schiena.",floor:false,switch:true,minLevel:'principiante',steps:["Siediti con la schiena dritta","Metti una mano sul ginocchio opposto","Ruota dolcemente il busto verso quel lato","Tieni 15 secondi, poi cambia lato"],tips:["Movimento lento, senza strappi","Ottimo per iniziare o chiudere una sessione"],zones:['schiena']},
@@ -2970,11 +2971,22 @@ var DB=[
   {id:'c28',n:"Superman a terra",cat:'core',t:"🎯 Core",zona:"🔄 Schiena bassa · 🍑 Glutei",desc:"A pancia in giù, solleva contemporaneamente braccia e gambe.",floor:true,minLevel:'intermedio',steps:["Sdraiati a pancia in giù, braccia distese in avanti","Solleva contemporaneamente braccia, petto e gambe","Tieni la posizione per 3 secondi","Abbassa con controllo e ripeti"],tips:["Non serve sollevare molto, il movimento è piccolo","Ottimo per rinforzare la schiena bassa"],zones:['schiena']},
   {id:'c29',n:"Side plank ginocchia",cat:'core',t:"🎯 Core",zona:"🎯 Obliqui",desc:"Plank laterale con le ginocchia piegate a terra, versione accessibile.",floor:true,switch:true,minLevel:'intermedio',steps:["Sdraiati su un fianco, ginocchia piegate indietro","Appoggiati sull’avambraccio e solleva i fianchi","Mantieni il corpo allineato dalla testa alle ginocchia","Tieni la posizione, poi cambia lato"],tips:["Versione accessibile del side plank completo","I fianchi non devono cadere verso il basso"],zones:['spalle']},
   {id:'c30',n:"Sit-up assistito",cat:'core',t:"🎯 Core",zona:"🎯 Addominali",desc:"Sit-up completo con i piedi bloccati sotto un mobile o tenuti da qualcuno.",floor:true,minLevel:'intermedio',steps:["Sdraiati con le ginocchia piegate, piedi bloccati","Incrocia le braccia sul petto o dietro la testa","Sali portando il busto verso le ginocchia","Scendi con controllo e ripeti"],tips:["Il movimento parte dagli addominali, non dal collo","Più impegnativo di un semplice crunch"],zones:['schiena']},
-  {id:'c31',n:"Plank completo",cat:'core',t:"🎯 Core",zona:"🎯 Addominali · 💪 Spalle",desc:"Plank tradizionale sulle punte dei piedi e sugli avambracci.",floor:true,minLevel:'esperto',steps:["Mettiti sugli avambracci e sulle punte dei piedi","Allinea il corpo dalla testa ai talloni","Contrai addominali e glutei per restare stabile","Mantieni la posizione respirando regolarmente"],tips:["Non far cadere o alzare troppo il bacino","Esercizio Strong: inizia con tenute brevi e aumenta gradualmente"],zones:['spalle','polsi']},
-  {id:'c32',n:"Side plank completo",cat:'core',t:"🎯 Core",zona:"🎯 Obliqui · 💪 Spalle",desc:"Plank laterale con le gambe distese, in appoggio su avambraccio e piede.",floor:true,switch:true,minLevel:'esperto',steps:["Sdraiati su un fianco, gambe distese impilate","Appoggiati sull’avambraccio e solleva i fianchi","Il corpo forma una linea retta dalla testa ai piedi","Mantieni la posizione, poi cambia lato"],tips:["Puoi appoggiare il ginocchio a terra per una versione più semplice","Esercizio Strong: ottimo per gli obliqui profondi"],zones:['spalle','polsi']},
-  {id:'c33',n:"V-up",cat:'core',t:"🎯 Core",zona:"🎯 Addominali · 🦵 Flessori anca",desc:"Da sdraiato, solleva contemporaneamente busto e gambe a formare una V.",floor:true,minLevel:'esperto',steps:["Sdraiati con braccia e gambe distese","Solleva insieme busto e gambe tese","Cerca di toccare i piedi con le mani in alto","Scendi con controllo e ripeti"],tips:["Se è troppo intenso, piega le ginocchia","Esercizio Strong: richiede buona forza del core"],zones:['schiena']},
-  {id:'c34',n:"Mountain climber core",cat:'core',t:"🎯 Core",zona:"🎯 Addominali · ❤️ Cardio",desc:"Mountain climber lento con focus sulla contrazione del core ad ogni ripetizione.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani sotto le spalle","Porta un ginocchio verso il petto contraendo il core","Torna indietro e alterna con l’altra gamba","Mantieni il bacino stabile per tutta la durata"],tips:["Il focus è sulla contrazione, non sulla velocità","Esercizio Strong: ottimo per core e cardio insieme"],zones:['ginocchia','polsi']},
-  {id:'c35',n:"Plank con sollevamento gamba",cat:'core',t:"🎯 Core",zona:"🎯 Core · 🍑 Glutei",desc:"In plank, solleva una gamba tesa mantenendo il bacino stabile, per un lavoro extra su core e glutei.",floor:true,minLevel:'esperto',steps:["Mettiti in plank sulle mani o sugli avambracci","Solleva una gamba tesa di pochi centimetri","Mantieni il bacino stabile, senza ruotare","Abbassa con controllo e ripeti, poi cambia gamba"],tips:["Se il bacino ruota, riduci l’altezza del sollevamento","Esercizio Strong: richiede un plank già solido"],zones:['schiena','polsi']},
+  {id:'c31',cali:true,n:"Plank completo",cat:'core',t:"🎯 Core",zona:"🎯 Addominali · 💪 Spalle",desc:"Plank tradizionale sulle punte dei piedi e sugli avambracci.",floor:true,minLevel:'esperto',steps:["Mettiti sugli avambracci e sulle punte dei piedi","Allinea il corpo dalla testa ai talloni","Contrai addominali e glutei per restare stabile","Mantieni la posizione respirando regolarmente"],tips:["Non far cadere o alzare troppo il bacino","Esercizio Strong: inizia con tenute brevi e aumenta gradualmente"],zones:['spalle','polsi']},
+  {id:'c32',cali:true,n:"Side plank completo",cat:'core',t:"🎯 Core",zona:"🎯 Obliqui · 💪 Spalle",desc:"Plank laterale con le gambe distese, in appoggio su avambraccio e piede.",floor:true,switch:true,minLevel:'esperto',steps:["Sdraiati su un fianco, gambe distese impilate","Appoggiati sull’avambraccio e solleva i fianchi","Il corpo forma una linea retta dalla testa ai piedi","Mantieni la posizione, poi cambia lato"],tips:["Puoi appoggiare il ginocchio a terra per una versione più semplice","Esercizio Strong: ottimo per gli obliqui profondi"],zones:['spalle','polsi']},
+  {id:'c33',cali:true,n:"V-up",cat:'core',t:"🎯 Core",zona:"🎯 Addominali · 🦵 Flessori anca",desc:"Da sdraiato, solleva contemporaneamente busto e gambe a formare una V.",floor:true,minLevel:'esperto',steps:["Sdraiati con braccia e gambe distese","Solleva insieme busto e gambe tese","Cerca di toccare i piedi con le mani in alto","Scendi con controllo e ripeti"],tips:["Se è troppo intenso, piega le ginocchia","Esercizio Strong: richiede buona forza del core"],zones:['schiena']},
+  {id:'c34',cali:true,n:"Mountain climber core",cat:'core',t:"🎯 Core",zona:"🎯 Addominali · ❤️ Cardio",desc:"Mountain climber lento con focus sulla contrazione del core ad ogni ripetizione.",floor:true,minLevel:'esperto',steps:["Mettiti in plank, mani sotto le spalle","Porta un ginocchio verso il petto contraendo il core","Torna indietro e alterna con l’altra gamba","Mantieni il bacino stabile per tutta la durata"],tips:["Il focus è sulla contrazione, non sulla velocità","Esercizio Strong: ottimo per core e cardio insieme"],zones:['ginocchia','polsi']},
+  {id:'c35',cali:true,n:"Plank con sollevamento gamba",cat:'core',t:"🎯 Core",zona:"🎯 Core · 🍑 Glutei",desc:"In plank, solleva una gamba tesa mantenendo il bacino stabile, per un lavoro extra su core e glutei.",floor:true,minLevel:'esperto',steps:["Mettiti in plank sulle mani o sugli avambracci","Solleva una gamba tesa di pochi centimetri","Mantieni il bacino stabile, senza ruotare","Abbassa con controllo e ripeti, poi cambia gamba"],tips:["Se il bacino ruota, riduci l’altezza del sollevamento","Esercizio Strong: richiede un plank già solido"],zones:['schiena','polsi']},
+  {id:"ca1",n:"Pike push-up",cat:'calisthenics',t:"🦾 Calisthenics",zona:"💪 Spalle · 💪 Tricipiti",desc:"A V rovesciata con i fianchi alti, piega i gomiti portando la testa verso il pavimento: spalle forti senza pesi.",floor:true,minLevel:'intermedio',steps:["Mani a terra larghezza spalle, solleva i fianchi formando una V rovesciata", "Gambe tese o leggermente piegate, sguardo verso i piedi", "Piega i gomiti portando la testa verso il pavimento davanti alle mani", "Spingi per tornare su, lentamente"],tips:["Scendi solo fin dove sei stabile", "Versione facile: ginocchia piegate e piedi più vicini alle mani", "Non appoggiare mai la testa a terra"],zones:["polsi", "spalle", "braccia", "collo"]},
+  {id:"ca2",n:"Push-up con piedi rialzati",cat:'calisthenics',t:"🦾 Calisthenics",zona:"💪 Petto alto · 💪 Spalle · 💪 Tricipiti",desc:"Push-up con i piedi su un gradino basso e stabile: più peso su braccia e petto alto.",floor:true,minLevel:'esperto',steps:["Appoggia i piedi su un gradino o un rialzo basso e stabile", "Mani a terra poco più larghe delle spalle, corpo in linea", "Piega i gomiti portando il petto verso il pavimento", "Spingi per tornare su senza far cadere i fianchi"],tips:["Rialzo basso e stabile: mai una sedia che può scivolare", "Stringi addome e glutei", "Se la schiena si inarca, torna al push-up normale"],zones:["polsi", "spalle", "braccia", "schiena"]},
+  {id:"ca3",n:"Archer push-up assistito",cat:'calisthenics',t:"🦾 Calisthenics",zona:"💪 Petto · 💪 Braccia",desc:"Mani molto larghe: scendi verso una mano mentre l’altro braccio resta quasi teso. Prepara al push-up su un braccio.",floor:true,minLevel:'esperto',steps:["Mani molto larghe, puoi tenere le ginocchia a terra", "Scendi spostando il peso verso la mano destra", "Il braccio sinistro resta quasi teso e aiuta poco", "Torna al centro e ripeti verso l’altro lato"],tips:["Inizia dalle ginocchia", "Movimento lento e controllato", "Il gomito del braccio che lavora resta vicino al corpo"],zones:["polsi", "spalle", "braccia", "ginocchia"]},
+  {id:"ca4",n:"Push-up lento 3-1-3",cat:'calisthenics',t:"🦾 Calisthenics",zona:"💪 Petto · 💪 Tricipiti",desc:"Push-up in cui scendi in 3 secondi, ti fermi 1 secondo e risali in 3: meno ripetizioni, più forza.",floor:true,minLevel:'intermedio',steps:["Posizione di push-up, sulle ginocchia o sulle punte", "Scendi contando lentamente fino a 3", "Fermati 1 secondo vicino al pavimento", "Risali contando fino a 3"],tips:["Conta ad alta voce: aiuta a non accelerare", "Corpo rigido come una tavola", "Espira mentre risali"],zones:["polsi", "spalle", "braccia"]},
+  {id:"ca5",n:"Hollow rock",cat:'calisthenics',t:"🦾 Calisthenics",zona:"🎯 Addominali · 🎯 Core",desc:"In posizione a banana dondola avanti e indietro senza perdere la forma: addominali di ferro.",floor:true,minLevel:'esperto',steps:["Sdraiati sulla schiena, braccia sopra la testa", "Solleva spalle e gambe da terra formando una banana", "Dondola piano avanti e indietro mantenendo la forma", "La zona lombare resta sempre schiacciata a terra"],tips:["Piega le ginocchia per renderlo più facile", "Dondolii piccoli", "Se senti la schiena, fermati e torna all’hollow hold"],zones:["schiena", "collo"]},
+  {id:"ca6",n:"Tuck hold a terra",cat:'calisthenics',t:"🦾 Calisthenics",zona:"🎯 Core · 💪 Tricipiti · 💪 Spalle",desc:"Seduto a terra con le mani accanto ai fianchi: spingi e solleva bacino e piedi raccogliendo le ginocchia.",floor:true,minLevel:'esperto',steps:["Siediti a terra con le gambe raccolte e le mani accanto ai fianchi", "Spingi forte con le mani sul pavimento", "Solleva bacino e piedi da terra, ginocchia verso il petto", "Tieni qualche secondo e riappoggia con controllo"],tips:["Versione facile: solleva solo i piedi, il bacino resta giù", "Spalle basse, lontane dalle orecchie", "Usa un tappetino per non scivolare"],zones:["polsi", "spalle", "braccia"]},
+  {id:"ca7",n:"Push-up scapolare",cat:'calisthenics',t:"🦾 Calisthenics",zona:"💪 Spalle · 🔄 Scapole",desc:"In plank a braccia tese avvicina e allontana le scapole senza piegare i gomiti: spalle sane e stabili.",floor:true,minLevel:'intermedio',steps:["Posizione di plank a braccia tese, anche sulle ginocchia", "Senza piegare i gomiti, lascia avvicinare le scapole", "Poi spingi il pavimento allontanandole", "Ripeti con un movimento piccolo e lento"],tips:["I gomiti restano sempre tesi", "Movimento di pochi centimetri", "Ottimo per preparare il pike push-up"],zones:["polsi", "spalle"]},
+  {id:"ca8",n:"Cossack squat",cat:'calisthenics',t:"🦾 Calisthenics",zona:"🦵 Gambe · 🦵 Adduttori · 🍑 Glutei",desc:"Gambe molto larghe: scendi su una gamba mentre l’altra resta tesa di lato, poi passa all’altra.",floor:false,minLevel:'intermedio',steps:["Piedi molto larghi, punte leggermente aperte", "Scendi piegando la gamba destra, la sinistra resta tesa", "Il tallone della gamba piegata resta a terra", "Risali e scendi dall’altro lato"],tips:["Scendi solo fin dove ti senti stabile", "Appoggiati a qualcosa di stabile se serve", "Petto alto, schiena dritta"],zones:["ginocchia", "anche", "caviglie"]},
+  {id:"ca9",n:"Ponte glutei su una gamba",cat:'calisthenics',t:"🦾 Calisthenics",zona:"🍑 Glutei · 🦵 Femorali",desc:"Ponte glutei con una gamba sollevata: il gluteo che lavora regge tutto il peso.",floor:true,minLevel:'intermedio',steps:["Sdraiati con le ginocchia piegate, piedi a terra", "Solleva una gamba, distesa o con il ginocchio al petto", "Spingi sul tallone a terra sollevando i fianchi", "Abbassa lentamente; a metà tempo cambia gamba"],tips:["I fianchi restano allineati, non ruotare", "Stringi il gluteo in alto", "Versione facile: ponte su due gambe"],zones:["schiena", "ginocchia"]},
+  {id:"ca10",n:"Y-T-W a terra",cat:'calisthenics',t:"🦾 Calisthenics",zona:"🔄 Schiena alta · 💪 Spalle posteriori",desc:"A pancia in giù solleva le braccia formando le lettere Y, T e W: schiena alta forte e postura dritta.",floor:true,minLevel:'intermedio',steps:["Sdraiati a pancia in giù, fronte su un asciugamano", "Braccia a Y sopra la testa: sollevale di poco e riabbassa", "Poi braccia aperte a T: solleva e riabbassa", "Infine gomiti piegati a W: stringi le scapole e rilascia"],tips:["Pollici verso l’alto", "Il collo resta lungo, guarda il pavimento", "Movimenti piccoli e lenti"],zones:["spalle", "collo"]},
+  {id:"ca11",n:"Bear hold",cat:'calisthenics',t:"🦾 Calisthenics",zona:"🎯 Core · 💪 Spalle · 🦵 Quadricipiti",desc:"A quattro zampe solleva le ginocchia di pochi centimetri da terra e tieni: core e spalle lavorano insieme.",floor:true,minLevel:'intermedio',steps:["Mettiti a quattro zampe, mani sotto le spalle e ginocchia sotto i fianchi", "Punta le dita dei piedi", "Solleva le ginocchia di 2-3 centimetri da terra", "Tieni la posizione respirando, schiena piatta"],tips:["Schiena piatta come un tavolo", "Non trattenere il respiro", "Se è troppo, riappoggia le ginocchia ogni tanto"],zones:["polsi", "spalle", "ginocchia"]},
 ];
 
 var PHRASES=[
@@ -3315,6 +3327,7 @@ function _confirmLeaveSettingsIfDirty(nextScr){
 }
 function go(scr){
   try{_ttImgs();}catch(_ti){}
+  try{_caliVis();}catch(_cv){}
   if(!_confirmLeaveSettingsIfDirty(scr))return;
   const curActive=document.querySelector('.screen.active');
   _prevScreen=curActive?curActive.id.replace('screen-',''):'home';
@@ -4172,6 +4185,76 @@ function localDate(d){
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
 
+// ═══ CALISTHENICS (v1.206): categoria, etichetta sugli esercizi esistenti e gradini di difficoltà ═══
+function _caliLevelOk(lv){return lv==='intermedio'||lv==='esperto';}
+function _inCat(e,cat){return !!e&&(e.cat===cat||(cat==='calisthenics'&&!!e.cali));}
+function _caliFrom(e){var ci=CAT_INFO[e.cat]||{icon:'',label:e.cat};return ci.icon+' da '+ci.label;}
+function _caliVis(){var ok=_caliLevelOk(P.level);document.querySelectorAll('.cali-only').forEach(function(b){b.style.display=ok?'':'none';});}
+// Ogni scala va dal più facile al più difficile
+var CALI_LADDERS=[
+  ['az15','b21','b3','b26','ca4','ca2','ca3'],
+  ['b13','b12','b27'],
+  ['b11','b29'],
+  ['b2','ca7','ca1'],
+  ['c24','c3','ca11','c31','c35','b28'],
+  ['c11','ca5','ca6'],
+  ['g1','g24','g31','g32'],
+  ['g14','ca8'],
+  ['c2','g28','ca9'],
+  ['c29','c12','c32'],
+  ['c4','ca10']
+];
+function _ladderNear(id,dir){
+  for(var i=0;i<CALI_LADDERS.length;i++){var L=CALI_LADDERS[i],k=L.indexOf(id);if(k>=0){var t=L[k+dir];return t||null;}}
+  return null;
+}
+function _ladderOk(e,used){
+  if(!e||(used&&used.has(e.id)))return false;
+  if(!_isExerciseUnlocked(e))return false;
+  if(_exBlockedSet().has(e.id))return false;
+  if(P.noFloor&&e.floor)return false;
+  var az=new Set(P.avoidZones||[]);
+  if((e.zones||[]).some(function(z){return az.has(z);}))return false;
+  return true;
+}
+// Sostituisce un esercizio con il gradino scelto dal feedback (P.ladder: da → a)
+function _ladderSwap(e,used){
+  if(!e||!P.ladder)return e;
+  var cur=e,seen={};
+  for(var n=0;n<4;n++){
+    var to=P.ladder[cur.id];if(!to||seen[to])break;seen[cur.id]=1;
+    var t=DB.find(function(d){return d.id===to;});
+    if(!_ladderOk(t,used))break;
+    cur=t;
+  }
+  return cur;
+}
+// Fine sessione: "Ottima!" fa salire di un gradino, "Difficile" fa scendere (solo da Intermedio in su)
+function _ladderFeedback(level){
+  if(!_caliLevelOk(P.level)||(level!=='great'&&level!=='hard'))return null;
+  if(!P.ladder)P.ladder={};
+  var moved=[];
+  (T.exs||[]).forEach(function(x){
+    if(!x||x._skipped||moved.length>=2)return;
+    if(level==='great'){
+      var nx=_ladderNear(x.id,1);if(!nx)return;
+      var t=DB.find(function(d){return d.id===nx;});if(!_ladderOk(t))return;
+      if(P.ladder[nx]===x.id)delete P.ladder[nx];
+      P.ladder[x.id]=nx;moved.push([x.n,t.n]);
+    } else {
+      var back=null;Object.keys(P.ladder).forEach(function(k){if(P.ladder[k]===x.id)back=k;});
+      if(back){delete P.ladder[back];var b=DB.find(function(d){return d.id===back;});if(b)moved.push([x.n,b.n]);return;}
+      var pv=_ladderNear(x.id,-1);if(!pv)return;
+      var t2=DB.find(function(d){return d.id===pv;});if(!_ladderOk(t2))return;
+      P.ladder[x.id]=pv;moved.push([x.n,t2.n]);
+    }
+  });
+  if(!moved.length)return null;
+  save();
+  appLog('GRADINI: '+level+' '+moved.map(function(m){return m[0]+'→'+m[1];}).join(', '));
+  return (level==='great'?'🪜 Si sale! ':'🪜 Un gradino più comodo: ')+'la prossima volta '+moved.map(function(m){return '“'+m[1]+'” al posto di “'+m[0]+'”';}).join(' e ');
+}
+
 // ═══ v1.203: procedura iniziale rifatta — niente scelte già fatte, Avanti solo quando serve, musica che cresce ═══
 function _wzHead(img,title,sub){
   return '<div class="wz-head">'+(img?'<img class="wz-img" src="'+img+'" alt="">':'')+'<h2 class="wz-t">'+title+'</h2>'+(sub?'<p class="wz-s">'+sub+'</p>':'')+'</div>';
@@ -4209,7 +4292,7 @@ var WIZ_STEPS=[
       ['gambe','🦵','Gambe'],['braccia','💪','Braccia'],['core','🎯','Core'],['stretching','🤸','Stretching'],
       ['seduto','🪑','Da seduto'],['orientale','🧘','Orientale'],['elastici','🎽','Elastici'],['cardio','🥊','Cardio e box'],
       ['postura','🖥️','Postura'],['bottiglie','🍶','Bottiglie'],['articolazioni','🦴','Articolazioni'],['equilibrio','🦢','Equilibrio'],['alzati','🧍','Alzati!']
-    ].map(function(x){var sel=c.indexOf(x[0])>=0;
+    ].concat(_caliLevelOk(_wizData.level)?[['calisthenics','🦾','Calisthenics']]:[]).map(function(x){var sel=c.indexOf(x[0])>=0;
       var ps=(typeof getCategoryPhotoStats==='function')?getCategoryPhotoStats(x[0]):{withPhoto:null};
       return '<button class="wiz-cat-btn wz-tile'+(sel?' sel':'')+'" data-cat="'+x[0]+'" onclick="wizToggleCat(this)"><span class="wz-ti">'+x[1]+'</span><span class="wz-tl">'+x[2]+'</span>'+
         (ps.withPhoto!=null?'<span class="wz-tp">'+(ps.withPhoto<2?'⚠️':'📷')+' '+ps.withPhoto+'/'+ps.total+'</span>':'')+'<span class="wz-tc">✓</span></button>';}).join('')+'</div>'+
@@ -4496,7 +4579,7 @@ function _pickAlternative(ex,reason){
   base=_filterByAvoidZones(base,true);
   base=_filterByLevel(base);
   if(SET.onlyWithPhoto){var ph=getPhotoIds();if(ph&&ph.length>5){var ps=new Set(ph);var bp=base.filter(function(e){return ps.has(e.id);});if(bp.length)base=bp;}}
-  var pool=base.filter(function(e){return e.cat===ex.cat;});
+  var pool=base.filter(function(e){return e.cat===ex.cat||(ex.cat==='calisthenics'&&e.cali)||(reason==='hard'&&_ladderNear(ex.id,-1)===e.id);});
   if(!pool.length){var cats=new Set(T.exs.map(function(e){return e.cat;}));pool=base.filter(function(e){return cats.has(e.cat);});}
   if(!pool.length)return null;
   var zt=_zoneTokens(ex),lv=_LV_RANK[ex.minLevel||'principiante']||0,fav=new Set(P.favorites||[]);
@@ -4504,7 +4587,7 @@ function _pickAlternative(ex,reason){
   pool.forEach(function(c){
     var cz=_zoneTokens(c),shared=cz.filter(function(z){return zt.indexOf(z)>=0;}).length;
     var l=_LV_RANK[c.minLevel||'principiante']||0,s=0;
-    if(reason==='hard')s=(l<lv?3:l===lv?1:-6)+shared*2+(c.floor===ex.floor?1:0);
+    if(reason==='hard')s=(l<lv?3:l===lv?1:-6)+shared*2+(c.floor===ex.floor?1:0)+(_ladderNear(ex.id,-1)===c.id?8:0);
     else if(reason==='pain')s=(shared?-4*shared:3)+(l<=lv?1:-2);
     else s=shared*2+(l===lv?1:0)+(c.floor===ex.floor?1:0);
     if(fav.has(c.id))s+=1;
@@ -5091,7 +5174,17 @@ var CAMMINI=[
    tappe:15,warm:['riscaldamento','mobilita'],main:['seduto','mobilita','seduto','bottiglie'],cool:['seduto','stretching'],noFloor:true,seatedOnly:true,aBase:-5},
   {id:'zen',tipo:'speciale',icon:'🧘',nome:"Il Giardino Zen",sotto:"Respiro, calma e scioltezza",
    desc:"Movimenti lenti ispirati a Qi Gong e Tai Chi, respirazione e allungamenti dolci: il cammino giusto per staccare la testa e sciogliere le tensioni. Ommm... 🐢",
-   tappe:15,warm:['mobilita','riscaldamento'],main:['orientale','mobilita','equilibrio'],cool:['stretching','orientale'],aBase:0}
+   tappe:15,warm:['mobilita','riscaldamento'],main:['orientale','mobilita','equilibrio'],cool:['stretching','orientale'],aBase:0},
+  {id:'palestra',tipo:'cali',minLevel:'intermedio',icon:'🤸',nome:"La Palestra nel Bosco",sotto:"Calisthenics · per cominciare",
+   desc:"Il tuo primo cammino a corpo libero: push-up, plank, squat e affondi alternati a esercizi nuovi, con il gradino giusto per te. Niente attrezzi, solo tu e la tartaruga! 🐢",
+   tappe:18,warm:['riscaldamento','mobilita'],main:['calisthenics','core','gambe','braccia'],cool:['stretching','mobilita'],aBase:0},
+  {id:'guscio',tipo:'cali',minLevel:'intermedio',icon:'🛡️',nome:"Il Guscio d'Acciaio",sotto:"Core, spalle e schiena",
+   desc:"Un guscio forte protegge tutto il resto: plank, hollow, bear hold e Y-T-W per pancia, spalle e schiena alta. Più stabili in ogni movimento di tutti i giorni.",
+   tappe:15,warm:['riscaldamento','mobilita'],main:['calisthenics','core','calisthenics','core'],cool:['stretching','mobilita'],aBase:0,
+   prefer:['c31','c35','c11','c12','c32','ca5','ca7','ca10','ca11','b28']},
+  {id:'vetta',tipo:'cali',minLevel:'esperto',icon:'🔥',nome:"La Vetta del Calisthenics",sotto:"Per tartarughe d'acciaio",
+   desc:"Le progressioni più dure senza attrezzi: pike push-up, archer, hollow rock, squat bulgaro e pistol assistito, con un po' di cardio. Nelle ultime tappe arrivano i gradini più alti! 🏔️",
+   tappe:20,warm:['riscaldamento'],main:['calisthenics','gambe','core','cardio','calisthenics'],cool:['stretching','mobilita'],aBase:5,climb:true}
 ];
 function _camminoDef(id){
   for(var i=0;i<CAMMINI.length;i++)if(CAMMINI[i].id===id)return CAMMINI[i];
@@ -5124,7 +5217,7 @@ function _camminoSuggerito(){
 function _camminoPool(def,cat,used){
   var az=new Set(P.avoidZones||[]);
   var av=_exBlockedSet();
-  var pool=DB.filter(function(e){return e.cat===cat&&!used.has(e.id)&&!av.has(e.id);});
+  var pool=DB.filter(function(e){return _inCat(e,cat)&&!used.has(e.id)&&!av.has(e.id);});
   if(def.seatedOnly&&cat!=='seduto')pool=pool.filter(function(e){return /sedut|sedia/i.test((e.n||'')+' '+(e.desc||''));});
   if(def.noFloor||P.noFloor){var nf=pool.filter(function(e){return !e.floor;});if(nf.length||P.noFloor)pool=nf;}
   pool=_filterByLevel(pool);
@@ -5144,7 +5237,7 @@ function _camminoFewPhotos(cat){
   if(!SET.onlyWithPhoto||typeof getPhotoIds!=='function')return false;
   var ph=getPhotoIds();if(!ph||ph.length<=5)return false;
   var ps=new Set(ph);
-  return _filterByLevel(DB.filter(function(e){return e.cat===cat&&ps.has(e.id);})).length<3;
+  return _filterByLevel(DB.filter(function(e){return _inCat(e,cat)&&ps.has(e.id);})).length<3;
 }
 function _camminoGenTappa(run,n){
   var def=_camminoDef(run.id);if(!def)return[];
@@ -5158,9 +5251,12 @@ function _camminoGenTappa(run,n){
       if(distinct&&_camminoFewPhotos(cats[i]))continue;
       var pool=_camminoPool(def,cats[i],used);
       if(!pool.length)continue;
+      if(distinct){var dc=pool.filter(function(e){return !catsUsed.has(e.cat);});if(dc.length)pool=dc;}
       var fresh=pool.filter(function(e){return !recent.has(e.id);});
-      var e=fresh[0]||pool[0];
-      used.add(e.id);catsUsed.add(e.cat);out.push({ex:e,role:role});
+      if(def.prefer){var pf=fresh.filter(function(e){return def.prefer.indexOf(e.id)>=0;});if(pf.length&&Math.random()<0.7)fresh=pf.concat(fresh);}
+      if(def.climb&&fase>=3){var rk=function(e){return _LV_RANK[e.minLevel||'principiante']||0;};fresh=fresh.slice().sort(function(a,b){return rk(b)-rk(a);});}
+      var e=_ladderSwap(fresh[0]||pool[0],used);
+      used.add(e.id);catsUsed.add(e.cat);catsUsed.add(cats[i]);out.push({ex:e,role:role});
       return true;
     }
     return false;
@@ -5494,6 +5590,7 @@ function buildCammino(){
       '<div style="font-size:12.5px;color:var(--tmid);line-height:1.5">'+_escHtml(c.desc)+'</div>'+
       (fattiCnt[c.id]?'<div style="font-size:11px;color:var(--g1);margin-top:5px">✅ Completato '+fattiCnt[c.id]+(fattiCnt[c.id]===1?' volta':' volte')+'</div>':'')+
       (isCur?'<div style="font-size:12px;font-weight:bold;color:#E65100;margin-top:8px">🐢 È il tuo cammino attuale</div>':
+       (c.minLevel&&!_isExerciseUnlocked({minLevel:c.minLevel}))?'<div style="font-size:12px;font-weight:bold;color:var(--tlt);margin-top:8px">🔒 Si sblocca con il livello '+(c.minLevel==='esperto'?'Esperto':'Intermedio')+'</div>':
         '<button class="btn btn-p btn-full" style="margin-top:9px;font-size:13.5px;padding:10px" onclick="camminoStart(\''+c.id+'\',0)">🗺️ Inizia questo cammino</button>')+
       '</div></div></div>';
   };
@@ -5503,6 +5600,9 @@ function buildCammino(){
   CAMMINI.filter(function(c){return c.tipo==='base'&&(run||c.id!==sug);}).forEach(function(c){h+=cardPerc(c,false);});
   h+='<div style="font-size:12px;font-weight:bold;color:var(--tlt);text-transform:uppercase;letter-spacing:.5px;margin:12px 2px 6px">🎯 Percorsi speciali</div>';
   CAMMINI.filter(function(c){return c.tipo==='speciale';}).forEach(function(c){h+=cardPerc(c,false);});
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--tlt);text-transform:uppercase;letter-spacing:.5px;margin:12px 2px 6px">🦾 Percorsi Calisthenics</div>';
+  if(!_caliLevelOk(P.level))h+='<div class="card" style="font-size:12.5px;color:var(--tmid);line-height:1.5">🔒 Si sbloccano con il livello <b>Intermedio</b>: percorsi a corpo libero con push-up, plank e progressioni. Puoi cambiare livello in Io › Profilo e livello.</div>';
+  else CAMMINI.filter(function(c){return c.tipo==='cali';}).forEach(function(c){h+=cardPerc(c,false);});
   h+=_camminoStoricoHTML();
   body.innerHTML=h;
   _camminoMaybeAnimate();
@@ -6520,6 +6620,7 @@ function submitFeedback(level){
         SET.recentFeedbacks=[];
       }
     }
+    try{var _lm=_ladderFeedback(level);if(_lm)setTimeout(function(){toast(_lm,5000);},4600);}catch(_lf){}
     const msgs={hard:'💙 Capito! Le prossime sessioni saranno un po\' più leggere.',ok:'✅ Perfetto! Continui così.',great:'🔥 Ottimo! Aumentiamo un po\' l\'intensità!'};
     save();
     setTimeout(()=>toast(msgs[level],4000),400);
@@ -7002,7 +7103,7 @@ function genSession(focus){
     const userCats=P.categories&&P.categories.length>0
       ?P.categories.filter(cat=>!['riscaldamento','party','mattino','presonno'].includes(cat))
       :['gambe','braccia','core','stretching','orientale','seduto','elastici','cardio','postura','mobilita','bottiglie'];
-    pool=shuffleArr(DB.filter(e=>userCats.includes(e.cat)));
+    pool=shuffleArr(DB.filter(e=>userCats.includes(e.cat)||(e.cali&&userCats.includes('calisthenics'))));
   }
   else if(['presonno','postura','mattino'].includes(focus)){
     // these categories only if explicitly chosen
@@ -7014,11 +7115,11 @@ function genSession(focus){
       ?P.categories.filter(cat=>!['riscaldamento','party','mattino','presonno'].includes(cat))
       :['gambe','braccia','core','stretching','orientale','seduto','elastici','cardio','postura','mobilita','bottiglie'];
     const sedPool=shuffleArr(DB.filter(e=>e.cat==='seduto'));
-    const normPool=shuffleArr(DB.filter(e=>userCatsPlus.includes(e.cat)&&e.cat!=='seduto'));
+    const normPool=shuffleArr(DB.filter(e=>(userCatsPlus.includes(e.cat)||(e.cali&&userCatsPlus.includes('calisthenics')))&&e.cat!=='seduto'));
     const sedCount=Math.round(normPool.length*0.4);
     pool=[...sedPool.slice(0,sedCount),...normPool].sort(()=>Math.random()-.5);
   }
-  else pool=shuffleArr(DB.filter(e=>e.cat===focus&&e.cat!=='party'));
+  else pool=shuffleArr(DB.filter(e=>_inCat(e,focus)&&e.cat!=='party'));
   // Filter to only-with-photo if enabled
   if(SET.onlyWithPhoto){
     const photoIds=getPhotoIds();
@@ -7058,7 +7159,7 @@ function genSession(focus){
   const usedIds=new Set(mainExs.map(e=>e.id));
   const restPool=pool.filter(e=>!usedIds.has(e.id));
   for(let i=mainExs.length;i<mainCnt;i++){
-    const ex=restPool[i%Math.max(restPool.length,1)];
+    const ex=_ladderSwap(restPool[i%Math.max(restPool.length,1)],usedIds);if(ex)usedIds.add(ex.id);
     const vary=[-10,0,0,0,10][Math.floor(Math.random()*5)];
     mainExs.push({...ex,a:Math.max(20,a+vary),r});
   }
@@ -7072,9 +7173,9 @@ function genSession(focus){
   if(groupedMain.length>1&&lastEx&&lastEx.cat!=='stretching'&&lastEx.cat!=='mobilita'){
     // Cerca un esercizio di stretching non già presente
     const usedInMain=new Set(groupedMain.map(e=>e.id));
-    const strPool=shuffleArr(DB.filter(e=>
+    const strPool=shuffleArr(_filterByLevel(DB.filter(e=>
       e.cat==='stretching'&&!usedInMain.has(e.id)&&!(P.noFloor&&e.floor)
-    ));
+    )));
     if(strPool.length>0){
       // Sostituisci l'ultimo esercizio con stretching
       groupedMain[groupedMain.length-1]={...strPool[0],a:Math.max(30,r+5),r};
@@ -7398,7 +7499,7 @@ function addRestTime(){
 }
 function nextEx(){clearInterval(T.iv);clearInterval(restIv);clearInterval(grIv);showEx(T.idx+1)}
 function skipExercise(){
-  var _skEx=T.exs[T.idx];
+  var _skEx=T.exs[T.idx];if(_skEx)_skEx._skipped=true;
   clearInterval(T.iv);clearInterval(restIv);clearInterval(grIv);
   T.phase='rst'; // assicura fase corretta per openScuolaFromRest
   const nextIdx=T.idx+1;
@@ -8611,7 +8712,7 @@ function buildSettings(){
   // Categories
   const catWrap=document.getElementById('st-cats');
   // presonno and mattino are managed via dedicated routine settings, not here
-  if(catWrap){const cats=['riscaldamento','gambe','braccia','core','stretching','seduto','orientale','elastici','bottiglie','cardio','postura','mobilita','equilibrio','alzati'];
+  if(catWrap){const cats=['riscaldamento','gambe','braccia','core','stretching','seduto','orientale','elastici','bottiglie','cardio','postura','mobilita','equilibrio','alzati'].concat(_caliLevelOk(P.level)||(P.categories||[]).includes('calisthenics')?['calisthenics']:[]);
     catWrap.innerHTML=cats.map(c=>{
       const ci=CAT_INFO[c]||{icon:'💪',label:c};
       const sel=(P.categories||[]).includes(c);
@@ -9237,6 +9338,7 @@ var SCUOLA_CATS=[
   {key:'bottiglie',label:'Con le Bottiglie'},
   {key:'equilibrio',label:'Equilibrio 🦢'},
   {key:'alzati',label:'Alzati! 🧍'},
+  {key:'calisthenics',label:'Calisthenics'},
   {key:'party',label:'Party! 🎉'},
 ];
 function buildScuola(openExId){
@@ -9244,7 +9346,7 @@ function buildScuola(openExId){
   list.innerHTML='';
   var srch=document.getElementById('scuola-search');if(srch)srch.value='';
   SCUOLA_CATS.forEach(function(cat){
-    var exs=DB.filter(function(e){return e.cat===cat.key;});  // party inclusiif(!exs.length)return;
+    var exs=DB.filter(function(e){return _inCat(e,cat.key);});  // party inclusiif(!exs.length)return;
     var hdr=document.createElement('div');
     hdr.style.cssText='font-size:11px;font-weight:bold;color:var(--tlt);text-transform:uppercase;letter-spacing:.8px;padding:10px 4px 6px;margin-top:8px';
     hdr.setAttribute('data-cat-hdr',cat.key);
@@ -9254,7 +9356,7 @@ function buildScuola(openExId){
     exs.forEach(function(ex){
       var card=document.createElement('div');
       card.style.cssText='display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer;border:1.5px solid var(--bdr)';
-      card.setAttribute('data-exid',ex.id);card.setAttribute('data-name',(ex.n||'').toLowerCase());card.setAttribute('data-cat',ex.cat||'');
+      card.setAttribute('data-exid',ex.id);card.setAttribute('data-name',(ex.n||'').toLowerCase());card.setAttribute('data-cat',cat.key||ex.cat||'');
       card.onclick=function(){openScuolaDetail(ex.id);};
       var img=document.createElement('img');
       img.style.cssText='width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--bg2);flex-shrink:0';
@@ -9264,6 +9366,8 @@ function buildScuola(openExId){
       var nm=document.createElement('div');nm.style.cssText='font-weight:bold;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis';nm.textContent=ex.n||'';
       var zona=document.createElement('div');zona.style.cssText='font-size:11px;color:var(--tlt);margin-top:2px';zona.textContent=ex.zona||'';
       var bgs=document.createElement('div');bgs.style.cssText='display:flex;gap:4px;margin-top:4px;flex-wrap:wrap';
+      if(ex.cat!==cat.key){var b=document.createElement('span');b.className='scuola-badge';b.style.cssText='background:#EDE7F6;color:#4527A0';b.textContent=_caliFrom(ex);bgs.appendChild(b);}
+      else if(ex.cali){var b=document.createElement('span');b.className='scuola-badge';b.style.cssText='background:#EDE7F6;color:#4527A0';b.textContent='🦾 Calisthenics';bgs.appendChild(b);}
       if(ex.floor){var b=document.createElement('span');b.className='scuola-badge scuola-badge-floor';b.textContent='🏔️ Terra';bgs.appendChild(b);}
       if(ex.switch){var b=document.createElement('span');b.className='scuola-badge scuola-badge-switch';b.textContent='🔄 Cambio Lato';bgs.appendChild(b);}
       if(ex.tips&&ex.tips.length){var b=document.createElement('span');b.className='scuola-badge scuola-badge-tips';b.textContent='💡 Tips';bgs.appendChild(b);}
@@ -10184,6 +10288,7 @@ function buildExList(){
     {key:'bottiglie',label:'🍶 Con le Bottiglie'},
     {key:'equilibrio',label:'🦢 Equilibrio'},
     {key:'alzati',label:'🧍 Alzati!'},
+    {key:'calisthenics',label:'🦾 Calisthenics'},
     {key:'cardio',label:'🥊 Cardio/Box'},
     {key:'presonno',label:'😴 Pre-sonno'},
     {key:'postura',label:'🖥️ Postura'},
@@ -10197,7 +10302,7 @@ function buildExList(){
   // Build DOM programmatically — no innerHTML with user data
   wrap.innerHTML='';
   cats.forEach(cat=>{
-    const exs=DB.filter(e=>e.cat===cat.key);
+    const exs=DB.filter(e=>_inCat(e,cat.key));
     if(!exs.length)return;
     const sec=document.createElement('div');
     sec.className='ex-cat-section';
@@ -10233,6 +10338,7 @@ function buildExList(){
       // Chip badge (floor/switch/tips/steps)
       var _chips=document.createElement('div');
       _chips.style.cssText='display:flex;flex-wrap:wrap;gap:3px;margin-top:4px';
+      if(ex.cat!==cat.key||ex.cali){var _ch=document.createElement('span');_ch.style.cssText='font-size:9px;padding:2px 6px;border-radius:100px;background:#EDE7F6;color:#4527A0;font-weight:bold';_ch.textContent=ex.cat!==cat.key?_caliFrom(ex):'🦾 Calisthenics';_chips.appendChild(_ch);}
       if(ex.floor){var _ch=document.createElement('span');_ch.style.cssText='font-size:9px;padding:2px 6px;border-radius:100px;background:#FFF3E0;color:#E65100;font-weight:bold';_ch.textContent='🏔️ Terra';_chips.appendChild(_ch);}
       if(ex.minLevel==='esperto'){var _ch=document.createElement('span');_ch.style.cssText='font-size:9px;padding:2px 6px;border-radius:100px;background:#FFEBEE;color:#C62828;font-weight:bold';_ch.textContent='💪 Strong';_chips.appendChild(_ch);}
       if(ex.switch){var _ch=document.createElement('span');_ch.style.cssText='font-size:9px;padding:2px 6px;border-radius:100px;background:#E3F2FD;color:#1565C0;font-weight:bold';_ch.textContent='🔄 Cambio lato';_chips.appendChild(_ch);}
@@ -10729,7 +10835,7 @@ var CAT_INFO={
   misto:{label:'Misto',icon:'🌈'},
   bottiglie:{label:'Bottiglie',icon:'🍶'},misto_plus:{label:'Misto+',icon:'🌈'},
   party:{label:'Party',icon:'🎉'},riposo:{label:'Riposo',icon:'😴'},
-  mobilita:{label:'Mobilità',icon:'🦴'},equilibrio:{label:'Equilibrio',icon:'🦢'},alzati:{label:'Alzati!',icon:'🧍'},
+  mobilita:{label:'Mobilità',icon:'🦴'},equilibrio:{label:'Equilibrio',icon:'🦢'},alzati:{label:'Alzati!',icon:'🧍'},calisthenics:{label:'Calisthenics',icon:'🦾'},
   articolazioni:{label:'Articolazioni',icon:'🦴'},
   cammino:{label:'Il Cammino',icon:'🗺️',cls:'cammino'},
   ai_coach:{label:'AI Coach',icon:'🐢',cls:'ai_coach'}
@@ -11085,11 +11191,11 @@ function getPhotoIds(){
 
 // Conta quanti esercizi di una categoria hanno foto disponibile (per mostrare trasparenza in UI)
 function getCategoryPhotoStats(cat){
-  const total=DB.filter(e=>e.cat===cat).length;
+  const total=DB.filter(e=>_inCat(e,cat)).length;
   const photos=getPhotoIds();
   if(!photos)return{total:total,withPhoto:null}; // verifica non ancora eseguita
   const photoSet=new Set(photos);
-  const withPhoto=DB.filter(e=>e.cat===cat&&photoSet.has(e.id)).length;
+  const withPhoto=DB.filter(e=>_inCat(e,cat)&&photoSet.has(e.id)).length;
   return{total:total,withPhoto:withPhoto};
 }
 
@@ -11162,6 +11268,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.206',date:'30/12/2026',changes:["Nuova categoria 🦾 Calisthenics (da livello Intermedio): 11 esercizi nuovi senza attrezzi più push-up, plank, dip e squat già presenti, che restano anche nella loro categoria", "Gradini di difficoltà: se dici Ottima! a fine sessione la volta dopo sali di un gradino (es. push-up → push-up lento), se dici Difficile scendi; se salti un esercizio perché è difficile arriva il gradino sotto", "Tre nuovi cammini Calisthenics: La Palestra nel Bosco, Il Guscio d'Acciaio e La Vetta del Calisthenics"]},
   {v:'1.205',date:'30/12/2026',changes:["Corretti 13 esercizi che leggevano i passaggi di un altro esercizio (es. Superman, Bridge, Plank sulle ginocchia, Respirazione 4-7-8)","I curl delle braccia ora si fanno in autoresistenza: una mano spinge sull'altra, nessun peso necessario","Ponte spinale leggero reso davvero leggero; Circuito spalle con bottigliette spostato in Bottiglie","Procedura iniziale: la barra colorata del traguardo ora segue il cursore","Io: lo sfondo arriva fino all'ultima voce del menu"]},
   {v:'1.204',date:'30/12/2026',changes:["Procedura iniziale: tolta la striscia bianca in fondo allo schermo su alcuni telefoni Android"]},
   {v:'1.203',date:'29/12/2026',changes:["Prima di ogni esercizio, della sessione e della tappa vedi cosa ti serve: sedia, muro, tappetino, bottigliette, elastico…","Procedura iniziale rifatta: più simpatica, con la tartaruga che cammina verso il traguardo, nessuna scelta già fatta e Avanti attivo solo quando hai scelto","Riposo ed esercizi a terra ora sono nella stessa schermata \"Riposo e movimento\"","Musica nella procedura iniziale che diventa più epica a ogni passo (si spegne con 🔊)","Prima schermata con come funziona l'app e i suoi punti forti; nell'ultima il promemoria che puoi cambiare tutto da Io","Il bottone centrale della tartaruga ora ha un alone colorato che gira e pulsa"]},
@@ -12870,7 +12977,7 @@ function getMusicType(sesType){
   if(sesType==='orientale')return 'zen';
   if(sesType==='stretching'||sesType==='mobilita'||sesType==='seduto'||sesType==='postura'||sesType==='equilibrio')return 'calma';
   if(sesType==='cardio'||sesType==='riscaldamento')return 'cardio';
-  if(sesType==='elastici'||sesType==='bottiglie'||sesType==='braccia'||sesType==='alzati')return 'forza';
+  if(sesType==='elastici'||sesType==='bottiglie'||sesType==='braccia'||sesType==='alzati'||sesType==='calisthenics')return 'forza';
   return r?'energia':'energia2';
 }
 
@@ -13007,7 +13114,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202612301130'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202612301300'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){
@@ -13875,6 +13982,7 @@ if('serviceWorker' in navigator){
         <button class="smod-cat-btn" onclick="smodCatSelect(this,'seduto')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🪑<br>Seduto</button>
         <button class="smod-cat-btn" onclick="smodCatSelect(this,'equilibrio')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🦢<br>Equilibrio</button>
         <button class="smod-cat-btn" onclick="smodCatSelect(this,'alzati')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🧍<br>Alzati!</button>
+        <button class="smod-cat-btn cali-only" onclick="smodCatSelect(this,'calisthenics')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🦾<br>Calisthenics</button>
         <button class="smod-cat-btn" onclick="smodCatSelect(this,'cardio')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🥊<br>Cardio</button>
         <button class="smod-cat-btn" onclick="smodCatSelect(this,'mobilita')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🦴<br>Mobilità</button>
         <button class="smod-cat-btn" onclick="smodCatSelect(this,'postura')" style="padding:10px 4px;border-radius:12px;border:2px solid var(--bdr);background:var(--bg);cursor:pointer;font-family:var(--ff);font-size:12px;font-weight:600;color:var(--text)">🏛️<br>Postura</button>
