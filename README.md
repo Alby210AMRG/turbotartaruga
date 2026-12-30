@@ -123,18 +123,15 @@ Pubblicata con **GitHub Pages**. Nessuna dipendenza da installare e nessun build
 
 ## 📋 Versione
 
-**Versione attuale: 1.204** (build 202612300900, 30/12/2026)
-
-Correzione: tolta la striscia bianca in fondo alla procedura iniziale su alcuni Android.
-
-Novità della 1.203:
+**Versione attuale: 1.205** (build 202612301130, 30/12/2026)
 
 Novità principali:
-- 🪑 Prima di ogni esercizio, sessione e tappa vedi cosa ti serve: sedia, muro, tappetino, bottigliette, elastico…
-- 🐢 Procedura iniziale rifatta: più simpatica, la tartaruga cammina verso il traguardo, Avanti solo dopo le scelte, musica che cresce a ogni passo
-- ✨ Bottone centrale con alone colorato che gira e pulsa
+- ✅ Corretti 13 esercizi che leggevano i passaggi di un altro esercizio (Superman, Bridge, Plank sulle ginocchia, Respirazione 4-7-8…)
+- 💪 I curl delle braccia si fanno in autoresistenza: una mano spinge sull'altra, nessun peso necessario
+- 🧘 Ponte spinale leggero reso davvero leggero; Circuito spalle con bottigliette spostato in Bottiglie
+- 🐛 Procedura iniziale: la barra colorata del traguardo segue il cursore · Io: lo sfondo arriva fino all'ultima voce
 
-Versioni precedenti: 1.202 musiche nuove, Jukebox e Impostazioni riordinate · 1.201 esercizio alternativo dopo Salta · 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
+Versioni precedenti: 1.204 procedura iniziale a tutto schermo · 1.203 cosa serve per l'esercizio, procedura iniziale rifatta e bottone luminoso · 1.202 musiche nuove, Jukebox e Impostazioni riordinate · 1.201 esercizio alternativo dopo Salta · 1.200 perché salti, I miei esercizi e scelta Cammino/Piano · 1.199 esercizio precedente, pausa sul timer e vibrazione · 1.198 bottoni sempre visibili sul telefono · 1.197 tartarughe disegnate, compleanno e timer ad anello · 1.196 impostazioni a pagine e Cammino con storico · 1.195 nuova grafica e barra in basso · 1.194 tema scuro e AI gratuite · 1.193 Il Cammino della Tartaruga.
 
 L'elenco completo delle modifiche è dentro l'app, in **Io → 📋 Cosa c'è di nuovo**.
 

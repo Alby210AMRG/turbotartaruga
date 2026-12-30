@@ -1,9 +1,13 @@
 {
-  "version": "1.204",
-  "build": "202612300900",
-  "date": "30/12/2026 09:00",
+  "version": "1.205",
+  "build": "202612301130",
+  "date": "30/12/2026 11:30",
   "critical": false,
   "changes": [
-    "Procedura iniziale: tolta la striscia bianca in fondo allo schermo"
+    "Corretti 13 esercizi che leggevano i passaggi di un altro esercizio (es. Superman, Bridge, Plank sulle ginocchia, Respirazione 4-7-8)",
+    "I curl delle braccia ora si fanno in autoresistenza: una mano spinge sull'altra, nessun peso necessario",
+    "Ponte spinale leggero reso davvero leggero; Circuito spalle con bottigliette spostato in Bottiglie",
+    "Procedura iniziale: la barra colorata del traguardo ora segue il cursore",
+    "Io: lo sfondo arriva fino all'ultima voce del menu"
   ]
 }
