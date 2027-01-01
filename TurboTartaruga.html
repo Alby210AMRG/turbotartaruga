@@ -845,6 +845,16 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 .chat-card-yes{background:var(--g1);color:#fff}.chat-card-no{background:rgba(0,0,0,.07);color:var(--text)}
 .chat-ex-steps{margin:8px 0 0 18px;padding:0;font-size:13px;line-height:1.5}
 .chat-share-btn{margin-top:8px;background:var(--g1);color:#fff;border:none;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:bold;cursor:pointer;font-family:var(--fb)}
+/* v1.210: pausa più compatta, il prossimo esercizio si vede subito */
+#screen-rest .rst-turtle{width:min(24vw,96px)}
+#screen-rest #rst-timer{font-size:60px!important;margin:2px 0!important}
+#screen-rest #rst-header{font-size:16px!important}
+#screen-rest #rst-next-name{font-size:22px!important;margin-bottom:6px!important}
+#screen-rest #rst-next-block{padding-top:14px!important}
+#screen-rest .btn{min-height:44px}
+/* v1.210: il messaggio nascosto non resta visibile come un rettangolo nero in basso */
+.toast{transition:transform .3s,opacity .3s,visibility .3s}
+.toast:not(.show){opacity:0;visibility:hidden}
 /* ═══ TEMA SCURO v1.194 — palette rivista per leggibilità (contrasti AA) ═══ */
 [data-theme="dark"]{--bg:#0E1511;--bg2:#17211B;--card:#1C2821;--text:#EEF5EF;--tmid:#C2D3C6;--tlt:#93A898;--bdr:#2F4337;
   --g1:#6FCF75;--g3:#2E4A33;--g4:#1E3324;--b3:#1F3A55;--shadow:0 4px 18px rgba(0,0,0,.45);color-scheme:dark}
@@ -1695,7 +1705,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
   <div style="min-height:100vh;background:linear-gradient(155deg,#0D47A1,#1565C0,#1976D2);display:flex;flex-direction:column;overflow-y:auto">
 
     <!-- Intestazione pausa -->
-    <div style="text-align:center;padding:28px 20px 16px;color:#fff">
+    <div style="text-align:center;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 12px;color:#fff">
       <img class="rst-turtle" id="rst-turtle" data-ttimg="pausa" alt=""><div id="rst-emoji" style="display:none">😮‍💨</div>
       <div style="font-family:var(--ft);font-size:18px;font-weight:bold;margin-bottom:3px" id="rst-header">Ottimo lavoro! Riposa...</div>
       <div style="font-family:var(--fm);font-size:80px;font-weight:bold;color:var(--lime);line-height:1;margin:6px 0" id="rst-timer">20</div>
@@ -1715,13 +1725,13 @@ body:has(#screen-onboarding.active){background:#1B5E20}
       <div style="font-family:var(--ft);font-size:19px;font-weight:bold;color:var(--text);margin-bottom:8px" id="rst-next-name">Squat base</div>
       <button id="ancuno-btn" onclick="doAncUno()" style="display:none;margin-bottom:8px;background:linear-gradient(135deg,#FF6F61,#FF8A65);border:none;border-radius:100px;padding:7px 18px;color:#fff;font-size:13px;font-weight:bold;cursor:pointer;font-family:var(--ff)">➕ Ancora Uno!</button>
       <button id="rst-scuola-btn" onclick="openScuolaFromRest()" style="display:none;margin-bottom:8px;background:rgba(0,0,0,.07);border:1.5px solid var(--bdr);border-radius:100px;padding:6px 16px;color:var(--g1);font-size:12px;font-weight:bold;cursor:pointer;font-family:var(--ff)">&#x1F422; Scopri questo esercizio</button>
+      <!-- Descrizione breve (prima della foto, così si legge subito) -->
+      <div style="font-size:15px;color:var(--tmid);line-height:1.55;background:var(--bg2);border-radius:11px;padding:11px 14px;margin-bottom:10px" id="rst-next-desc">Descrizione esercizio</div>
       <!-- Immagine prossimo esercizio -->
-      <div class="ex-img-wrap" id="rst-next-img-wrap" style="border-radius:12px;margin-bottom:10px;min-height:160px">
+      <div class="ex-img-wrap" id="rst-next-img-wrap" style="border-radius:12px;margin-bottom:10px;min-height:120px">
         <div class="ex-img-placeholder" id="rst-next-placeholder">📷 Immagine non disponibile</div>
-        <img id="rst-next-img" class="ex-img" style="display:none;max-height:220px" alt="">
+        <img id="rst-next-img" class="ex-img" style="display:none;max-height:min(34vh,240px)" alt="">
       </div>
-      <!-- Descrizione breve -->
-      <div style="font-size:15px;color:var(--tmid);line-height:1.65;background:var(--bg2);border-radius:11px;padding:12px 15px" id="rst-next-desc">Descrizione esercizio</div>
     </div>
 
   </div>
@@ -3429,8 +3439,10 @@ function applyView(){if(typeof SET==='undefined'||!SET)return;document.body.clas
 try{if(window.matchMedia)window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyTheme);}catch(_e){}
 
 // ═══ AUDIO ═══
-function getACtx(){if(!audioCtx)try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return audioCtx}
+function getACtx(){if(typeof _musicCtx!=='undefined'&&_musicCtx&&_musicCtx.state==='running'&&_musicPlaying)return _musicCtx;if(!audioCtx)try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}return audioCtx}
 function beep(f=440,d=0.15,v=0.25){if(!SET.audio)return;try{const c=getACtx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.start();o.stop(c.currentTime+d);}catch(e){}}
+function speakIfFree(t){if(!SET.voice||!window.speechSynthesis)return;try{if(window.speechSynthesis.speaking||window.speechSynthesis.pending)return;}catch(e){}speak(t);}
+function _fitSpeech(txt,secs){var max=Math.max(40,Math.floor(Math.max(0,secs)*13));if(txt.length<=max)return txt;var cut=txt.slice(0,max),p=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('! '),cut.lastIndexOf('? '));return p>max*0.45?cut.slice(0,p+1):cut.replace(/[\s,;:]+\S*$/,'')+'.';}
 function speak(t){if(!SET.voice||!window.speechSynthesis)return;try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=1.1;window.speechSynthesis.speak(u);}catch(e){}}
 function toggleAudio(){SET.audio=!SET.audio;save();syncToggles()}
 function forceAppUpdate(){
@@ -7694,7 +7706,7 @@ function showRestPreview(targetIdx, onDone){
     // Descrizione audio del prossimo esercizio (se attivata)
     if(SET.voice&&SET.voiceDesc&&left>=6){
       // isFirst: leggi 'Preparati: nome' poi descrizione; altri: 'Prossimo: nome. desc'
-      const _vdTxt=(targetIdx===0)?'Preparati: '+nx.n+'. '+(nx.desc||'').slice(0,160):'Prossimo: '+nx.n+'. '+(nx.desc||'').slice(0,160);
+      const _vdTxt=_fitSpeech(((targetIdx===0)?'Preparati: ':'Prossimo: ')+nx.n+'. '+(nx.desc||''),left-2);
       if(targetIdx===0&&window.speechSynthesis){
         // Primo esercizio: lancia la lettura DOPO il warmup (motore non ancora inizializzato)
         try{const _wu=new SpeechSynthesisUtterance('');_wu.volume=0;
@@ -7791,10 +7803,10 @@ function showRestPreview(targetIdx, onDone){
     if(left===10&&!_preparatiSpoken){
       _preparatiSpoken=true;
       beep(550,.12);
-      speak('Preparati!');
+      speakIfFree('Preparati!');
     }
-    // Countdown 3-2-1
-    if(left<=3&&left>0){beep(440,.08);speak(String(left));}
+    // Countdown 3-2-1 (la voce non interrompe la descrizione: restano i bip)
+    if(left<=3&&left>0){beep(440,.08);speakIfFree(String(left));}
     if(left<=0){clearInterval(restIv);const fn=T._restDone;T._restDone=null;if(fn)fn();}
   },1000);
 }
@@ -7809,8 +7821,8 @@ function addRestTime(){
   restIv=setInterval(()=>{
     if(T.paused)return;
     left--;el.textContent=Math.max(0,left);
-    if(left===10&&!_preparatiSpoken){_preparatiSpoken=true;beep(550,.12);speak('Preparati!');}
-    if(left<=3&&left>0){beep(440,.08);speak(String(left));}
+    if(left===10&&!_preparatiSpoken){_preparatiSpoken=true;beep(550,.12);speakIfFree('Preparati!');}
+    if(left<=3&&left>0){beep(440,.08);speakIfFree(String(left));}
     if(left<=0){clearInterval(restIv);T._restDone=null;if(fn)fn();}
   },1000);
 }
@@ -9779,8 +9791,8 @@ function closeScuolaModal(){
           _left--;
           var el=document.getElementById('rst-timer');
           if(el)el.textContent=Math.max(0,_left);
-          if(_left===10&&!_prep){_prep=true;beep(550,.12);speak('Preparati!');}
-          if(_left<=3&&_left>0){beep(440,.08);speak(String(_left));}
+          if(_left===10&&!_prep){_prep=true;beep(550,.12);speakIfFree('Preparati!');}
+          if(_left<=3&&_left>0){beep(440,.08);speakIfFree(String(_left));}
           if(_left<=0){clearInterval(restIv);var f=T._restDone;T._restDone=null;if(f)f();}
         },1000);
       } else if(_left<=0&&T._restDone){
@@ -11592,6 +11604,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.210',date:'01/01/2027',changes:["Pausa tra gli esercizi: la voce legge il prossimo esercizio fino in fondo (accorciando la descrizione se la pausa è breve) e «Preparati» e il 3-2-1 non la interrompono più, restano i bip", "Musica più pulita sul telefono: niente più gracchi quando il telefono è impegnato (voce, schermo), suoni più leggeri e un limitatore che evita la distorsione", "Pausa più ordinata: tartaruga e timer più piccoli, e del prossimo esercizio vedi subito nome e descrizione, poi la foto", "Tolto il rettangolo nero che compariva in basso durante l'esercizio (era un messaggio nascosto che si intravedeva)"]},
   {v:'1.209',date:'30/12/2026',changes:["Il tasto indietro (in alto e quello del telefono) ora torna alla schermata da cui sei arrivato: da Impostazioni › Zone dolenti torni alle Impostazioni, da Io › Jukebox torni a Io, e così via", "Impostazioni › Allenamento: il bottone «Rigenera 15 giorni» ora è subito sotto i giorni di riposo, e la fine della pagina non resta più nascosta sotto la barra in basso", "Foto rifatte su GitHub: l'app si accorge che sono cambiate e scarica le nuove; in Io › Dati e backup c'è anche «Ricarica le foto degli esercizi»"]},
   {v:'1.208',date:'30/12/2026',changes:["Bolla del Coach rinnovata: solo la tartaruga con i puntini di chi scrive, un alone quando apri la Home e il pallino rosso per i messaggi nuovi; si sposta trascinandola e resta dove la lasci (in Io › Aspetto la riporti al suo posto); c'è su tutte le schermate tranne durante l'allenamento", "Il riepilogo della settimana te lo scrive il Coach in chat, con il bottone per condividerlo; tolto il riquadro dalla Home (senza AI lo trovi in Progressi › Report)", "Chat del Coach più intelligente: conosce tutti gli esercizi adatti a te (rispetta livello, zone dolenti ed esclusi), il Cammino e il traguardo; spiega come si fa un esercizio con la scheda e la foto, e può cambiare zone dolenti ed esercizi esclusi dopo il tuo Sì; nuove domande rapide"]},
   {v:'1.207',date:'30/12/2026',changes:["Nuova bolla «Chatta» in Home per aprire la chat con il Coach quando l'AI è attiva; anche toccando la frase del coach si apre la chat", "Procedura iniziale: spiegato che con un'AI gratuita il Coach risponde alle domande, prepara piani su misura e manda il riepilogo settimanale, con la possibilità di farsi mostrare come attivarlo", "Errori dell'AI spiegati meglio: se un modello non funziona con la tua chiave lo dice e prova da solo gli altri modelli dello stesso servizio, mostrando quali puoi usare"]},
@@ -13025,18 +13038,19 @@ var TTM_STYLES={
 function _mf(m){return 440*Math.pow(2,(m-69)/12);}
 function _ttmRnd(seed){var s=seed>>>0||1;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
 function _getMusicCtx(){
-  if(!_musicCtx||_musicCtx.state==='closed')_musicCtx=new(window.AudioContext||window.webkitAudioContext)();
+  if(!_musicCtx||_musicCtx.state==='closed'){var AC=window.AudioContext||window.webkitAudioContext;try{_musicCtx=new AC({latencyHint:'playback'});}catch(_lh){_musicCtx=new AC();}}
   if(_musicCtx.state==='suspended')_musicCtx.resume();
   return _musicCtx;
 }
 // ── catena audio: bus → (dry + riverbero + eco) → compressore → volume ──
 function _ttmBuild(){
   var c=TTM.ctx=_getMusicCtx();
-  TTM.master=c.createGain();TTM.master.gain.value=_musicVol;
+  TTM.master=c.createGain();TTM.master.gain.value=_musicVol*.8;
   TTM.comp=c.createDynamicsCompressor();TTM.comp.threshold.value=-16;TTM.comp.ratio.value=3.5;TTM.comp.attack.value=.01;TTM.comp.release.value=.25;
-  TTM.comp.connect(TTM.master);TTM.master.connect(c.destination);
+  TTM.lim=c.createDynamicsCompressor();TTM.lim.threshold.value=-4;TTM.lim.knee.value=0;TTM.lim.ratio.value=20;TTM.lim.attack.value=.002;TTM.lim.release.value=.12;
+  TTM.comp.connect(TTM.master);TTM.master.connect(TTM.lim);TTM.lim.connect(c.destination);
   // riverbero generato (niente file)
-  var len=Math.floor(c.sampleRate*2.4),ir=c.createBuffer(2,len,c.sampleRate);
+  var len=Math.floor(c.sampleRate*1.5),ir=c.createBuffer(2,len,c.sampleRate);
   for(var ch=0;ch<2;ch++){var d=ir.getChannelData(ch);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
   TTM.rev=c.createConvolver();TTM.rev.buffer=ir;var rg=c.createGain();rg.gain.value=.9;TTM.rev.connect(rg);rg.connect(TTM.comp);
   TTM.dly=c.createDelay(1);var fb=c.createGain(),dl=c.createBiquadFilter(),dg=c.createGain();
@@ -13087,7 +13101,7 @@ function _ttmOsc(type,f,det){var o=TTM.ctx.createOscillator();o.type=type;o.freq
 function _ttmPad(ms,t,dur){
   var c=TTM.ctx,lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.value=700+TTM.lvl*260;lp.Q.value=.6;lp.connect(g);g.connect(TTM.bus.pad);
   _ttmEnv(g,t,.9,.09,.5,.85,1.1,t+dur);
-  ms.forEach(function(m){[-8,8].forEach(function(dt){var o=_ttmOsc('sawtooth',_mf(m),dt);o.connect(lp);o.start(t);o.stop(t+dur+1.3);});});
+  ms.forEach(function(m,i){(i===0?[-8,8]:[0]).forEach(function(dt){var o=_ttmOsc('sawtooth',_mf(m),dt);o.connect(lp);o.start(t);o.stop(t+dur+1.3);});});
 }
 function _ttmBass(m,t,dur,v){
   var c=TTM.ctx,lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.value=320+TTM.lvl*60;lp.connect(g);g.connect(TTM.bus.bass);
@@ -13124,7 +13138,7 @@ function _ttmBrass(ms,t,dur,v){
   var c=TTM.ctx,lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';
   lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2400,t+.35);lp.frequency.linearRampToValueAtTime(1500,t+dur);lp.connect(g);g.connect(TTM.bus.epic);
   _ttmEnv(g,t,.18,v,.3,.8,.5,t+dur);
-  ms.forEach(function(m){[-10,0,10].forEach(function(dt){var o=_ttmOsc('sawtooth',_mf(m),dt);o.connect(lp);o.start(t);o.stop(t+dur+.6);});});
+  ms.forEach(function(m){[-9,9].forEach(function(dt){var o=_ttmOsc('sawtooth',_mf(m),dt);o.connect(lp);o.start(t);o.stop(t+dur+.6);});});
 }
 function _ttmNoise(t,dur,type,f,q,v,bus){
   var c=TTM.ctx,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=TTM.noise;fl.type=type;fl.frequency.value=f;if(q)fl.Q.value=q;
@@ -13211,8 +13225,10 @@ function _ttmStep(t){
 }
 function _ttmTick(){
   if(!_musicPlaying||!TTM.ctx)return;
-  var sp=60/TTM.st.bpm/4;
-  while(TTM.nextT<TTM.ctx.currentTime+.18){
+  var sp=60/TTM.st.bpm/4,now=TTM.ctx.currentTime;
+  // se il telefono ha bloccato il timer (voce, schermo, app in secondo piano) salta le note ormai passate invece di suonarle tutte insieme
+  if(TTM.nextT<now-.05){var miss=Math.ceil((now-TTM.nextT)/sp);TTM.nextT+=miss*sp;TTM.step=(TTM.step+miss)%16;TTM.bar+=Math.floor(miss/16);}
+  while(TTM.nextT<now+.45){
     try{_ttmStep(TTM.nextT);}catch(e){}
     TTM.nextT+=sp;TTM.step++;
     if(TTM.step>=16){TTM.step=0;TTM.bar++;}
@@ -13242,7 +13258,7 @@ function _ttmStartSynth(type){
     TTM.nextT=TTM.ctx.currentTime+.12;
     _musicPlaying=true;
     _ttmApplyLevel(false);
-    TTM.timer=setInterval(_ttmTick,25);_ttmTick();
+    TTM.timer=setInterval(_ttmTick,60);_ttmTick();
   }catch(e){console.warn('Music error:',e);_musicPlaying=false;}
 }
 function stopSessionMusic(now){
@@ -13289,7 +13305,7 @@ function setMusicVolume(v){
   var vol=parseInt(v)||0;
   _musicVol=vol/100;
   SET.musicVol=vol;save();
-  if(TTM.master&&TTM.ctx)TTM.master.gain.linearRampToValueAtTime(_musicVol,TTM.ctx.currentTime+.1);
+  if(TTM.master&&TTM.ctx)TTM.master.gain.linearRampToValueAtTime(_musicVol*.8,TTM.ctx.currentTime+.1);
   if(typeof _jbVol==='function')_jbVol();
   var _pct=(vol).toFixed(1)+'%';
   document.querySelectorAll('.music-vol-slider').forEach(function(s){if(s!==document.activeElement)s.value=vol;s.style.setProperty('--pct',_pct);});
@@ -13441,7 +13457,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202612302300'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202701011100'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){

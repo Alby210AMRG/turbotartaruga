@@ -1,11 +1,12 @@
 {
-  "version": "1.209",
-  "build": "202612302300",
-  "date": "30/12/2026 23:00",
+  "version": "1.210",
+  "build": "202701011100",
+  "date": "01/01/2027 11:00",
   "critical": false,
   "changes": [
-    "Il tasto indietro (in alto e quello del telefono) ora torna alla schermata da cui sei arrivato: da Impostazioni › Zone dolenti torni alle Impostazioni, da Io › Jukebox torni a Io, e così via",
-    "Impostazioni › Allenamento: il bottone «Rigenera 15 giorni» ora è subito sotto i giorni di riposo, e la fine della pagina non resta più nascosta sotto la barra in basso",
-    "Foto rifatte su GitHub: l'app si accorge che sono cambiate e scarica le nuove; in Io › Dati e backup c'è anche «Ricarica le foto degli esercizi»"
+    "Pausa tra gli esercizi: la voce legge il prossimo esercizio fino in fondo (accorciando la descrizione se la pausa è breve) e «Preparati» e il 3-2-1 non la interrompono più, restano i bip",
+    "Musica più pulita sul telefono: niente più gracchi quando il telefono è impegnato (voce, schermo), suoni più leggeri e un limitatore che evita la distorsione",
+    "Pausa più ordinata: tartaruga e timer più piccoli, e del prossimo esercizio vedi subito nome e descrizione, poi la foto",
+    "Tolto il rettangolo nero che compariva in basso durante l'esercizio (era un messaggio nascosto che si intravedeva)"
   ]
 }
