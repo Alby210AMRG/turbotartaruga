@@ -1,12 +1,11 @@
 {
-  "version": "1.210",
-  "build": "202701011100",
-  "date": "01/01/2027 11:00",
+  "version": "1.211",
+  "build": "202701021300",
+  "date": "02/01/2027 13:00",
   "critical": false,
   "changes": [
-    "Pausa tra gli esercizi: la voce legge il prossimo esercizio fino in fondo (accorciando la descrizione se la pausa è breve) e «Preparati» e il 3-2-1 non la interrompono più, restano i bip",
-    "Musica più pulita sul telefono: niente più gracchi quando il telefono è impegnato (voce, schermo), suoni più leggeri e un limitatore che evita la distorsione",
-    "Pausa più ordinata: tartaruga e timer più piccoli, e del prossimo esercizio vedi subito nome e descrizione, poi la foto",
-    "Tolto il rettangolo nero che compariva in basso durante l'esercizio (era un messaggio nascosto che si intravedeva)"
+    "Nuovo: allenati con una tartaruga amica! In Imposta sessione scegli «🐢🐢 Con una tartaruga amica», manda l'invito (WhatsApp, SMS, email o QR dal PC) e partite insieme: subito, quando siete pronti o a un orario. Ognuno fa la stessa sessione sul suo telefono e la ritrova nel suo storico",
+    "Io › Tartarughe amiche: manda la tua tessera una volta sola e da lì la sessione insieme si adatta a tutti (livello più basso, niente esercizi a terra se uno li evita, zone dolenti di tutti)",
+    "Su iPhone, dove i link si aprono in Safari, l'app spiega come copiare l'invito e incollarlo nell'app; tolta la vecchia scheda Insieme del Party con i codici risultato; due badge nuovi"
   ]
 }

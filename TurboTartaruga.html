@@ -855,6 +855,22 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 /* v1.210: il messaggio nascosto non resta visibile come un rettangolo nero in basso */
 .toast{transition:transform .3s,opacity .3s,visibility .3s}
 .toast:not(.show){opacity:0;visibility:hidden}
+/* v1.211: allenarsi con una tartaruga amica */
+.tt-fr-chip{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:100px;border:2px solid var(--bdr);background:var(--card);color:var(--text);font-weight:bold;font-size:13px;cursor:pointer;margin:0 6px 6px 0;font-family:var(--fb)}
+.tt-fr-chip.sel{border-color:var(--g1);background:var(--g4);color:var(--g1)}
+.tt-fr-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bdr)}.tt-fr-row:last-child{border-bottom:none}
+.tt-fr-av{width:38px;height:38px;border-radius:50%;background:var(--g4);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+#tt-together .ttg-ov{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+#tt-together .ttg-box{background:var(--card);color:var(--text);border-radius:22px;padding:22px 18px;width:100%;max-width:380px;max-height:90vh;overflow:auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tt-together .ttg-box h2{font-family:var(--ft);font-size:21px;margin:6px 0 8px}
+#tt-together .ttg-box p{font-size:14px;color:var(--tmid);line-height:1.55;margin:0 0 10px}
+#tt-together .ttg-big{font-family:var(--fm);font-size:64px;font-weight:bold;color:var(--g1);line-height:1;margin:10px 0}
+#tt-together .ttg-btns{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+#tt-together .ttg-btns button{padding:13px;border-radius:14px;border:none;font-weight:bold;font-size:15px;cursor:pointer;font-family:var(--fb)}
+#tt-together .ttg-yes{background:linear-gradient(135deg,var(--g1),#66BB6A);color:#fff}
+#tt-together .ttg-no{background:var(--bg2);color:var(--text)}
+#tt-together .ttg-qr{background:#fff;border-radius:14px;padding:12px;display:inline-block;margin:6px 0}
+#tt-together img.ttg-t{width:110px;height:auto}
 /* ═══ TEMA SCURO v1.194 — palette rivista per leggibilità (contrasti AA) ═══ */
 [data-theme="dark"]{--bg:#0E1511;--bg2:#17211B;--card:#1C2821;--text:#EEF5EF;--tmid:#C2D3C6;--tlt:#93A898;--bdr:#2F4337;
   --g1:#6FCF75;--g3:#2E4A33;--g4:#1E3324;--b3:#1F3A55;--shadow:0 4px 18px rgba(0,0,0,.45);color-scheme:dark}
@@ -1189,6 +1205,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
 </head>
 <body>
 <div id="toast" class="toast"></div>
+<div id="tt-together" style="display:none"></div>
 
 <!-- WELCOME SCREEN -->
 <button id="coach-chat-fab" aria-label="Scrivi al Coach"><img data-ttimg="saluta" alt=""><span class="ccf-dots"><i></i><i></i><i></i></span><span class="ccf-new"></span></button>
@@ -1587,6 +1604,7 @@ body:has(#screen-onboarding.active){background:#1B5E20}
   <div style="padding:14px 13px" class="scrollable">
     <div class="card" style="margin:0 0 12px"><div class="card-title">⏱ Durata</div>
       <div style="display:flex;gap:8px" id="dur-opts"></div>
+      <div id="ps-friends" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--bdr)"></div>
     </div>
     <div class="card" style="margin:0 0 12px"><div class="card-title">🎯 Focus oggi</div>
       <div id="ps-focus-info" style="background:var(--bg2);border-radius:12px;padding:11px 13px;font-size:var(--fs-sm);color:var(--tmid)">📅 Seguendo il piano di oggi</div>
@@ -1612,6 +1630,33 @@ body:has(#screen-onboarding.active){background:#1B5E20}
           <div style="font-size:11px;opacity:.85;font-weight:normal" id="ps-ai-desc">Personalizzata per te oggi</div>
         </span>
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- LE MIE TARTARUGHE AMICHE (v1.211) -->
+<div id="screen-friends" class="screen">
+  <div class="hdr"><button class="hdr-back" onclick="goBack()">←</button><h1>🐢 Tartarughe amiche</h1></div>
+  <div class="scrollable" style="padding:14px 13px calc(140px + env(safe-area-inset-bottom,0px))">
+    <div class="card" style="margin:0 0 12px">
+      <div class="card-title">🤝 Allenarsi insieme</div>
+      <div style="font-size:var(--fs-sm);color:var(--tmid);line-height:1.55">Fai la stessa sessione con un amico, ognuno sul suo telefono (anche in città diverse): partite insieme e ognuno la ritrova nel suo storico. Si comincia dalla schermata <b>Imposta sessione</b> con <b>🐢🐢 Con una tartaruga amica</b>.</div>
+    </div>
+    <div class="card" style="margin:0 0 12px">
+      <div class="card-title">🎫 La mia tessera</div>
+      <div style="font-size:var(--fs-sm);color:var(--tmid);line-height:1.55;margin-bottom:10px">Mandala a un amico: lui ti aggiunge e tu aggiungi lui con la sua. Serve solo la prima volta, così le sessioni insieme sono adatte a tutti e due.</div>
+      <button class="btn btn-full" style="background:linear-gradient(135deg,var(--g1),#66BB6A);color:#fff;border:none" onclick="shareMyCard()">📤 Manda la mia tessera</button>
+    </div>
+    <div class="card" style="margin:0 0 12px">
+      <div class="card-title">🐢 Le mie tartarughe amiche</div>
+      <div id="friends-list"></div>
+    </div>
+    <div class="card" style="margin:0 0 12px">
+      <div class="card-title">📥 Incolla un invito o una tessera</div>
+      <div style="font-size:var(--fs-xs);color:var(--tlt);line-height:1.5;margin-bottom:8px">Su iPhone i link si aprono in Safari: copia l'invito lì e incollalo qui.</div>
+      <button class="btn btn-full" style="margin-bottom:8px" onclick="pasteInviteFromClipboard()">📋 Incolla dagli appunti</button>
+      <textarea id="friends-paste" placeholder="…oppure incolla qui il link o il codice" style="width:100%;height:64px;border-radius:12px;border:1.5px solid var(--bdr);background:var(--bg2);color:var(--text);padding:10px;font-size:12px;font-family:var(--fm);resize:none"></textarea>
+      <button class="btn btn-s btn-full mt10" onclick="openTTCode(document.getElementById('friends-paste').value)">✅ Apri</button>
     </div>
   </div>
 </div>
@@ -1980,8 +2025,8 @@ body:has(#screen-onboarding.active){background:#1B5E20}
       <h1 style="font-family:var(--ft);color:#fff;font-size:18px">🎉 Modalità Party!</h1>
     </div>
 
-    <!-- Tab bar -->
-    <div style="display:flex;background:rgba(0,0,0,.18);margin:0 12px 12px;border-radius:12px;padding:4px;gap:4px">
+    <!-- Tab bar (v1.211: nascosta, resta solo Sfide; l'allenamento insieme è in Imposta sessione) -->
+    <div id="party-tabbar" style="display:none;background:rgba(0,0,0,.18);margin:0 12px 12px;border-radius:12px;padding:4px;gap:4px">
       <button id="ptab-sfide" onclick="partyTab('sfide')"
         style="flex:1;padding:10px 6px;border-radius:10px;border:2px solid rgba(255,255,255,.6);font-family:var(--ft);font-size:13px;font-weight:bold;cursor:pointer;background:#fff;color:#1B5E20;transition:all .2s">
         🎉 Sfide
@@ -3367,6 +3412,7 @@ function _confirmLeaveSettingsIfDirty(nextScr){
 }
 function go(scr){
   try{_ttImgs();}catch(_ti){}
+  if(scr==='friends'){try{setTimeout(buildFriends,0);}catch(_bf){}}
   try{_ccfInit();}catch(_ci){}
   try{setTimeout(_syncChatFab,0);}catch(_cf){}
   try{_caliVis();}catch(_cv){}
@@ -4240,11 +4286,234 @@ function localDate(d){
 }
 function getTodayPlan(){const today=localDate();const all=S.plan.filter(p=>p.date===today);return all[all.length-1]||{focus:'misto',icon:'🌈',type:'workout'}}
 
+// ═══ v1.211: ALLENARSI CON UNA TARTARUGA AMICA ═══
+// Ognuno fa la stessa sessione sul suo telefono: l'invito (link) porta gli esercizi e l'ora di partenza.
+function _myUid(){if(!P.uid){P.uid='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);save();}return P.uid;}
+function _ttEnc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function _ttDec(s){s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))));}
+function _myCard(){return {id:_myUid(),name:P.name||'Tartaruga',level:P.level||'principiante',noFloor:!!P.noFloor,zones:(P.avoidZones||[]).slice(0,8)};}
+function _ttLink(code){return location.href.split('#')[0].split('?')[0]+'#'+code;}
+function _isIOS(){return /iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function _isStandalone(){try{return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||!!window.navigator.standalone;}catch(e){return false;}}
+function _isTouch(){try{return ('ontouchstart' in window)||navigator.maxTouchPoints>0;}catch(e){return false;}}
+function _friends(){if(!P.friends)P.friends=[];return P.friends;}
+function _lvLabel(l){return {principiante:'Principiante',intermedio:'Intermedio',esperto:'Esperto'}[l]||l||'';}
+// Finestra sopra tutto
+function _ttgShow(html){var w=document.getElementById('tt-together');if(!w)return null;w.innerHTML='<div class="ttg-ov"><div class="ttg-box">'+html+'</div></div>';w.style.display='block';try{_ttImgs(w);}catch(_i){}return w;}
+function _ttgClose(){var w=document.getElementById('tt-together');if(w){w.style.display='none';w.innerHTML='';}if(_ttgTimer){clearInterval(_ttgTimer);_ttgTimer=null;}}
+var _ttgTimer=null;
+// Condivisione: sul telefono il menu di condivisione, sul PC il QR da inquadrare + copia
+function _ttShare(title,text,code){
+  var link=_ttLink(code);
+  if(navigator.share&&_isTouch()){navigator.share({title:title,text:text+'\n'+link}).catch(function(){_ttShareBox(title,text,link);});return;}
+  _ttShareBox(title,text,link);
+}
+function _ttShareBox(title,text,link){
+  _ttgShow('<h2>'+_escHtml(title)+'</h2><p>Fai inquadrare il QR con la fotocamera del telefono, oppure copia il link e mandalo su WhatsApp o per email.</p>'+
+    '<div class="ttg-qr"><div id="ttg-qr"></div></div>'+
+    '<div class="ttg-btns"><button class="ttg-yes" id="ttg-copy">📋 Copia il link</button>'+(navigator.share?'<button class="ttg-no" id="ttg-sh">📤 Condividi</button>':'')+'<button class="ttg-no" onclick="_ttgClose()">Chiudi</button></div>');
+  try{makeQR('ttg-qr',link);}catch(_q){}
+  var b=document.getElementById('ttg-copy');if(b)b.onclick=function(){_copyToClipboard(text+'\n'+link,'🔗 Link copiato!');};
+  var s=document.getElementById('ttg-sh');if(s)s.onclick=function(){navigator.share({title:title,text:text+'\n'+link}).catch(function(){});};
+}
+// ── Tessera
+function shareMyCard(){
+  var c=_myCard();c.t='F';c.v=1;
+  _ttShare('La mia tessera TurboTartaruga','🐢 '+c.name+' ti manda la sua tessera TurboTartaruga: tocca il link per aggiungerlo alle tue tartarughe amiche e allenarvi insieme!','TTF-'+_ttEnc(c));
+}
+function _addFriend(c,silent){
+  if(!c||!c.id||!c.name)return null;
+  if(c.id===_myUid()){if(!silent)toast('🐢 Questa è la tua tessera!');return null;}
+  var fr=_friends(),ex=fr.filter(function(f){return f.id===c.id;})[0];
+  var f={id:c.id,name:String(c.name).slice(0,30),level:c.level||'principiante',noFloor:!!c.noFloor,zones:(c.zones||[]).filter(function(z){return ZONES.some(function(x){return x.key===z;});}),added:(ex&&ex.added)||localDate()};
+  if(ex)Object.assign(ex,f);else fr.push(f);
+  save();try{buildFriends();}catch(_b){}
+  return f;
+}
+function removeFriend(id){
+  var f=_friends().filter(function(x){return x.id===id;})[0];if(!f)return;
+  if(!confirm('Togliere '+f.name+' dalle tue tartarughe amiche?'))return;
+  P.friends=_friends().filter(function(x){return x.id!==id;});save();buildFriends();toast('Tolto dalle tartarughe amiche');
+}
+function buildFriends(){
+  var el=document.getElementById('friends-list');if(!el)return;
+  var fr=_friends();
+  if(!fr.length){el.innerHTML='<div style="font-size:var(--fs-sm);color:var(--tlt);padding:6px 0">Ancora nessuna. Manda la tua tessera a un amico e fatti mandare la sua 🐢</div>';}
+  else el.innerHTML=fr.map(function(f){
+    return '<div class="tt-fr-row"><div class="tt-fr-av">🐢</div><div style="flex:1;min-width:0"><div style="font-weight:bold">'+_escHtml(f.name)+'</div><div style="font-size:var(--fs-xs);color:var(--tlt)">'+_lvLabel(f.level)+(f.noFloor?' · niente esercizi a terra':'')+(f.zones&&f.zones.length?' · zone dolenti: '+f.zones.length:'')+'</div></div>'+
+      '<button class="ps-x" onclick="removeFriend(\''+f.id+'\')" aria-label="Togli '+_escHtml(f.name)+'">✕</button></div>';
+  }).join('');
+  var s=document.getElementById('io-s-friends');if(s)s.textContent=fr.length?fr.length+(fr.length===1?' amica':' amiche')+' · allenati insieme':'Allenati insieme a un amico';
+}
+// ── Apertura di un link/codice (tessera o invito)
+function openTTCode(raw,fromLink){
+  raw=String(raw||'').trim();var m=raw.match(/(TT[FIR]-[A-Za-z0-9_\-+\/=]+)/);
+  if(!m){toast('⚠️ Non trovo un invito o una tessera TurboTartaruga');return;}
+  var code=m[1];
+  if(code.indexOf('TTR-')===0){var inp=document.getElementById('result-code-input');if(inp){inp.value=code;importResultCode();}return;}
+  var d;try{d=_ttDec(code.slice(4));}catch(e){toast('⚠️ Invito o tessera non validi');return;}
+  if(fromLink&&_isIOS()&&!_isStandalone()&&!P.name){_ttIosHelp(code,d);return;}
+  if(!P.name){toast('🐢 Prima completa la procedura iniziale, poi riapri il link');return;}
+  if(fromLink&&_isIOS()&&!_isStandalone()){_ttIosHelp(code,d);return;}
+  var ta=document.getElementById('friends-paste');if(ta)ta.value='';
+  if(code.indexOf('TTF-')===0)_ttShowCard(d);else _ttShowInvite(d);
+}
+function pasteInviteFromClipboard(){
+  if(!navigator.clipboard||!navigator.clipboard.readText){toast('Incolla il link nel riquadro qui sotto');return;}
+  navigator.clipboard.readText().then(function(t){openTTCode(t);}).catch(function(){toast('Non riesco a leggere gli appunti: incolla il link nel riquadro');});
+}
+function _ttIosHelp(code,d){
+  var what=code.indexOf('TTI-')===0?'l\'invito':'la tessera';
+  _ttgShow('<div style="font-size:40px">📱</div><h2>Sei su iPhone</h2><p>Su iPhone i link si aprono in Safari, separato dall\'app TurboTartaruga installata.<br><b>1.</b> Tocca <b>Copia '+what+'</b><br><b>2.</b> Apri <b>TurboTartaruga</b> dalla schermata Home<br><b>3.</b> Vai in <b>Io › Tartarughe amiche › Incolla dagli appunti</b></p>'+
+    '<div class="ttg-btns"><button class="ttg-yes" id="ttg-cp">📋 Copia '+what+'</button><button class="ttg-no" id="ttg-here">Continua qui in Safari</button></div>');
+  document.getElementById('ttg-cp').onclick=function(){_copyToClipboard(_ttLink(code),'📋 Copiato! Ora apri TurboTartaruga');};
+  document.getElementById('ttg-here').onclick=function(){_ttgClose();if(!P.name){toast('🐢 Prima completa la procedura iniziale');return;}if(code.indexOf('TTF-')===0)_ttShowCard(d);else _ttShowInvite(d);};
+}
+function _ttShowCard(c){
+  if(c.id===_myUid()){toast('🐢 Questa è la tua tessera!');return;}
+  var known=_friends().some(function(f){return f.id===c.id;});
+  _ttgShow('<img class="ttg-t" data-ttimg="saluta" alt=""><h2>'+_escHtml(c.name)+'</h2><p>'+_lvLabel(c.level)+(c.noFloor?' · niente esercizi a terra':'')+'<br>'+(known?'È già tra le tue tartarughe amiche: aggiorno i suoi dati.':'Vuoi aggiungerlo alle tue tartarughe amiche?')+'</p>'+
+    '<div class="ttg-btns"><button class="ttg-yes" id="ttg-add">🐢 '+(known?'Aggiorna':'Aggiungi')+'</button><button class="ttg-no" onclick="_ttgClose()">No, grazie</button></div>');
+  document.getElementById('ttg-add').onclick=function(){
+    var f=_addFriend(c);if(!f)return;
+    _ttgShow('<div style="font-size:44px">🎉</div><h2>'+_escHtml(f.name)+' è tra le tue tartarughe amiche!</h2><p>Se non l\'hai ancora fatto, mandagli la tua tessera, così anche lui può aggiungerti.</p>'+
+      '<div class="ttg-btns"><button class="ttg-yes" onclick="_ttgClose();shareMyCard()">📤 Manda la mia tessera</button><button class="ttg-no" onclick="_ttgClose()">Fatto</button></div>');
+  };
+}
+// ── Gruppo: la sessione si adatta a tutti (livello più basso, niente terra se uno la evita, zone dolenti di tutti)
+function _grpFriends(){var g=T._grp;if(!g||!g.on)return [];return _friends().filter(function(f){return g.ids.indexOf(f.id)>=0;});}
+function _grpKey(){var g=T._grp;return g&&g.on?'g:'+g.ids.slice().sort().join(','):'';}
+function _grpSpec(){
+  var fr=_grpFriends();if(!fr.length)return null;
+  var lv=P.level||'principiante',idx=LEVEL_ORDER.indexOf(lv),nf=!!P.noFloor,zs=(P.avoidZones||[]).slice();
+  fr.forEach(function(f){var i=LEVEL_ORDER.indexOf(f.level||'principiante');if(i>=0&&i<idx){idx=i;lv=f.level;}if(f.noFloor)nf=true;(f.zones||[]).forEach(function(z){if(zs.indexOf(z)<0)zs.push(z);});});
+  return {level:lv,noFloor:nf,zones:zs,names:fr.map(function(f){return f.name;})};
+}
+function _withGroup(fn){
+  var sp=_grpSpec();if(!sp)return fn();
+  var sv={l:P.level,n:P.noFloor,z:P.avoidZones};
+  P.level=sp.level;P.noFloor=sp.noFloor;P.avoidZones=sp.zones;
+  try{return fn();}finally{P.level=sv.l;P.noFloor=sv.n;P.avoidZones=sv.z;}
+}
+// ── Preparazione: blocco "Con una tartaruga amica"
+function _psFriendsBuild(focus){
+  var box=document.getElementById('ps-friends');if(!box)return;
+  var tp=getTodayPlan();
+  if(focus==='cammino'&&_camminoActive()&&tp.done!==true){box.style.display='none';if(T._grp)T._grp.on=false;return;}
+  if(!T._grp)T._grp={on:false,ids:[],start:'ready',time:''};
+  var g=T._grp;box.style.display='block';
+  var fr=_friends();
+  var h='<label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" '+(g.on?'checked':'')+' onchange="_psFrToggle(this.checked)" style="width:22px;height:22px;accent-color:var(--g1)"><span style="flex:1"><span style="font-weight:bold;font-size:15px">🐢🐢 Con una tartaruga amica</span><br><span style="font-size:var(--fs-xs);color:var(--tlt)">La stessa sessione sul telefono di ognuno, partenza insieme</span></span></label>';
+  if(g.on){
+    h+='<div style="margin-top:12px"><div style="font-size:var(--fs-xs);font-weight:bold;color:var(--tmid);margin-bottom:6px">CON CHI?</div>';
+    h+=fr.map(function(f){return '<button class="tt-fr-chip'+(g.ids.indexOf(f.id)>=0?' sel':'')+'" onclick="_psFrPick(\''+f.id+'\')">🐢 '+_escHtml(f.name)+'</button>';}).join('');
+    h+='<button class="tt-fr-chip" onclick="go(\'friends\')">➕ Nuovo amico</button>';
+    if(!fr.length)h+='<div style="font-size:var(--fs-xs);color:var(--tlt);line-height:1.5;margin-top:2px">Puoi invitare anche chi non è ancora tra le tue amiche: dalla prossima volta, scambiandovi le tessere, la sessione sarà adatta anche a lui.</div>';
+    var sp=_grpSpec();
+    if(sp)h+='<div style="margin-top:6px;background:var(--bg2);border-radius:11px;padding:9px 12px;font-size:var(--fs-xs);color:var(--tmid);line-height:1.5">👥 Sessione adatta a te e '+_escHtml(sp.names.join(', '))+': livello '+_lvLabel(sp.level).toLowerCase()+(sp.noFloor?', niente esercizi a terra':'')+(sp.zones.length?', attenta alle zone dolenti di tutti':'')+'</div>';
+    h+='<div style="font-size:var(--fs-xs);font-weight:bold;color:var(--tmid);margin:12px 0 6px">QUANDO SI PARTE?</div>';
+    [['ready','👋 Con il «Via!»'],['2min','⏱️ Tra 2 minuti'],['time','🕐 A un orario']].forEach(function(o){h+='<button class="tt-fr-chip'+(g.start===o[0]?' sel':'')+'" onclick="_psFrStart(\''+o[0]+'\')">'+o[1]+'</button>';});
+    h+='<div style="font-size:var(--fs-xs);color:var(--tlt);line-height:1.5;margin-top:2px">'+({ready:'Nessun orario: quando siete pronti (nella stessa stanza o al telefono) contate insieme e premete «Via!» nello stesso momento.','2min':'Il conto alla rovescia parte adesso: l\'amico ha 2 minuti per aprire l\'invito e prepararsi.',time:'Scegli l\'ora: i telefoni partono da soli, nello stesso secondo, anche in città diverse.'})[g.start]+'</div>';
+    if(g.start==='time'){var d=new Date(Date.now()+10*60000);var dv=g.time||(('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2));g.time=dv;h+='<div><input type="time" value="'+dv+'" onchange="T._grp.time=this.value" style="padding:10px;border-radius:12px;border:1.5px solid var(--bdr);font-size:16px;background:var(--card);color:var(--text)"></div>';}
+    h+='</div>';
+  }
+  box.innerHTML=h;
+  var b=document.getElementById('btn-start-training');if(b)b.innerHTML=g.on?'📨 Invita e inizia':'🐢 Iniziamo!';
+}
+function _psFrToggle(on){T._grp.on=!!on;T._psPrev=null;_psFriendsBuild(_psFocusNow());try{_psBuildPreview();}catch(_p){}}
+function _psFrPick(id){var g=T._grp,i=g.ids.indexOf(id);if(i>=0)g.ids.splice(i,1);else g.ids.push(id);T._psPrev=null;_psFriendsBuild(_psFocusNow());try{_psBuildPreview();}catch(_p){}}
+function _psFrStart(s){T._grp.start=s;_psFriendsBuild(_psFocusNow());}
+function _grpStartAt(){
+  var g=T._grp;if(!g||g.start==='ready')return 0;
+  if(g.start==='2min')return Date.now()+120000;
+  var p=(g.time||'').split(':');if(p.length<2)return 0;
+  var d=new Date();d.setHours(parseInt(p[0])||0,parseInt(p[1])||0,0,0);if(d.getTime()<Date.now()-60000)d.setDate(d.getDate()+1);
+  return d.getTime();
+}
+// ── Chi invita: crea l'invito, lo manda e aspetta la partenza
+function _togetherInviteAndWait(){
+  var tp=getTodayPlan();
+  var focus=T.feeling&&T.feeling!=='piano'?T.feeling:tp.focus;
+  if(focus==='cammino')focus='misto';
+  if(T.feeling==='stanco_mini')focus='stretching';
+  var exs=_psTakePreview(focus)||_withGroup(function(){return genSession(focus);});
+  exs=exs.filter(function(e){return !e._transition;});
+  var at=_grpStartAt();
+  var inv={t:'I',v:1,from:_myCard(),title:(CAT_INFO[focus]||{label:'Misto'}).label,type:focus,dur:T.dur||12,pause:SET.pauseSec||20,at:at,
+    exs:exs.map(function(e){return [e.id,e.a||30];}),with:_grpFriends().map(function(f){return {id:f.id,name:f.name};})};
+  T._grpInv={inv:inv,exs:exs,focus:focus};
+  var when=at?('si parte alle '+new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})):'partiamo quando siamo pronti';
+  var text='🐢🐢 '+inv.from.name+' ti invita ad allenarvi insieme su TurboTartaruga: '+inv.title+', '+exs.length+' esercizi, circa '+inv.dur+' minuti ('+when+'). Tocca il link per partecipare!';
+  _ttShare('Allenamento insieme',text,'TTI-'+_ttEnc(inv));
+  appLog('INSIEME: invito creato, '+exs.length+' esercizi, partenza '+(at?new Date(at).toISOString():'pronti'));
+  setTimeout(function(){_ttWait(at,true);},navigator.share&&_isTouch()?400:100);
+}
+// ── Chi è invitato
+function _ttShowInvite(inv){
+  if(!inv||!inv.exs||!inv.exs.length){toast('⚠️ Invito non valido');return;}
+  if(inv.from&&inv.from.id===_myUid()){toast('🐢 Questo è un tuo invito');return;}
+  var exs=inv.exs.map(function(x){var e=DB.find(function(d){return d.id===x[0];});return e?Object.assign({},e,{a:x[1]||30,r:inv.pause||20}):null;}).filter(Boolean);
+  if(exs.length<2){toast('⚠️ Questo invito usa esercizi che la tua app non ha: aggiornala e riprova');return;}
+  var late=inv.at?Math.round((Date.now()-inv.at)/60000):0;
+  var when=!inv.at?'Partite quando siete pronti, premendo insieme «Via!».':(late>20?'Era previsto '+late+' minuti fa: puoi farla adesso.':(late>0?'È iniziata da '+late+' min: parti subito!':'Si parte alle <b>'+new Date(inv.at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'</b>.'));
+  var others=(inv.with||[]).filter(function(w){return w.id!==_myUid()&&w.name!==P.name;}).map(function(w){return w.name;});
+  _ttgShow('<img class="ttg-t" data-ttimg="saluta" alt=""><h2>'+_escHtml(inv.from.name)+' ti invita!</h2><p>Allenamento insieme: <b>'+_escHtml(inv.title||'Sessione')+'</b><br>'+exs.length+' esercizi · circa '+(inv.dur||12)+' minuti'+(others.length?'<br>Con anche: '+_escHtml(others.join(', ')):'')+'</p><p>'+when+'</p>'+
+    '<div class="ttg-btns"><button class="ttg-yes" id="ttg-join">✅ Partecipo</button><button class="ttg-no" onclick="_ttgClose()">No, grazie</button></div>');
+  document.getElementById('ttg-join').onclick=function(){
+    if(inv.from&&inv.from.id)_addFriend(inv.from,true);
+    T._grpInv={inv:inv,exs:exs,focus:inv.type||'misto'};
+    _ttWait(late>0?0:(inv.at||0),false,late>0);
+  };
+}
+// ── Sala d'attesa: conto alla rovescia comune oppure «Via!»
+function _ttWait(at,host,now){
+  if(now){_ttgClose();_togetherGo(host);return;}
+  var gi=T._grpInv;if(!gi)return;
+  var names=host?(gi.inv.with||[]).map(function(w){return w.name;}):[gi.inv.from.name];
+  var who=names.length?names.join(', '):'il tuo amico';
+  if(!at){
+    _ttgShow('<img class="ttg-t" data-ttimg="saluta" alt=""><h2>Pronti?</h2><p>'+(host?'Quando anche '+_escHtml(who)+' ha aperto l\'invito, contate insieme e premete <b>Via!</b> nello stesso momento.':'Quando anche '+_escHtml(who)+' è pronto, contate insieme e premete <b>Via!</b>')+'</p>'+
+      '<div class="ttg-btns"><button class="ttg-yes" onclick="_ttCount3('+(host?'true':'false')+')">▶️ Via!</button>'+(host?'<button class="ttg-no" onclick="_togetherInviteAgain()">📤 Rimanda l\'invito</button>':'')+'<button class="ttg-no" onclick="_ttgClose();T._grpInv=null">Annulla</button></div>');
+    return;
+  }
+  _ttgShow('<img class="ttg-t" data-ttimg="saluta" alt=""><h2>Si parte insieme a '+_escHtml(who)+'</h2><p>Alle '+new Date(at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+'. Lascia l\'app aperta 🐢</p><div class="ttg-big" id="ttg-cd">--</div>'+
+    '<div class="ttg-btns">'+(host?'<button class="ttg-no" onclick="_togetherInviteAgain()">📤 Rimanda l\'invito</button>':'')+'<button class="ttg-no" onclick="_ttgClose();_togetherGo('+(host?'true':'false')+')">Parto adesso</button><button class="ttg-no" onclick="_ttgClose();T._grpInv=null">Annulla</button></div>');
+  try{requestWakeLock();}catch(_w){}
+  var last=-1;
+  var tick=function(){
+    var left=Math.ceil((at-Date.now())/1000),el=document.getElementById('ttg-cd');
+    if(left<=0){_ttgClose();_togetherGo(host);return;}
+    if(el)el.textContent=left>=60?Math.floor(left/60)+':'+('0'+(left%60)).slice(-2):left;
+    if(left<=3&&left!==last){beep(left===1?660:440,.1);speakIfFree(String(left));}
+    last=left;
+  };
+  if(_ttgTimer)clearInterval(_ttgTimer);_ttgTimer=setInterval(tick,250);tick();
+}
+function _ttCount3(host){
+  var n=3;_ttgShow('<h2>Via tra…</h2><div class="ttg-big" id="ttg-cd">3</div>');beep(440,.1);speakIfFree('3');
+  if(_ttgTimer)clearInterval(_ttgTimer);
+  _ttgTimer=setInterval(function(){n--;var el=document.getElementById('ttg-cd');if(n<=0){_ttgClose();_togetherGo(host);return;}if(el)el.textContent=n;beep(n===1?660:440,.1);speakIfFree(String(n));},1000);
+}
+function _togetherInviteAgain(){var gi=T._grpInv;if(!gi)return;var inv=gi.inv;_ttShare('Allenamento insieme','🐢🐢 '+inv.from.name+' ti invita ad allenarvi insieme su TurboTartaruga: tocca il link per partecipare!','TTI-'+_ttEnc(inv));}
+// Partenza vera: stessi esercizi per tutti, ognuno registra la sua sessione
+function _togetherGo(host){
+  var gi=T._grpInv;if(!gi)return;T._grpInv=null;
+  var names=host?(gi.inv.with||[]).map(function(w){return w.name;}):[gi.inv.from.name].concat((gi.inv.with||[]).filter(function(w){return w.id!==_myUid()&&w.name!==P.name;}).map(function(w){return w.name;}));
+  T._together={with:names,host:!!host};
+  if(!host){T.feeling=T.feeling||'piano';T.dur=gi.inv.dur||T.dur||12;}
+  T.sesType=gi.focus||'misto';
+  T.exs=gi.exs.map(function(e){return Object.assign({},e);});
+  T.idx=0;T.paused=false;T.t0=Date.now();riservaDone=false;try{requestWakeLock();}catch(_w){}
+  if(T._grp)T._grp.on=false;
+  appLog('INSIEME: partenza '+(host?'(invito mio)':'(invitato da '+gi.inv.from.name+')')+' con '+names.join(', '));
+  go('rest');T.phase='rst';showRestPreview(0,function(){doShowEx(0);});
+}
+
 // ═══ v1.209: tasto indietro che torna da dove sei arrivato ═══
 var _navFrom={};
 var _NAV_SKIP={training:1,rest:1,transition:1,complete:1,feedback:1,volrest:1,presession:1,welcome:1,onboarding:1};
 var _NAV_GROUP={progress:'prog',calendar:'prog','report-sett':'prog'};
-var _NAV_PARENT={jukebox:'io',myex:'io',zones:'io',settings:'io',profile:'progress',cammino:'home',chat:'home'};
+var _NAV_PARENT={friends:'io',jukebox:'io',myex:'io',zones:'io',settings:'io',profile:'progress',cammino:'home',chat:'home'};
 var _navBacking=false;
 function _navRemember(from,to){
   if(_navBacking||!from||from===to)return;
@@ -5294,7 +5563,7 @@ function camminoResume(i){
 // ═══ NUOVA GRAFICA v1.195: navigazione, scheda Io, Home, menu della tartaruga, pre-sessione ═══
 // Schermate "a tutto schermo": qui la barra in basso e il bottone della tartaruga spariscono
 var NAV_HIDDEN_SCREENS=['welcome','onboarding','presession','training','transition','rest','complete','feedback','volrest'];
-var _BNAV_MAP={jukebox:'bnav-io',myex:'bnav-io',home:'bnav-home',scuola:'bnav-esercizi',myworkouts:'bnav-esercizi',progress:'bnav-progress',calendar:'bnav-progress','report-sett':'bnav-progress',
+var _BNAV_MAP={friends:'bnav-io',jukebox:'bnav-io',myex:'bnav-io',home:'bnav-home',scuola:'bnav-esercizi',myworkouts:'bnav-esercizi',progress:'bnav-progress',calendar:'bnav-progress','report-sett':'bnav-progress',
   io:'bnav-io',settings:'bnav-io',profile:'bnav-io',zones:'bnav-io'};
 function _bnavVisibility(scr){
   var hide=NAV_HIDDEN_SCREENS.indexOf(scr)>=0;
@@ -5397,7 +5666,7 @@ function _psFocusNow(){
   if(T.feeling==='misto_plus')f='misto_plus';
   return f;
 }
-function _psKey(f){return f+'|'+T.dur+'|'+(T.feeling||'');}
+function _psKey(f){return f+'|'+T.dur+'|'+(T.feeling||'')+'|'+_grpKey();}
 function _psBuildPreview(){
   var box=document.getElementById('ps-preview');if(!box)return;
   var f=_psFocusNow();
@@ -5407,7 +5676,7 @@ function _psBuildPreview(){
   if(f==='riposo'||f==='riposo_vol'){box.style.display='none';T._psPrev=null;return;}
   var key=_psKey(f);
   if(!T._psPrev||T._psPrev.key!==key){
-    var exs=[];try{exs=genSession(f)||[];}catch(e){appLog('PS-PREVIEW: errore '+e.message);}
+    var exs=[];try{exs=_withGroup(function(){return genSession(f);})||[];}catch(e){appLog('PS-PREVIEW: errore '+e.message);}
     T._psPrev={key:key,exs:exs,off:{},all:false};
   }
   var p=T._psPrev;
@@ -6823,6 +7092,7 @@ function buildPresession(){
       if(descEl)descEl.textContent='Questa sessione usa gli elastici da allenamento — tienili a portata di mano prima di iniziare.';
     }
   } else if(warnEl){warnEl.style.display='none';}
+  try{_psFriendsBuild(focus);}catch(_pf){appLog('PS-AMICI: '+_pf.message);}
   try{_psBuildPreview();}catch(_pe){appLog('PS-PREVIEW: '+_pe.message);}
   _camminoPresession(focus);
 }
@@ -6903,6 +7173,8 @@ function _updateStartBtnStyle(){
 function startTraining(){
   // Difesa: non deve mai partire se l'utente non ha ancora scelto esplicitamente i minuti
   if(!T._durManuallyPicked){toast('⏱️ Scegli prima quanti minuti vuoi allenarti!');return;}
+  if(T._grp&&T._grp.on&&!T._grpGo){_togetherInviteAndWait();return;}
+  T._grpGo=false;
   // Pre-sonno out-of-hours gentle warning
   if(T.feeling==='presonno'||(T.feeling==='piano'&&getTodayPlan().focus==='presonno')){
     const h=new Date().getHours();
@@ -7502,9 +7774,9 @@ function genSession(focus){
   if(groupedMain.length>1&&lastEx&&lastEx.cat!=='stretching'&&lastEx.cat!=='mobilita'){
     // Cerca un esercizio di stretching non già presente
     const usedInMain=new Set(groupedMain.map(e=>e.id));
-    const strPool=shuffleArr(_filterByLevel(DB.filter(e=>
+    const strPool=shuffleArr(_filterByAvoidZones(_filterByLevel(DB.filter(e=>
       e.cat==='stretching'&&!usedInMain.has(e.id)&&!(P.noFloor&&e.floor)
-    )));
+    )),true));
     if(strPool.length>0){
       // Sostituisci l'ultimo esercizio con stretching
       groupedMain[groupedMain.length-1]={...strPool[0],a:Math.max(30,r+5),r};
@@ -8043,6 +8315,7 @@ function completeSession(){
    if(T.sesType==='cammino'&&T.feeling==='piano'&&_tpe&&_tpe.focus==='cammino'&&_tpe.done!==true&&_camminoActive()){
      _cmRes=_camminoAdvance(T.exs.filter(function(e){return !e._transition&&!e._skipped;}),Math.max(1,Math.round((Date.now()-T.t0)/60000)));
    }}
+  if(T._together)S.togetherTot=(S.togetherTot||0)+1;
   const newBadges=checkBadges();
   const min=Math.max(1,Math.round((Date.now()-T.t0)/60000));
   // Collect done exercises (excluding transitions)
@@ -8066,7 +8339,8 @@ function completeSession(){
     feeling:T.feeling,boost:riservaDone&&T.sesType!=='mattino'&&T.sesType!=='presonno',planned:tp.focus,tappa:_cmRes?_cmRes.n:null,
     hour:new Date().getHours(), // ← store hour for timing analysis
     cats,tags,
-    exercises:doneExs.map(e=>({id:e.id,n:e.n,cat:e.cat}))
+    exercises:doneExs.map(e=>({id:e.id,n:e.n,cat:e.cat})),
+    with:(T._together&&T._together.with&&T._together.with.length)?T._together.with.slice(0,6):undefined
   });
   // Segna done SOLO se l'utente ha esplicitamente seguito il piano (T.feeling==='piano')
   // Scelgo io!, Le mie Tartarughe, AI Coach, Sessione Mattino ecc. sono sessioni extra
@@ -8074,7 +8348,7 @@ function completeSession(){
   // Stessa entry usata ovunque (getTodayPlan = ultima entry di oggi)
   const _tpNow=getTodayPlan();
   const planEntry=_tpNow.date===today?_tpNow:null;
-  if(planEntry&&T.feeling==='piano'){
+  if(planEntry&&(T.feeling==='piano'||(T._together&&planEntry.focus!=='cammino'))){
     planEntry.done=true;
   } else if(planEntry){
     // Sessione extra/libera: incrementa contatore ma non tocca il piano
@@ -8083,6 +8357,13 @@ function completeSession(){
   // Se sessione AI: trasla la sessione pianificata al giorno successivo disponibile
   // Sessione AI Coach: NON spostare il piano — è una sessione extra
   save();
+  // Allenamento con una tartaruga amica: conteggio e messaggio
+  if(T._together){
+    var _tw=(T._together.with||[]).join(', ');
+    setTimeout(function(){toast('🐢🐢 Allenamento insieme'+(_tw?' a '+_tw:'')+' completato!',4000);},1500);
+    appLog('INSIEME: sessione completata con '+_tw);
+    T._together=null;
+  }
   // Auto-generate result code for party guests if any
   if(typeof togetherGuests!=='undefined'&&togetherGuests&&togetherGuests.length>0){
     // Build the result entry now (before going to complete screen)
@@ -10874,6 +11155,7 @@ document.addEventListener('input',e=>{if(e.target.type==='range')_sP(e.target);}
 
 // ═══ GUIDE ═══
 function partyTab(tab){
+  if(tab==='insieme')tab='sfide';
   document.getElementById('party-pane-sfide').style.display=tab==='sfide'?'block':'none';
   document.getElementById('party-pane-insieme').style.display=tab==='insieme'?'block':'none';
   const ts=document.getElementById('ptab-sfide');
@@ -11152,6 +11434,8 @@ var BADGES=[
   {id:'b_aichat',lv:2,icon:'💬',name:'Primo dialogo',hint:'Hai scritto per la prima volta al Coach AI. Benvenuto nel futuro!',check:(s)=>(s.aiChats||0)>=1},
   {id:'b_aitogether',lv:3,icon:'🤝',name:'AI in compagnia',hint:'Sessione AI completata in modalità Insieme — il futuro è social!',check:(s)=>(s.aiTogetherSessions||0)>=1},
   {id:'b_aiproviders',lv:4,icon:'🔬',name:'Sperimentatore',hint:'Hai testato almeno 2 provider AI diversi. Scienziato della tartaruga!',check:(s)=>(s.aiProvidersTried||[]).length>=2},
+  {id:'b_amico1',lv:2,icon:'🐢',name:'Tartaruga in compagnia',hint:'Prima sessione fatta insieme a una tartaruga amica',check:(s)=>(s.togetherTot||0)>=1},
+  {id:'b_amico10',lv:4,icon:'🐢🐢',name:'Inseparabili',hint:'10 sessioni fatte insieme a una tartaruga amica',check:(s)=>(s.togetherTot||0)>=10},
   // ── IL CAMMINO DELLA TARTARUGA ───────────────────────────────────────────
   {id:'b_cam1',lv:1,icon:'🗺️',name:'Primo passo',hint:'Hai completato la prima tappa del Cammino della Tartaruga',check:(s)=>((s.cammino&&s.cammino.tappeTot)||0)>=1},
   {id:'b_cam10',lv:2,icon:'🥾',name:'Tartaruga viandante',hint:'10 tappe del Cammino completate',check:(s)=>((s.cammino&&s.cammino.tappeTot)||0)>=10},
@@ -11604,6 +11888,7 @@ function showSwitchSide(){
 
 // ═══ CHANGELOG ═══════════════════════════════════════════════════════════════
 var CHANGELOG=[
+  {v:'1.211',date:'02/01/2027',changes:["Nuovo: allenati con una tartaruga amica! In Imposta sessione scegli «🐢🐢 Con una tartaruga amica», manda l'invito (WhatsApp, SMS, email o QR dal PC) e partite insieme: subito, quando siete pronti o a un orario. Ognuno fa la stessa sessione sul suo telefono e la ritrova nel suo storico", "Io › Tartarughe amiche: manda la tua tessera una volta sola e da lì la sessione insieme si adatta a tutti (livello più basso, niente esercizi a terra se uno li evita, zone dolenti di tutti)", "Su iPhone, dove i link si aprono in Safari, l'app spiega come copiare l'invito e incollarlo nell'app; tolta la vecchia scheda Insieme del Party con i codici risultato; due badge nuovi"]},
   {v:'1.210',date:'01/01/2027',changes:["Pausa tra gli esercizi: la voce legge il prossimo esercizio fino in fondo (accorciando la descrizione se la pausa è breve) e «Preparati» e il 3-2-1 non la interrompono più, restano i bip", "Musica più pulita sul telefono: niente più gracchi quando il telefono è impegnato (voce, schermo), suoni più leggeri e un limitatore che evita la distorsione", "Pausa più ordinata: tartaruga e timer più piccoli, e del prossimo esercizio vedi subito nome e descrizione, poi la foto", "Tolto il rettangolo nero che compariva in basso durante l'esercizio (era un messaggio nascosto che si intravedeva)"]},
   {v:'1.209',date:'30/12/2026',changes:["Il tasto indietro (in alto e quello del telefono) ora torna alla schermata da cui sei arrivato: da Impostazioni › Zone dolenti torni alle Impostazioni, da Io › Jukebox torni a Io, e così via", "Impostazioni › Allenamento: il bottone «Rigenera 15 giorni» ora è subito sotto i giorni di riposo, e la fine della pagina non resta più nascosta sotto la barra in basso", "Foto rifatte su GitHub: l'app si accorge che sono cambiate e scarica le nuove; in Io › Dati e backup c'è anche «Ricarica le foto degli esercizi»"]},
   {v:'1.208',date:'30/12/2026',changes:["Bolla del Coach rinnovata: solo la tartaruga con i puntini di chi scrive, un alone quando apri la Home e il pallino rosso per i messaggi nuovi; si sposta trascinandola e resta dove la lasci (in Io › Aspetto la riporti al suo posto); c'è su tutte le schermate tranne durante l'allenamento", "Il riepilogo della settimana te lo scrive il Coach in chat, con il bottone per condividerlo; tolto il riquadro dalla Home (senza AI lo trovi in Progressi › Report)", "Chat del Coach più intelligente: conosce tutti gli esercizi adatti a te (rispetta livello, zone dolenti ed esclusi), il Cammino e il traguardo; spiega come si fa un esercizio con la scheda e la foto, e può cambiare zone dolenti ed esercizi esclusi dopo il tuo Sì; nuove domande rapide"]},
@@ -11965,6 +12250,11 @@ function handleHashLink(hash){
   if(!hash||hash.length<5)return false;
   const code=hash.startsWith('#')?hash.slice(1):hash;
   
+  if(code.startsWith('TTF-')||code.startsWith('TTI-')){
+    setTimeout(function(){openTTCode(code,true);},600);
+    try{history.replaceState(null,'',location.href.split('#')[0]);}catch(_h){}
+    return true;
+  }
   if(code.startsWith('TTS-')){
     // Ospite vuole unirsi tramite link — usa addGuestFromRaw (togetherGuests)
     try{
@@ -13457,7 +13747,7 @@ function jbStop(){
 
 
 // ═══ INIT ═══
-const APP_BUILD='202701011100'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
+const APP_BUILD='202701021300'; // DEVE sempre corrispondere a version.json "build" — vedi nota sotto
 load();applyTheme();applyView();syncToggles();T.dur=SET.preferredDur||12;
 // Handle shared link on startup
 if(location.hash&&location.hash.length>4){
@@ -14402,6 +14692,7 @@ if('serviceWorker' in navigator){
       <button class="io-row" onclick="openSettingsAt('acc-profilo')"><span class="io-i">👤</span><span style="flex:1;min-width:0"><div class="io-t">Profilo e livello</div><div class="io-s">Nome, età, peso e livello</div></span><span class="io-c">›</span></button>
       <button class="io-row" onclick="openSettingsAt('acc-allenamento')"><span class="io-i">🏋️</span><span style="flex:1;min-width:0"><div class="io-t">Categorie e giorni di riposo</div><div class="io-s" id="io-s-allen"></div></span><span class="io-c">›</span></button>
       <button class="io-row" onclick="go('zones')"><span class="io-i">🩹</span><span style="flex:1;min-width:0"><div class="io-t">Zone dolenti</div><div class="io-s" id="io-s-zone"></div></span><span class="io-c">›</span></button>
+      <button class="io-row" onclick="go('friends')"><span class="io-i">🐢</span><span style="flex:1;min-width:0"><div class="io-t">Tartarughe amiche</div><div class="io-s" id="io-s-friends">Allenati insieme a un amico</div></span><span class="io-c">›</span></button>
       <button class="io-row" onclick="go('myex')"><span class="io-i">📋</span><span style="flex:1;min-width:0"><div class="io-t">I miei esercizi</div><div class="io-s" id="io-s-myex"></div></span><span class="io-c">›</span></button>
       <button class="io-row" onclick="openSettingsAt('acc-routine')"><span class="io-i">☀️</span><span style="flex:1;min-width:0"><div class="io-t">Routine e promemoria</div><div class="io-s">Risveglio del mattino e pre-sonno</div></span><span class="io-c">›</span></button>
     </div>
